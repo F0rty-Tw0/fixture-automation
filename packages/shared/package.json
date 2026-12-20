@@ -19,5 +19,8 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "devDependencies": {
+    "vitest": "catalog:devDependencies"
+  }
 }

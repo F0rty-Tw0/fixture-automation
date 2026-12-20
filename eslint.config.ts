@@ -1,15 +1,36 @@
 import { defineConfig } from 'eslint/config';
-import { base, boundaries, javascript, json, playwright, prettier, typescript, vitest } from 'lint-suite/eslint';
+import { playwright, recommended, vitest } from 'lint-suite/eslint';
+
+const BUNDLED_API_DEPENDENCIES = [
+  '@fastify/static',
+  'ajv',
+  'ajv-draft-04',
+  'ajv-formats',
+  'fastify',
+  'fastify-type-provider-zod',
+  'openapi-typescript',
+  'pino-http-print',
+  'zod'
+];
 
 export default defineConfig([
-  ...base,
-  ...javascript,
-  ...typescript,
-  ...json,
+  ...recommended,
   ...vitest,
   ...playwright,
-  ...prettier,
-  ...boundaries,
+  {
+    // pino loads this transport by name, from `studio-logger.config.ts`.
+    files: ['apps/fixture-studio-api/package.json'],
+    rules: {
+      'modular-boundaries/dependency-checks': ['error', { ignoredDependencies: ['pino-http-print'] }]
+    }
+  },
+  {
+    // The published CLI bundles the API by file path; its `build.ts` fails on an unused or undeclared dependency.
+    files: ['apps/fixture-studio-cli/package.json'],
+    rules: {
+      'modular-boundaries/dependency-checks': ['error', { ignoredDependencies: BUNDLED_API_DEPENDENCIES }]
+    }
+  },
   {
     files: ['*.config.ts'],
     languageOptions: {

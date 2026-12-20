@@ -25,5 +25,9 @@
     "ajv": "catalog:devDependencies",
     "ajv-draft-04": "catalog:dependencies",
     "ajv-formats": "catalog:dependencies"
+  },
+  "devDependencies": {
+    "typescript": "catalog:devDependencies",
+    "vitest": "catalog:devDependencies"
   }
 }

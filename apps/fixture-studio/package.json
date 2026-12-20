@@ -31,7 +31,11 @@
     "@angular/compiler-cli": "catalog:frontend-dev",
     "@fixture-automation/fixture-studio-api": "workspace:*",
     "@playwright/test": "catalog:devDependencies",
-    "jsdom": "catalog:frontend-dev"
+    "eslint": "catalog:devDependencies",
+    "jsdom": "catalog:frontend-dev",
+    "lint-suite": "catalog:devDependencies",
+    "vite": "catalog:devDependencies",
+    "vitest": "catalog:devDependencies"
   },
   "nx": {
     "projectType": "application",

@@ -23,11 +23,11 @@ import type {
   MergeResult
 } from '@fixture-automation/fixture-studio-api/contract';
 
-import { untilAborted } from './http-studio-call.ts';
-import { readFillStream } from './http-studio-stream.ts';
 import type { EngineCall, EngineStreamCall, StudioEngine } from '../common/engine.type.ts';
 import { CLI_MODELS_URL, CLI_TOOLS_URL, FIXTURE_NAME_URL, SPECS_URL } from '../common/studio-api.const.ts';
 import { specActionUrl } from '../utils/api-route.util.ts';
+import { untilAborted } from './http-studio-call.ts';
+import { readFillStream } from './http-studio-stream.ts';
 
 /** `StudioEngine` backed by the Fixture Studio API under `/api`. */
 @Service({ autoProvided: false })
@@ -78,7 +78,7 @@ export class HttpStudioEngine implements StudioEngine {
   public async cliFill(specId: string, body: AiFillBody, call: EngineStreamCall): Promise<AiFillResultEvent> {
     const events$ = this.http.post(specActionUrl(specId, 'aiFill'), body, {
       observe: 'events',
-      reportProgress: true,
+      reportDownloadProgress: true,
       responseType: 'text'
     });
 

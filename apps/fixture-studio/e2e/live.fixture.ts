@@ -10,8 +10,7 @@ type LiveFixtures = {
 
 type UsePath = (path: string) => Promise<void>;
 
-// Playwright reads a fixture's dependencies from this destructuring; this one has none.
-// eslint-disable-next-line no-empty-pattern
+// eslint-disable-next-line no-empty-pattern -- Playwright reads a fixture's dependencies from this destructuring; this one has none
 const writeBigInvoiceFile = async ({}: object, use: UsePath, testInfo: TestInfo): Promise<void> => {
   const path = testInfo.outputPath('big-invoice.json');
 

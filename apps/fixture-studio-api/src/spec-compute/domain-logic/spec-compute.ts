@@ -90,6 +90,7 @@ const runOnWorker = async (worker: Worker, task: SpecTask, options: SpecComputeO
       void worker.terminate();
 
       if (error === undefined) resolve(value);
+      // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- an abort reason can be any value, and the caller must get it unchanged
       else reject(error);
     };
     const onTimeout = (): void => settle(tooExpensive());

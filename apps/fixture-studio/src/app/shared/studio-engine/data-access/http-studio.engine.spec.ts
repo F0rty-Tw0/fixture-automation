@@ -22,7 +22,6 @@ import type {
 } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { HttpStudioEngine } from './http-studio.engine.ts';
 import {
   AI_PROMPT_RESULT_STUB,
   CLI_TOOLS_RESULT_STUB,
@@ -36,6 +35,7 @@ import { rejectionOf } from '../../../test/utils/promise.spec.util.ts';
 import { configureStudioHttp } from '../../../test/utils/studio-http.spec.util.ts';
 import type { EngineCall, EngineStreamCall, StudioEngine } from '../common/engine.type.ts';
 import { STUDIO_ENGINE } from '../common/studio-engine.token.ts';
+import { HttpStudioEngine } from './http-studio.engine.ts';
 
 const HTTP_ENGINE: Provider = { provide: STUDIO_ENGINE, useClass: HttpStudioEngine };
 const URL_SOURCE: LoadSpecBody = { url: 'https://example.com/openapi.json' };
@@ -207,6 +207,6 @@ describe('FEATURE: HttpStudioEngine', (): void => {
 
     await expect(filling).resolves.toStrictEqual(result);
     expect(progress.map((event) => event.text)).toStrictEqual(['started']);
-    expect(request.request.reportProgress).toBe(true);
+    expect(request.request.reportDownloadProgress).toBe(true);
   });
 });

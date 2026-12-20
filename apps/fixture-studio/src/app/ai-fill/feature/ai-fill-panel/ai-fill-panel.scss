@@ -5,7 +5,7 @@
   min-width: 0;
 }
 
-.fill__provider {
+.ai-fill-panel__provider {
   display: grid;
   gap: var(--fs-space-2);
   padding: var(--fs-space-3) var(--fs-space-4);
@@ -14,7 +14,7 @@
   border-radius: var(--fs-radius-md);
 }
 
-.fill__provider-line {
+.ai-fill-panel__provider-line {
   display: flex;
   gap: var(--fs-space-2);
   align-items: center;
@@ -23,7 +23,7 @@
   color: var(--fs-ink-muted);
 }
 
-.fill__chip {
+.ai-fill-panel__chip {
   padding: 0 var(--fs-space-2);
   font-weight: 600;
   line-height: 1.8;
@@ -33,93 +33,93 @@
   border-radius: var(--fs-radius-sm);
 }
 
-.fill__chip--mock {
+.ai-fill-panel__chip--mock {
   color: var(--fs-accent-strong);
   background: var(--fs-accent-soft);
   border-color: currentcolor;
 }
 
-.fill__hint--problem {
+.ai-fill-panel__hint--problem {
   color: var(--fs-danger);
 }
 
-.fill__retry {
+.ai-fill-panel__retry {
   margin-inline-start: var(--fs-space-1);
 }
 
-.fill__availability {
+.ai-fill-panel__availability {
   font-size: var(--fs-text-xs);
   font-weight: 600;
   color: var(--fs-ink-muted);
 }
 
-.fill__explain {
+.ai-fill-panel__explain {
   max-width: 70ch;
   margin: 0;
   font-size: var(--fs-text-sm);
   color: var(--fs-ink);
 }
 
-.fill__opt-in {
+.ai-fill-panel__opt-in {
   display: grid;
   gap: 0;
 }
 
 // The checkbox's touch target pads its box; pulling it left lines the box up with the text above.
-.fill__opt-in-check {
+.ai-fill-panel__opt-in-check {
   margin-left: calc(-1 * var(--fs-space-2));
 }
 
 // Indented to the checkbox label, so the status and hint read as part of the option at any width.
-.fill__opt-in-detail {
+.ai-fill-panel__opt-in-detail {
   display: grid;
   max-width: 70ch;
   margin-left: 1.75rem;
 }
 
-.fill__opt-in-hint {
+.ai-fill-panel__opt-in-hint {
   margin: 0;
   font-size: var(--fs-text-xs);
   color: var(--fs-ink-muted);
 }
 
-.fill__note {
+.ai-fill-panel__note {
   margin: 0;
   font-size: var(--fs-text-sm);
   color: var(--fs-danger);
 }
 
 // The on-device model's own sub-step: missing, downloading, ready.
-.fill__model {
+.ai-fill-panel__model {
   display: grid;
   gap: var(--fs-space-2);
   justify-items: start;
   padding-top: var(--fs-space-2);
   border-top: 1px solid var(--fs-line);
 
-  > mat-progress-bar {
+  > .ai-fill-panel__model-progress {
     justify-self: stretch;
   }
 }
 
-.fill__model-text {
+.ai-fill-panel__model-text {
   max-width: 70ch;
   margin: 0;
   font-size: var(--fs-text-sm);
   color: var(--fs-ink);
 }
 
-.fill__model-action {
+.ai-fill-panel__model-action {
   margin-left: calc(-1 * var(--fs-space-2));
 }
 
-.fill__download-label {
+.ai-fill-panel__download-label {
   font-size: var(--fs-text-xs);
   font-variant-numeric: tabular-nums;
   color: var(--fs-ink-muted);
 }
 
-.fill__form {
+.ai-fill-panel__form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
@@ -128,21 +128,21 @@
   align-items: start;
 }
 
-.fill__scenario {
+.ai-fill-panel__scenario {
   grid-column: 1 / -1;
 }
 
-.fill__actions {
+.ai-fill-panel__actions {
   display: flex;
   grid-column: 1 / -1;
   gap: var(--fs-space-2);
 }
 
-.fill__section {
+.ai-fill-panel__section {
   min-width: 0;
 }
 
-.fill__section-title {
+.ai-fill-panel__section-title {
   margin-bottom: var(--fs-space-2);
   font-size: var(--fs-text-sm);
   font-weight: 600;
@@ -150,7 +150,7 @@
 }
 
 @media (width < 48rem) {
-  .fill__form {
+  .ai-fill-panel__form {
     grid-template-columns: minmax(0, 1fr);
   }
 }

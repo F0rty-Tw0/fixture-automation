@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 :host {
   display: block;
   min-width: 0;
@@ -6,11 +8,11 @@
   scroll-margin-top: 5rem;
 }
 
-.workspace__error {
+.workspace-step__error {
   margin-bottom: var(--fs-space-3);
 }
 
-.workspace__tabs {
+.workspace-step__tabs {
   min-width: 0;
   background: var(--fs-surface);
   border: 1px solid var(--fs-line);
@@ -18,7 +20,7 @@
 }
 
 // A long path is cut with an ellipsis instead of widening the tab strip; the badge stays on the same line.
-.workspace__tab-label {
+.workspace-step__tab-label {
   display: inline-block;
   max-width: 28rem;
   overflow: hidden;
@@ -29,16 +31,20 @@
   white-space: nowrap;
 }
 
-.workspace__formats {
+.workspace-step__formats {
   // Format tabs sit under the endpoint tabs: shorter, smaller and quieter until chosen.
-  --mat-tab-container-height: 2.25rem;
-  --mat-tab-label-text-size: var(--fs-text-sm);
-  --mat-tab-inactive-label-text-color: var(--fs-ink-muted);
+  @include mat.tabs-overrides(
+    (
+      container-height: 2.25rem,
+      label-text-size: var(--fs-text-sm),
+      inactive-label-text-color: var(--fs-ink-muted)
+    )
+  );
 
   padding: 0 var(--fs-space-4);
 }
 
-.workspace__file {
+.workspace-step__file {
   margin-left: var(--fs-space-2);
   font-family: var(--fs-font-mono);
   font-size: var(--fs-text-xs);
@@ -46,12 +52,12 @@
   color: var(--fs-ink-muted);
 }
 
-.workspace__document {
+.workspace-step__document {
   display: block;
   padding: var(--fs-space-3) 0 var(--fs-space-4);
 }
 
-.workspace__empty {
+.workspace-step__empty {
   max-width: 44ch;
   margin: 0;
   color: var(--fs-ink-muted);

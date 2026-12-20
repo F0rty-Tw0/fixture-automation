@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 :host {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -5,87 +7,91 @@
   min-width: 0;
 }
 
-.compare__intro {
+.compare-panel__intro {
   max-width: 70ch;
   margin: 0;
   font-size: var(--fs-text-sm);
   color: var(--fs-ink-muted);
 }
 
-.compare__source {
+.compare-panel__source {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: var(--fs-space-4);
   align-items: stretch;
 }
 
-.compare__paste {
+.compare-panel__paste {
   display: grid;
   gap: var(--fs-space-2);
   justify-items: start;
 }
 
-.compare__paste-field {
+.compare-panel__paste-field {
   width: 100%;
 }
 
-.compare__source-error {
+.compare-panel__source-error {
   margin: 0;
   font-size: var(--fs-text-sm);
   color: var(--fs-danger);
 }
 
-.compare__run {
+.compare-panel__run {
   display: grid;
   gap: var(--fs-space-2);
 }
 
 // Top-aligned and one field tall, so the envelope hint hangs under its field without shifting its neighbours.
-.compare__options {
+.compare-panel__options {
   display: flex;
   flex-wrap: wrap;
   gap: var(--fs-space-2) var(--fs-space-4);
   align-items: flex-start;
 }
 
-.compare__submit {
-  --mat-button-filled-container-height: var(--fs-control-height);
-  --mat-button-outlined-container-height: var(--fs-control-height);
+.compare-panel__submit {
+  @include mat.button-overrides(
+    (
+      filled-container-height: var(--fs-control-height),
+      outlined-container-height: var(--fs-control-height)
+    )
+  );
 }
 
-.compare__loaded,
-.compare__reading {
+.compare-panel__loaded,
+.compare-panel__reading {
   margin: 0;
   font-size: var(--fs-text-sm);
   color: var(--fs-ink-muted);
 }
 
-.compare__name {
+.compare-panel__name {
   font-family: var(--fs-font-mono);
   color: var(--fs-ink);
 }
 
-.compare__shape {
+.compare-panel__shape {
   width: min(20rem, 100%);
 }
 
-.compare__diff {
+.compare-panel__diff {
   min-width: 0;
 }
 
-.compare__diff-summary {
+.compare-panel__diff-summary {
   margin-bottom: var(--fs-space-2);
   font-size: var(--fs-text-sm);
   font-weight: 600;
   cursor: pointer;
 }
 
-.compare__diff-view {
+.compare-panel__diff-view {
   min-width: 0;
 }
 
 @media (width < 56rem) {
-  .compare__source {
+  .compare-panel__source {
     grid-template-columns: minmax(0, 1fr);
   }
 }

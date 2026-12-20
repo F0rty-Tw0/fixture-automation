@@ -3,9 +3,9 @@ import { TestBed } from '@angular/core/testing';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { FillSourceList } from './fill-source-list.ts';
 import { requiredElement, textAt, textsAt } from '../../../test/utils/fixture-dom.spec.util.ts';
 import type { FilledPath } from '../../../workbench/common/ai-fill.type.ts';
+import { FillSourceList } from './fill-source-list.ts';
 
 const MIXED: FilledPath[] = [
   { path: 'memo', source: 'ai' },
@@ -37,13 +37,17 @@ describe('FEATURE: FillSourceList', (): void => {
     });
 
     it('WHEN rendered THEN lists each path with its source', (): void => {
-      expect(textsAt(fixture, '.sources__path')).toStrictEqual(['memo', 'customer.id', 'status']);
-      expect(textsAt(fixture, '.sources__source')).toStrictEqual(['Filled by AI', 'Filled by AI', 'Generated from the schema']);
+      expect(textsAt(fixture, '.fill-source-list__path')).toStrictEqual(['memo', 'customer.id', 'status']);
+      expect(textsAt(fixture, '.fill-source-list__source')).toStrictEqual([
+        'Filled by AI',
+        'Filled by AI',
+        'Generated from the schema'
+      ]);
     });
 
     it('WHEN rendered THEN counts each source that filled something, open', (): void => {
-      expect(textAt(fixture, '.sources__counts')).toBe('Filled by AI: 2 · Generated from the schema: 1');
-      expect(requiredElement(fixture, '.sources').hasAttribute('open')).toBe(true);
+      expect(textAt(fixture, '.fill-source-list__counts')).toBe('Filled by AI: 2 · Generated from the schema: 1');
+      expect(requiredElement(fixture, '.fill-source-list').hasAttribute('open')).toBe(true);
     });
   });
 
@@ -52,7 +56,7 @@ describe('FEATURE: FillSourceList', (): void => {
 
     await fixture.whenStable();
 
-    expect(requiredElement(fixture, '.sources').hasAttribute('open')).toBe(false);
-    expect(textAt(fixture, '.sources__counts')).toBe('Still broken: 21');
+    expect(requiredElement(fixture, '.fill-source-list').hasAttribute('open')).toBe(false);
+    expect(textAt(fixture, '.fill-source-list__counts')).toBe('Still broken: 21');
   });
 });

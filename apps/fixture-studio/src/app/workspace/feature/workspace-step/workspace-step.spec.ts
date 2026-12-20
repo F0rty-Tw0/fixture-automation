@@ -8,7 +8,6 @@ import type { Endpoint, GenerateResult, GeneratedFixture, LoadedSpec } from '@fi
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { WorkspaceStep } from './workspace-step.ts';
 import { provideHttpStudioEngine } from '../../../shared/studio-engine/domain-logic/studio-engine.provider.ts';
 import { FixtureGeneration } from '../../../spec/domain-logic/fixture-generation.service.ts';
 import { SpecBrowser } from '../../../spec/domain-logic/spec-browser.service.ts';
@@ -16,6 +15,7 @@ import { scrollIntoViewMock } from '../../../test/mocks/browser.mock.ts';
 import { ENDPOINT_STUB, GENERATED_FIXTURE_STUB, LOADED_SPEC_STUB } from '../../../test/stubs/studio.stub.ts';
 import { hostOf, textsAt } from '../../../test/utils/fixture-dom.spec.util.ts';
 import { answerGenerate, answerSpecLoad, configureStudioHttp, settle } from '../../../test/utils/studio-http.spec.util.ts';
+import { WorkspaceStep } from './workspace-step.ts';
 
 const STUDIO_ENGINE = provideHttpStudioEngine();
 
@@ -30,10 +30,10 @@ const CREATE_FIXTURE: GeneratedFixture = {
 };
 const RESULT: GenerateResult = { fixtures: [LIST_FIXTURE, CREATE_FIXTURE] };
 
-const ENDPOINT_TABS = MatTabGroupHarness.with({ selector: '.workspace__tabs' });
-const FORMAT_TABS = MatTabGroupHarness.with({ selector: '.workspace__formats' });
+const ENDPOINT_TABS = MatTabGroupHarness.with({ selector: '.workspace-step__tabs' });
+const FORMAT_TABS = MatTabGroupHarness.with({ selector: '.workspace-step__formats' });
 
-const tabLabels = (fixture: ComponentFixture<WorkspaceStep>): string[] => textsAt(fixture, '.workspace__tab-label');
+const tabLabels = (fixture: ComponentFixture<WorkspaceStep>): string[] => textsAt(fixture, '.workspace-step__tab-label');
 
 describe('FEATURE: WorkspaceStep', (): void => {
   let http: HttpTestingController;
@@ -59,7 +59,7 @@ describe('FEATURE: WorkspaceStep', (): void => {
   it('GIVEN nothing generated WHEN rendered THEN explains how to fill the workspace', (): void => {
     const host = hostOf(fixture);
 
-    expect(host.querySelector('.workspace__empty')?.textContent).toContain('press Generate');
+    expect(host.querySelector('.workspace-step__empty')?.textContent).toContain('press Generate');
   });
 
   it('GIVEN nothing generated WHEN rendered THEN leaves the scroll position alone', (): void => {
@@ -79,7 +79,7 @@ describe('FEATURE: WorkspaceStep', (): void => {
       const host = hostOf(fixture);
 
       expect(host.querySelector('mat-progress-bar')).toBeNull();
-      expect(host.querySelector('.workspace__empty')?.textContent).toBe('Generating fixtures…');
+      expect(host.querySelector('.workspace-step__empty')?.textContent).toBe('Generating fixtures…');
       request.flush(RESULT);
     });
 
@@ -121,7 +121,7 @@ describe('FEATURE: WorkspaceStep', (): void => {
       await settle();
       const host = hostOf(fixture);
 
-      expect(host.querySelector('.notice__message')?.textContent).toBe('Unknown spec id.');
+      expect(host.querySelector('.api-error-notice__message')?.textContent).toBe('Unknown spec id.');
     });
   });
 });

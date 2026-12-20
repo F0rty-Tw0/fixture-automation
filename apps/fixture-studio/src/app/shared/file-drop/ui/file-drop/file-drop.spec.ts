@@ -3,8 +3,8 @@ import { TestBed } from '@angular/core/testing';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { FileDrop } from './file-drop.ts';
 import { requiredElement, textAt } from '../../../../test/utils/fixture-dom.spec.util.ts';
+import { FileDrop } from './file-drop.ts';
 
 describe('FEATURE: FileDrop', (): void => {
   let fixture: ComponentFixture<FileDrop>;
@@ -21,7 +21,7 @@ describe('FEATURE: FileDrop', (): void => {
   });
 
   it('GIVEN inputs WHEN rendered THEN labels the picker and limits the file types', (): void => {
-    expect(textAt(fixture, '.drop__title')).toBe('Drop a fixture');
+    expect(textAt(fixture, '.file-drop__title')).toBe('Drop a fixture');
     expect(requiredElement(fixture, 'input').getAttribute('accept')).toBe('.json');
   });
 
@@ -57,23 +57,23 @@ describe('FEATURE: FileDrop', (): void => {
     const dataTransfer = { files: [file] };
 
     Object.defineProperty(drop, 'dataTransfer', { value: dataTransfer });
-    requiredElement(fixture, '.drop').dispatchEvent(drop);
+    requiredElement(fixture, '.file-drop').dispatchEvent(drop);
 
     expect(picked).toStrictEqual([file]);
     expect(drop.defaultPrevented).toBe(true);
   });
 
   it('GIVEN a drag over the zone WHEN it leaves THEN drops the highlight', async (): Promise<void> => {
-    const zone = requiredElement(fixture, '.drop');
+    const zone = requiredElement(fixture, '.file-drop');
 
     zone.dispatchEvent(new Event('dragover', { cancelable: true }));
     await fixture.whenStable();
-    const isHighlighted = zone.classList.contains('drop--active');
+    const isHighlighted = zone.classList.contains('file-drop--active');
 
     zone.dispatchEvent(new Event('dragleave'));
     await fixture.whenStable();
 
     expect(isHighlighted).toBe(true);
-    expect(zone.classList.contains('drop--active')).toBe(false);
+    expect(zone.classList.contains('file-drop--active')).toBe(false);
   });
 });

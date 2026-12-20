@@ -22,7 +22,7 @@ const expandedFor = (state: StepState, previous: boolean | undefined): boolean =
     '[attr.data-state]': 'state()',
     '[attr.data-expanded]': 'isExpanded()',
     '[attr.aria-labelledby]': 'headingId()',
-    '[class.step--last]': 'isLast()',
+    '[class.studio-step--last]': 'isLast()',
     role: 'region'
   }
 })

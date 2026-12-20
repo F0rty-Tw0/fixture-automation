@@ -6,7 +6,6 @@ import { TestBed } from '@angular/core/testing';
 import type { AiFillEvent, AiModelsResult, ApiErrorBody, FillSource } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AiFillPanel } from './ai-fill-panel.ts';
 import { provideHttpStudioEngine } from '../../../shared/studio-engine/domain-logic/studio-engine.provider.ts';
 import { SpecBrowser } from '../../../spec/domain-logic/spec-browser.service.ts';
 import { rangeRectsMock } from '../../../test/mocks/browser.mock.ts';
@@ -22,6 +21,7 @@ import { answerSpecLoad, configureStudioHttp, settle } from '../../../test/utils
 import { FixtureComparison } from '../../../workbench/domain-logic/fixture-comparison.service.ts';
 import { provideFixtureWorkbench } from '../../../workbench/domain-logic/fixture-workbench.provider.ts';
 import { answerPanel, mergeRequest, runButton } from '../../test/utils/ai-fill-panel.spec.util.ts';
+import { AiFillPanel } from './ai-fill-panel.ts';
 
 const STUDIO_ENGINE = provideHttpStudioEngine();
 const MODELS: AiModelsResult = { models: ['mock-model'], source: 'mock' };
@@ -101,7 +101,7 @@ describe('FEATURE: AiFillPanel results', (): void => {
 
     it('WHEN rendered THEN offers the schema-complete fixture instead', (): void => {
       expect(region('Generated fallback')).not.toBeNull();
-      expect(textAt(fixture, '.fallback__title')).toBe('Generated from the schema');
+      expect(textAt(fixture, '.generated-fallback__title')).toBe('Generated from the schema');
     });
 
     it('WHEN rendered THEN the fallback offers the hashed name, once', (): void => {
@@ -117,7 +117,7 @@ describe('FEATURE: AiFillPanel results', (): void => {
       const notice = requiredElement(fixture, 'fs-api-error-notice');
       const position = fallback?.compareDocumentPosition(notice) ?? 0;
 
-      expect(textAt(fixture, '.notice__message')).toBe('claude exited with code 1.');
+      expect(textAt(fixture, '.api-error-notice__message')).toBe('claude exited with code 1.');
       expect(position & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
   });
@@ -129,8 +129,8 @@ describe('FEATURE: AiFillPanel results', (): void => {
     merge.flush(MERGE_RESULT_STUB);
     await render();
 
-    expect(textsAt(fixture, '.notices__lines li')).toStrictEqual(['The model left status out; the schema sample stands in.']);
-    expect(textsAt(fixture, '.sources__source')).toStrictEqual(['Generated from the schema']);
+    expect(textsAt(fixture, '.notice-list__lines li')).toStrictEqual(['The model left status out; the schema sample stands in.']);
+    expect(textsAt(fixture, '.fill-source-list__source')).toStrictEqual(['Generated from the schema']);
   });
 
   it('GIVEN an answer whose merge fails WHEN rendered THEN still shows the AI answer beside the fallback', async (): Promise<void> => {
@@ -140,9 +140,9 @@ describe('FEATURE: AiFillPanel results', (): void => {
     merge.flush(MERGE_FAILURE, SERVER_ERROR);
     await render();
 
-    expect(textAt(fixture, '.fallback__title')).toBe('Generated from the schema');
-    expect(textsAt(fixture, '.fill__section-title')).toContain('Filled values');
-    expect(textAt(fixture, '.notice__message')).toBe(MERGE_FAILURE.message);
+    expect(textAt(fixture, '.generated-fallback__title')).toBe('Generated from the schema');
+    expect(textsAt(fixture, '.ai-fill-panel__section-title')).toContain('Filled values');
+    expect(textAt(fixture, '.api-error-notice__message')).toBe(MERGE_FAILURE.message);
   });
 
   describe('GIVEN a merged fill', (): void => {
@@ -155,14 +155,14 @@ describe('FEATURE: AiFillPanel results', (): void => {
     });
 
     it('WHEN rendered THEN credits AI for the filled value', (): void => {
-      expect(textsAt(fixture, '.sources__source')).toStrictEqual(['Filled by AI']);
+      expect(textsAt(fixture, '.fill-source-list__source')).toStrictEqual(['Filled by AI']);
     });
 
     it('WHEN rendered THEN only the merged fixture offers the hashed name, not the filled values', (): void => {
       const toggles = hostOf(fixture).querySelectorAll('mat-slide-toggle');
       const mergeToggle = region('Merge result')?.querySelector('mat-slide-toggle');
 
-      expect(textsAt(fixture, '.fill__section-title')).toContain('Filled values');
+      expect(textsAt(fixture, '.ai-fill-panel__section-title')).toContain('Filled values');
       expect(toggles).toHaveLength(1);
       expect(mergeToggle).toBeInstanceOf(HTMLElement);
     });
@@ -173,16 +173,16 @@ describe('FEATURE: AiFillPanel results', (): void => {
       http.expectOne('/api/fixture-name?method=GET&url=/v1/invoices&subdirectory=').flush({ fileName: 'hash.json' });
       await render();
 
-      expect(textAt(fixture, '[aria-label="Merge result"] .bar__file')).toBe('hash.json');
+      expect(textAt(fixture, '[aria-label="Merge result"] .copy-export-bar__file')).toBe('hash.json');
     });
 
     it('WHEN a re-run fails THEN drops the earlier merge and offers the fallback beside the error', async (): Promise<void> => {
       fillWith(CLI_ERROR);
       await render();
 
-      expect(hostOf(fixture).querySelector('.merge__badge')).toBeNull();
+      expect(hostOf(fixture).querySelector('.merge-result__badge')).toBeNull();
       expect(region('Generated fallback')).not.toBeNull();
-      expect(textAt(fixture, '.notice__message')).toBe('claude exited with code 1.');
+      expect(textAt(fixture, '.api-error-notice__message')).toBe('claude exited with code 1.');
     });
   });
 });

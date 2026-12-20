@@ -1,16 +1,16 @@
-<p class="compare__intro">
+<p class="compare-panel__intro">
   Drop or paste a fixture you already have. It is read in this browser, never uploaded, and compared with the schema right away.
 </p>
 
-<section aria-label="Existing fixture" class="compare__source">
+<section aria-label="Existing fixture" class="compare-panel__source">
   <fs-file-drop
     accept=".json,.ts,.js,.mts,.cts,application/json"
     heading="Drop an existing fixture"
     hint=".json or .ts, read in this browser; a .ts file is parsed for literals, never run"
     (picked)="readFile($event)" />
 
-  <div class="compare__paste">
-    <mat-form-field appearance="outline" class="compare__paste-field" subscriptSizing="dynamic">
+  <div class="compare-panel__paste">
+    <mat-form-field appearance="outline" class="compare-panel__paste-field" subscriptSizing="dynamic">
       <mat-label>Or paste the fixture</mat-label>
       <textarea [formField]="compareForm.pasted" matInput rows="4"></textarea>
     </mat-form-field>
@@ -19,15 +19,15 @@
 </section>
 
 @if (comparison.readingName(); as name) {
-<p class="compare__reading" role="status">Reading <code>{{ name }}</code>…</p>
+<p class="compare-panel__reading" role="status">Reading <code>{{ name }}</code>…</p>
 <mat-progress-bar aria-label="Reading fixture" mode="indeterminate" />
 } @if (comparison.sourceError(); as message) {
-<p class="compare__source-error" role="alert">{{ message }}</p>
+<p class="compare-panel__source-error" role="alert">{{ message }}</p>
 } @if (comparison.existing(); as existing) {
-<div class="compare__run">
-  <p class="compare__loaded">Comparing <span class="compare__name">{{ existing.name }}</span></p>
-  <div class="compare__options">
-    <mat-form-field appearance="outline" class="compare__shape" subscriptSizing="dynamic">
+<div class="compare-panel__run">
+  <p class="compare-panel__loaded">Comparing <span class="compare-panel__name">{{ existing.name }}</span></p>
+  <div class="compare-panel__options">
+    <mat-form-field appearance="outline" class="compare-panel__shape" subscriptSizing="dynamic">
       <mat-label>Envelope property</mat-label>
       <mat-select [formField]="compareForm.objectShape" (selectionChange)="compare()">
         <mat-option value="">None — the fixture is the payload</mat-option>
@@ -40,7 +40,7 @@
     <button
       [disabled]="comparison.isComparing()"
       [matButton]="isCurrent() ? 'outlined' : 'filled'"
-      class="compare__submit"
+      class="compare-panel__submit"
       type="button"
       (click)="compare()">
       Compare with schema
@@ -54,13 +54,13 @@
 } @if (warnings().length > 0) {
 <fs-notice-list [lines]="warnings()" heading="Parts of the compare fell back; the result below is still complete" />
 } @if (completeDocument(); as document) {
-<details class="compare__diff" open>
-  <summary class="compare__diff-summary">Your fixture beside the schema-complete one</summary>
+<details class="compare-panel__diff" open>
+  <summary class="compare-panel__diff-summary">Your fixture beside the schema-complete one</summary>
   <fs-document-view
     [document]="document"
     [highlights]="highlights.complete()"
     [original]="comparison.existing()?.pretty"
     [originalHighlights]="highlights.existing()"
-    class="compare__diff-view" />
+    class="compare-panel__diff-view" />
 </details>
 }

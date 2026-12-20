@@ -8,7 +8,7 @@ import { requiredElement } from '../../../test/utils/fixture-dom.spec.util.ts';
 
 /** The AI fill panel's Fill button. */
 export const runButton = <TComponent>(fixture: ComponentFixture<TComponent>): HTMLButtonElement => {
-  const button = requiredElement(fixture, '.fill__actions button');
+  const button = requiredElement(fixture, '.ai-fill-panel__actions button');
 
   if (!(button instanceof HTMLButtonElement)) throw new Error('The run button is missing.');
 

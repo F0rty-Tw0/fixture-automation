@@ -11,12 +11,12 @@ import { MatSelectHarness } from '@angular/material/select/testing';
 import type { Endpoint, LoadedSpec } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { EndpointsStep } from './endpoints-step.ts';
 import { provideHttpStudioEngine } from '../../../shared/studio-engine/domain-logic/studio-engine.provider.ts';
 import { SpecBrowser } from '../../../spec/domain-logic/spec-browser.service.ts';
 import { ENDPOINT_STUB, LOADED_SPEC_STUB } from '../../../test/stubs/studio.stub.ts';
 import { hostOf, textsAt } from '../../../test/utils/fixture-dom.spec.util.ts';
 import { answerSpecLoad, configureStudioHttp } from '../../../test/utils/studio-http.spec.util.ts';
+import { EndpointsStep } from './endpoints-step.ts';
 
 const STUDIO_ENGINE = provideHttpStudioEngine();
 
@@ -57,7 +57,7 @@ describe('FEATURE: EndpointsStep', (): void => {
     it('WHEN rendered THEN heads the step with title, version, and endpoint count', (): void => {
       const host = hostOf(fixture);
 
-      expect(host.querySelector('.spec')?.textContent).toMatch(/Billing API\s*v1\.0\.0\s*3 endpoints/u);
+      expect(host.querySelector('.endpoints-step__spec')?.textContent).toMatch(/Billing API\s*v1\.0\.0\s*3 endpoints/u);
     });
 
     it('WHEN rendered THEN lists every endpoint, unsupported ones disabled', async (): Promise<void> => {
@@ -137,7 +137,7 @@ describe('FEATURE: EndpointsStep', (): void => {
 
       const host = hostOf(fixture);
 
-      expect(host.querySelector('.options__error')?.textContent).toBe('Pick at least one format.');
+      expect(host.querySelector('.endpoints-step__options-error')?.textContent).toBe('Pick at least one format.');
     });
   });
 });

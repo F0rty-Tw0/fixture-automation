@@ -3,12 +3,12 @@
   min-width: 0;
 }
 
-.broken {
+.broken-value-list {
   min-width: 0;
 }
 
 // The summary is the list's heading and its fold toggle.
-.broken__heading {
+.broken-value-list__heading {
   display: flex;
   gap: var(--fs-space-2);
   align-items: center;
@@ -18,7 +18,7 @@
   cursor: pointer;
 }
 
-.broken__count {
+.broken-value-list__count {
   min-width: 1.5rem;
   padding: 0 var(--fs-space-2);
   font-variant-numeric: tabular-nums;
@@ -28,12 +28,12 @@
   border-radius: var(--fs-radius-sm);
 }
 
-.broken__count--none {
+.broken-value-list__count--none {
   color: var(--fs-ink-muted);
   background: var(--fs-surface-sunken);
 }
 
-.broken__list {
+.broken-value-list__list {
   max-height: min(50vh, 28rem);
   padding: 0;
   margin: 0;
@@ -46,7 +46,7 @@
 }
 
 // Path, value, reason in three columns; the value is cut to one line, the path and reason wrap anywhere.
-.broken__row {
+.broken-value-list__row {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 3fr);
   gap: var(--fs-space-1) var(--fs-space-3);
@@ -59,31 +59,31 @@
   }
 }
 
-.broken__path {
+.broken-value-list__path {
   color: var(--fs-ink);
   overflow-wrap: anywhere;
 }
 
-.broken__value {
+.broken-value-list__value {
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--fs-ink-muted);
   white-space: nowrap;
 }
 
-.broken__reason {
+.broken-value-list__reason {
   color: var(--fs-danger);
   overflow-wrap: anywhere;
 }
 
-.broken__none {
+.broken-value-list__none {
   margin: 0;
   font-size: var(--fs-text-sm);
   color: var(--fs-ink-muted);
 }
 
 @media (width < 48rem) {
-  .broken__row {
+  .broken-value-list__row {
     grid-template-columns: minmax(0, 1fr);
   }
 }

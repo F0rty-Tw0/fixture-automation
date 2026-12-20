@@ -3,17 +3,17 @@ import { TestBed } from '@angular/core/testing';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { StudioStep } from './studio-step.ts';
 import { hostOf, requiredElement } from '../../../test/utils/fixture-dom.spec.util.ts';
 import type { StepState } from '../../common/studio.type.ts';
+import { StudioStep } from './studio-step.ts';
 
 describe('FEATURE: StudioStep', (): void => {
   let fixture: ComponentFixture<StudioStep>;
   let host: HTMLElement;
 
-  const toggle = (): HTMLElement => requiredElement(fixture, '.step__toggle');
+  const toggle = (): HTMLElement => requiredElement(fixture, '.studio-step__toggle');
 
-  const body = (): HTMLElement => requiredElement(fixture, '.step__body');
+  const body = (): HTMLElement => requiredElement(fixture, '.studio-step__body');
 
   const render = async (state: StepState): Promise<void> => {
     fixture.componentRef.setInput('state', state);
@@ -38,7 +38,7 @@ describe('FEATURE: StudioStep', (): void => {
 
     it('WHEN rendered THEN exposes its rail state and status', (): void => {
       expect(host.dataset['state']).toBe('active');
-      expect(host.querySelector('.step__status')?.textContent).toBe('2 of 9 selected');
+      expect(host.querySelector('.studio-step__status')?.textContent).toBe('2 of 9 selected');
     });
 
     it('WHEN rendered THEN is expanded and its toggle controls the body', (): void => {
@@ -95,6 +95,6 @@ describe('FEATURE: StudioStep', (): void => {
     fixture.componentRef.setInput('isLast', true);
     await fixture.whenStable();
 
-    expect(host.classList).toContain('step--last');
+    expect(host.classList).toContain('studio-step--last');
   });
 });

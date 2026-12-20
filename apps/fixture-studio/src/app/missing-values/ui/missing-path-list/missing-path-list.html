@@ -1,25 +1,25 @@
-<details class="missing" open>
-  <summary class="missing__heading">
+<details class="missing-path-list" open>
+  <summary class="missing-path-list__heading">
     {{ heading() }}
-    <span [class.missing__count--none]="paths().length === 0" class="missing__count">{{ paths().length }}</span>
+    <span [class.missing-path-list__count--none]="paths().length === 0" class="missing-path-list__count">{{ paths().length }}</span>
   </summary>
   @if (paths().length > 0) {
-  <section [attr.aria-label]="heading()" class="missing__groups">
+  <section [attr.aria-label]="heading()" class="missing-path-list__groups">
     @for (group of groups(); track group.root) {
-    <details [open]="isOpen()" class="missing__group">
-      <summary class="missing__summary">
-        <span class="missing__root">{{ group.root }}</span>
-        <span class="missing__group-count">{{ group.paths.length }}</span>
+    <details [open]="isOpen()" class="missing-path-list__group">
+      <summary class="missing-path-list__summary">
+        <span class="missing-path-list__root">{{ group.root }}</span>
+        <span class="missing-path-list__group-count">{{ group.paths.length }}</span>
       </summary>
-      <ul [attr.aria-label]="`${heading()} under ${group.root}`" class="missing__paths">
+      <ul [attr.aria-label]="`${heading()} under ${group.root}`" class="missing-path-list__paths">
         @for (path of group.paths; track path) {
-        <li class="missing__path">{{ path }}</li>
+        <li class="missing-path-list__path">{{ path }}</li>
         }
       </ul>
     </details>
     }
   </section>
   } @else {
-  <p class="missing__none">Nothing is missing: this fixture has every property the schema asks for.</p>
+  <p class="missing-path-list__none">Nothing is missing: this fixture has every property the schema asks for.</p>
   }
 </details>

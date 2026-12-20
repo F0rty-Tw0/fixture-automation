@@ -45,6 +45,7 @@ const httpApiError = (error: HttpErrorResponse): ApiErrorBody => {
   if (isUnreachable) return UNREACHABLE_ERROR;
 
   const bodyless: ApiErrorBody = {
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- the local API speaks HTTP/1.1, where the status text is the real one
     message: `The API answered ${error.status} ${error.statusText} without an error body.`,
     fix: UNREACHABLE_ERROR.fix
   };

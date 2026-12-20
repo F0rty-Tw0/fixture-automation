@@ -2,10 +2,10 @@ import { EditorState } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { highlightExtension, showHighlights } from './code-view-highlight.ts';
-import { fixTooltipExtension } from './code-view-tooltip.ts';
 import { rangeRectsMock } from '../../../../test/mocks/browser.mock.ts';
 import type { LineHighlight } from '../../common/document-view.type.ts';
+import { highlightExtension, showHighlights } from './code-view-highlight.ts';
+import { fixTooltipExtension } from './code-view-tooltip.ts';
 
 /** One line, so jsdom's zero-height layout puts every pointer on it. */
 const DOC = '0';

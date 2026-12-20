@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { antigravityModels } from './antigravity-models.ts';
 import { runAgent } from '../../agent-process/data-access/agent-process.client.ts';
 import { agentArgs } from '../../test/utils/agent-model.spec.util.ts';
+import { antigravityModels } from './antigravity-models.ts';
 
 vi.mock('../../agent-process/data-access/agent-process.client.ts');
 

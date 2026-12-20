@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { discoverModels } from './model-discovery.ts';
-import { selectModel } from './model-select.ts';
 import { antigravityFixture } from '../../agent-provider/domain-logic/antigravity-generation.ts';
 import { processFixture } from '../../test/utils/process-fixture.spec.util.ts';
+import { discoverModels } from './model-discovery.ts';
+import { selectModel } from './model-select.ts';
 
 const CODEX = processFixture('model-discovery', 'codex.mjs');
 

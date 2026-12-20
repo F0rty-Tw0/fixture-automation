@@ -7,10 +7,10 @@ import { MatCheckboxHarness } from '@angular/material/checkbox/testing';
 import type { Endpoint } from '@fixture-automation/fixture-studio-api/contract';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { EndpointList } from './endpoint-list.ts';
 import type { EndpointGroup } from '../../../spec/common/spec.type.ts';
 import { ENDPOINT_STUB } from '../../../test/stubs/studio.stub.ts';
 import { hostOf } from '../../../test/utils/fixture-dom.spec.util.ts';
+import { EndpointList } from './endpoint-list.ts';
 
 const SUPPORTED: Endpoint = { ...ENDPOINT_STUB };
 const UNSUPPORTED: Endpoint = {

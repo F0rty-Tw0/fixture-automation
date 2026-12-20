@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { schemaDocument } from './schema-document.util.ts';
 import { SCHEMA_IDENTIFIER } from '../common/schema-identifier.const.ts';
 import type { SchemaDialect } from '../common/schema.type.ts';
+import { schemaDocument } from './schema-document.util.ts';
 
 const STRING = { type: 'string' };
 const INVOICE_PROPERTIES = { id: STRING };

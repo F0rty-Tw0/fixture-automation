@@ -1,7 +1,7 @@
-import { reachableSchemas } from './reachable-schemas.util.ts';
-import { schemaSuggestion } from './schema-suggestion.util.ts';
 import { FixtureError } from '../../shared/fixture-error/common/fixture.error.ts';
 import type { OpenApiSpec } from '../../shared/openapi-document/common/openapi.type.ts';
+import { reachableSchemas } from './reachable-schemas.util.ts';
+import { schemaSuggestion } from './schema-suggestion.util.ts';
 
 /** The document-level keys a pruned spec keeps; `paths` and everything else is dropped. */
 const header = (spec: OpenApiSpec): OpenApiSpec => {

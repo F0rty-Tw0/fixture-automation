@@ -32,18 +32,33 @@ import { AI_PROMPT_STUB, MISSING_FILE_STUB, PARTIAL_INVOICE_STUB, POPULATED_STUB
 import { expectPromptCalls, releaseModelDownload } from './test/utils/language-model.spec.util.ts';
 import { apiRoute } from './test/utils/route.spec.util.ts';
 
-type AvailabilityCase = {
+type AvailabilityScenario = {
   readonly config: LanguageModelStubConfig;
   readonly label: string;
   readonly provider: string;
 };
 
-const AVAILABILITY_CASES: AvailabilityCase[] = [
+type TitledCase = {
+  readonly title: string;
+};
+
+type AvailabilityCase = AvailabilityScenario & TitledCase;
+
+const AVAILABILITY_SCENARIOS: AvailabilityScenario[] = [
   { config: AVAILABLE_MODEL_STUB, label: 'Ready', provider: 'On-device Chrome AI' },
   { config: DOWNLOADABLE_MODEL_STUB, label: 'Model not downloaded yet', provider: 'On-device Chrome AI' },
   { config: DOWNLOADING_MODEL_STUB, label: 'Downloading the model', provider: 'On-device Chrome AI' },
   { config: UNAVAILABLE_MODEL_STUB, label: 'Not available in this browser', provider: 'Local CLI' }
 ];
+
+const toAvailabilityCase = (scenario: AvailabilityScenario): AvailabilityCase => {
+  const title = `GIVEN Chrome reports the model ${scenario.config.availability}, opting in reads "${scenario.label}"`;
+  const availabilityCase: AvailabilityCase = { ...scenario, title };
+
+  return availabilityCase;
+};
+
+const AVAILABILITY_CASES = AVAILABILITY_SCENARIOS.map(toAvailabilityCase);
 
 const SENT_PROMPT = { endpointId: INVOICE_ENDPOINT_STUB.id, fixture: PARTIAL_INVOICE_STUB, missing: MISSING_FILE_STUB };
 
@@ -68,11 +83,7 @@ const STREAMED_ANSWER = JSON.stringify(POPULATED_STUB);
 
 test.describe('FEATURE: AI fill with on-device Chrome AI', () => {
   for (const availabilityCase of AVAILABILITY_CASES) {
-    const { availability } = availabilityCase.config;
-
-    test(`GIVEN Chrome reports the model ${availability}, opting in reads "${availabilityCase.label}"`, async ({
-      page
-    }): Promise<void> => {
+    test(availabilityCase.title, async ({ page }): Promise<void> => {
       const options: AiFillOptions = { model: availabilityCase.config };
 
       await test.step('WHEN the AI fill step of the compared invoice is opened', async (): Promise<void> =>

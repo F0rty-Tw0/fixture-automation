@@ -4,12 +4,12 @@ import { TestBed } from '@angular/core/testing';
 import type { ApiErrorBody, Endpoint, LoadedSpec } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { SpecBrowser } from './spec-browser.service.ts';
 import { provideHttpStudioEngine } from '../../shared/studio-engine/domain-logic/studio-engine.provider.ts';
 import { ENDPOINT_STUB, LOADED_SPEC_STUB } from '../../test/stubs/studio.stub.ts';
 import { answerSpecLoad, configureStudioHttp, failSpecLoad } from '../../test/utils/studio-http.spec.util.ts';
 import { DEFAULT_ENDPOINT_FILTER } from '../common/spec.const.ts';
 import type { EndpointFilter } from '../common/spec.type.ts';
+import { SpecBrowser } from './spec-browser.service.ts';
 
 const STUDIO_ENGINE = provideHttpStudioEngine();
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseSpecDocument } from './spec-document.util.ts';
 import type { SpecDocumentParse } from '../common/spec-loading.type.ts';
+import { parseSpecDocument } from './spec-document.util.ts';
 
 describe('FEATURE: dropped spec parsing', (): void => {
   it('GIVEN a JSON object WHEN parsed THEN returns it as the document', (): void => {

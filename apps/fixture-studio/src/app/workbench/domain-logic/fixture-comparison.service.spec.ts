@@ -2,10 +2,8 @@ import type { Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import type { EnvelopeResult, LoadedSpec } from '@fixture-automation/fixture-studio-api/contract';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { assert, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FixtureComparison } from './fixture-comparison.service.ts';
-import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
 import type { StudioEngine } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { SpecBrowser } from '../../spec/domain-logic/spec-browser.service.ts';
@@ -13,6 +11,8 @@ import { DIFF_RESULT_STUB, LOADED_SPEC_STUB } from '../../test/stubs/studio.stub
 import { settle } from '../../test/utils/studio-http.spec.util.ts';
 import type { CompareForm } from '../common/comparison.type.ts';
 import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
+import { FixtureComparison } from './fixture-comparison.service.ts';
+import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
 
 const SPEC: LoadedSpec = { ...LOADED_SPEC_STUB, specId: 'spec-1' };
 const PAYLOAD = { id: 1 };
@@ -118,7 +118,8 @@ describe('FEATURE: fixture comparison', (): void => {
 
         const [, body] = vi.mocked(engine.diff).mock.calls[0] ?? [];
 
-        expect(body?.objectShape).toBeUndefined();
+        assert(body, 'expected one diff call');
+        expect(body.objectShape).toBeUndefined();
       });
 
       it('WHEN compared with the default form THEN asks to replace placeholders', async (): Promise<void> => {

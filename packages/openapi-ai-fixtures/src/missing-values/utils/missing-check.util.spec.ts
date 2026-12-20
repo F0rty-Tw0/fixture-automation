@@ -2,10 +2,10 @@ import { readFile } from 'node:fs/promises';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { missingCheck } from './missing-check.util.ts';
-import { parseMissingFile } from './missing-file.util.ts';
 import { integrationFile } from '../../test/utils/integration-project.spec.util.ts';
 import type { MissingFile, MissingVerdict, MissingViolation } from '../common/missing.type.ts';
+import { missingCheck } from './missing-check.util.ts';
+import { parseMissingFile } from './missing-file.util.ts';
 
 const FILLED = { status: 'open' };
 const UNLISTED = { status: 'paid' };
@@ -73,7 +73,7 @@ describe('FEATURE: missing fill check', (): void => {
 
       const compiling = (): unknown => missingCheck(broken);
 
-      expect(compiling).toThrow();
+      expect(compiling).toThrow(/Invalid regular expression/);
     });
   });
 });

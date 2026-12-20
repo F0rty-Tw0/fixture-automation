@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { missingProjection } from './missing-projection.util.ts';
 import type { MissingEntry } from '../common/missing.type.ts';
+import { missingProjection } from './missing-projection.util.ts';
 
 const TEXT_SCHEMA = { type: 'string' } as const;
 const COUNT_SCHEMA = { type: 'integer' } as const;

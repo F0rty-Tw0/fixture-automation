@@ -6,13 +6,13 @@
   border-radius: 0 var(--fs-radius-md) var(--fs-radius-md) 0;
 }
 
-.notices__heading {
+.notice-list__heading {
   margin: 0;
   font-weight: 600;
   color: var(--fs-ink);
 }
 
-.notices__lines {
+.notice-list__lines {
   padding-inline-start: var(--fs-space-5);
   margin: var(--fs-space-1) 0 0;
   font-size: var(--fs-text-sm);

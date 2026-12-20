@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { compileFixtureSchema } from './schema-validator.util.ts';
 import { SCHEMA_IDENTIFIER } from '../common/schema-identifier.const.ts';
+import { compileFixtureSchema } from './schema-validator.util.ts';
 
 const EMAIL_SCHEMA = { type: 'string', format: 'email' };
 const CUSTOM_FORMAT_SCHEMA = { type: 'string', format: 'x-money' };

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { patternPrompt, patternPromptBytes } from './fixture-prompt.util.ts';
 import type { PatternPromptInput } from '../../missing-patterns/common/missing-pattern.type.ts';
 import { missingPatterns } from '../../missing-patterns/utils/path-pattern.util.ts';
 import { isSchemaRecord } from '../../schema/utils/schema-record.util.ts';
+import { patternPrompt, patternPromptBytes } from './fixture-prompt.util.ts';
 
 const MISSING_FIELDS = ['qty', 'sku', 'tax', 'unit', 'note', 'discount'];
 const LINE_COUNT = 1000;

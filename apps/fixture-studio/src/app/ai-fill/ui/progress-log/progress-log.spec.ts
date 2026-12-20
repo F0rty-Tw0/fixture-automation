@@ -4,8 +4,8 @@ import { TestBed } from '@angular/core/testing';
 import type { AiFillProgressEvent } from '@fixture-automation/fixture-studio-api/contract';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { ProgressLog } from './progress-log.ts';
 import { hostOf, textAt, textsAt } from '../../../test/utils/fixture-dom.spec.util.ts';
+import { ProgressLog } from './progress-log.ts';
 
 const STDERR: AiFillProgressEvent = { type: 'progress', stream: 'stderr', text: 'warning: slow' };
 const STATUS: AiFillProgressEvent = { type: 'progress', stream: 'status', text: 'Cancelled.' };
@@ -24,18 +24,18 @@ describe('FEATURE: ProgressLog', (): void => {
 
     expect(hostOf(fixture).getAttribute('role')).toBe('log');
     expect(hostOf(fixture).getAttribute('aria-label')).toBe('AI progress');
-    expect(textAt(fixture, '.log__empty')).toContain('Output appears here');
+    expect(textAt(fixture, '.progress-log__empty')).toContain('Output appears here');
   });
 
   it('GIVEN output WHEN rendered THEN shows each line tagged with its stream', async (): Promise<void> => {
     fixture.componentRef.setInput('lines', [STDERR, STATUS]);
     await fixture.whenStable();
 
-    const lineElements = hostOf(fixture).querySelectorAll<HTMLElement>('.log__line');
+    const lineElements = hostOf(fixture).querySelectorAll<HTMLElement>('.progress-log__line');
     const lines = [...lineElements];
     const streams = lines.map((line) => line.dataset['stream']);
 
-    expect(textsAt(fixture, '.log__line')).toStrictEqual(['warning: slow', 'Cancelled.']);
+    expect(textsAt(fixture, '.progress-log__line')).toStrictEqual(['warning: slow', 'Cancelled.']);
     expect(streams).toStrictEqual(['stderr', 'status']);
   });
 

@@ -3,6 +3,7 @@ packages:
   - 'packages/*'
 allowBuilds:
   '@parcel/watcher': true
+  '@swc/core': false
   esbuild: true
   lmdb: true
   msgpackr-extract: true
@@ -55,21 +56,23 @@ catalogs:
     '@types/node': 24.13.4
     ajv: 8.20.0
     esbuild: 0.28.2
-    eslint: 10.10.0
+    eslint: 10.17.0
     jiti: 2.7.0
-    lint-suite: 2.1.1
+    lint-suite: 4.0.1
     nx: 23.2.1
-    prettier: 3.9.6
-    stylelint: 17.14.1
+    prettier: 3.10.3
+    stylelint: 18.2.0
     # Nx 23.2.1 and typescript-eslint 8.x require the pre-7 compiler API.
     typescript: 6.0.3
     vite: 8.2.2
     vitest: 4.1.11
 
 minimumReleaseAge: 2880
+minimumReleaseAgeExclude:
+  - lint-suite
+  - '@lint-suite/*'
 
 overrides:
-  'lint-suite>@nx/eslint-plugin': 23.2.1
   # https://github.com/advisories/GHSA-7w5x-hrqm-74c2
   'nx@23.2.1>smol-toml': 1.7.1
 patchedDependencies:

@@ -2,10 +2,10 @@ import { pathPattern } from '@fixture-automation/openapi-ai-fixtures';
 import { FixtureError } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { fillChunks } from './fill-chunks.util.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
 import { missingFixture } from '../../test/utils/studio-spec.spec.util.ts';
 import type { FillChunk } from '../common/ai.type.ts';
+import { fillChunks } from './fill-chunks.util.ts';
 
 const SCENARIO = 'An overdue invoice.';
 const INVOICE = { id: 'in_9', amount_due: 5 };

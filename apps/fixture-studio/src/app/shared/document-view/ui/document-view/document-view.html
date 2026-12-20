@@ -1,21 +1,21 @@
 <fs-copy-export-bar [content]="document().content" [fileName]="document().fileName" [hashedExport]="hashedExport()" />
 @if (original() !== undefined) {
-<div class="document__sides">
+<div class="document-view__sides">
   <span>Existing fixture</span>
   <span>{{ document().label }}</span>
 </div>
 } @if (legendOutcomes().length > 0) {
-<ul aria-label="Highlight legend" class="document__legend">
+<ul aria-label="Highlight legend" class="document-view__legend">
   @for (outcome of legendOutcomes(); track outcome) {
-  <li class="document__legend-item">
-    <span [attr.data-outcome]="outcome" aria-hidden="true" class="document__swatch"></span>
+  <li class="document-view__legend-item">
+    <span [attr.data-outcome]="outcome" aria-hidden="true" class="document-view__swatch"></span>
     @if (outcomeMarkers[outcome]; as marker) {
-    <span aria-hidden="true" class="document__glyph">{{ marker }}</span>
+    <span aria-hidden="true" class="document-view__glyph">{{ marker }}</span>
     } {{ outcomeLabels[outcome] }}
   </li>
   } @for (origin of legendOrigins(); track origin) {
-  <li class="document__legend-item">
-    <span aria-hidden="true" class="document__glyph">{{ originMarkers[origin] }}</span>
+  <li class="document-view__legend-item">
+    <span aria-hidden="true" class="document-view__glyph">{{ originMarkers[origin] }}</span>
     {{ originLabels[origin] }}
   </li>
   }
@@ -29,5 +29,5 @@
   [original]="original()"
   [originalHighlights]="originalHighlights()" />
 } @placeholder {
-<div class="document__placeholder">Opening editor…</div>
+<div class="document-view__placeholder">Opening editor…</div>
 }

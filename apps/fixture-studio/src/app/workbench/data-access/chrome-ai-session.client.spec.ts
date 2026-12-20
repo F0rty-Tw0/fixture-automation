@@ -1,12 +1,12 @@
 import type { AiFillProgressEvent } from '@fixture-automation/fixture-studio-api/contract';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { answerInClone, fitsContext } from './chrome-ai-session.client.ts';
 import { languageModelSessionMock } from '../../test/mocks/browser.mock.ts';
 import { AI_PROMPT_RESULT_STUB } from '../../test/stubs/studio.stub.ts';
 import { rejectionOf } from '../../test/utils/promise.spec.util.ts';
 import type { AiRunOptions } from '../common/ai-fill.type.ts';
 import { streamOf } from '../test/utils/stream.spec.util.ts';
+import { answerInClone, fitsContext } from './chrome-ai-session.client.ts';
 
 const SIGNAL = new AbortController().signal;
 const CONSTRAINED_OPTIONS = { responseConstraint: AI_PROMPT_RESULT_STUB.responseSchema, omitResponseConstraintInput: true };

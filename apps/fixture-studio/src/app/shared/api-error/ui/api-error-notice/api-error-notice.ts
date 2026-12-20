@@ -7,7 +7,7 @@ import type { ApiErrorBody } from '@fixture-automation/fixture-studio-api/contra
   selector: 'fs-api-error-notice',
   templateUrl: './api-error-notice.html',
   styleUrl: './api-error-notice.scss',
-  host: { role: 'alert', class: 'notice' }
+  host: { role: 'alert', class: 'api-error-notice' }
 })
 export class ApiErrorNotice {
   public readonly error = input.required<ApiErrorBody>();

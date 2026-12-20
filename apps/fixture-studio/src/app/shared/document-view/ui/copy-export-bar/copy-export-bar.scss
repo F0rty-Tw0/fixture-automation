@@ -6,7 +6,7 @@
   min-height: 2.5rem;
 }
 
-.bar__file {
+.copy-export-bar__file {
   flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -17,14 +17,14 @@
   white-space: nowrap;
 }
 
-.bar__size {
+.copy-export-bar__size {
   flex: none;
   font-size: var(--fs-text-xs);
   font-variant-numeric: tabular-nums;
   color: var(--fs-ink-faint);
 }
 
-.bar__actions {
+.copy-export-bar__actions {
   display: flex;
   flex: 0 1 auto;
   flex-wrap: wrap;
@@ -35,17 +35,17 @@
   margin-left: auto;
 }
 
-.bar__buttons {
+.copy-export-bar__buttons {
   display: flex;
   gap: var(--fs-space-2);
 }
 
-.bar__hash {
+.copy-export-bar__hash {
   margin-right: var(--fs-space-2);
   font-size: var(--fs-text-sm);
 }
 
-.bar__naming {
+.copy-export-bar__naming {
   display: flex;
   flex: 1 0 100%;
   flex-wrap: wrap;
@@ -53,15 +53,15 @@
   align-items: center;
 }
 
-.bar__url {
+.copy-export-bar__url {
   flex: 2 1 16rem;
 }
 
-.bar__subdirectory {
+.copy-export-bar__subdirectory {
   flex: 1 1 10rem;
 }
 
-.bar__reason {
+.copy-export-bar__reason {
   flex: 1 0 100%;
   margin: 0;
   font-size: var(--fs-text-xs);

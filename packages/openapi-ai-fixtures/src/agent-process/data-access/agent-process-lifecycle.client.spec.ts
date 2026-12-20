@@ -2,12 +2,12 @@ import { access } from 'node:fs/promises';
 
 import { describe, expect, it } from 'vitest';
 
-import { runAgent } from './agent-process.client.ts';
 import type { AiFixtureOptions, AiFixtureProgress } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { AI_FIXTURE_OPTIONS_STUB } from '../../test/stubs/ai-fixture-options.stub.ts';
 import { processWorkspace } from '../../test/utils/process-workspace.spec.util.ts';
 import type { AgentCommand } from '../common/agent-process.type.ts';
 import { childCommand } from '../test/utils/process-child.spec.util.ts';
+import { runAgent } from './agent-process.client.ts';
 
 describe('FEATURE: agent process lifecycle', (): void => {
   describe('GIVEN an in-flight child and an AbortSignal', (): void => {
@@ -28,7 +28,7 @@ describe('FEATURE: agent process lifecycle', (): void => {
         controller.abort(new Error('test cancellation'));
 
         await expect(execution).rejects.toThrow(/test cancellation/);
-        await expect(access(cwd)).rejects.toThrow();
+        await expect(access(cwd)).rejects.toThrow('ENOENT');
       } finally {
         await workspace.dispose();
       }
@@ -82,7 +82,7 @@ describe('FEATURE: agent process lifecycle', (): void => {
         const cwd = await workspace.waitForFile('child-cwd.txt');
 
         await expect(execution).rejects.toThrow(/timed out/);
-        await expect(access(cwd)).rejects.toThrow();
+        await expect(access(cwd)).rejects.toThrow('ENOENT');
       } finally {
         await workspace.dispose();
       }
@@ -129,7 +129,7 @@ describe('FEATURE: agent process lifecycle', (): void => {
 
         const cwd = await workspace.waitForFile('child-cwd.txt');
 
-        await expect(access(cwd)).rejects.toThrow();
+        await expect(access(cwd)).rejects.toThrow('ENOENT');
       } finally {
         await workspace.dispose();
       }

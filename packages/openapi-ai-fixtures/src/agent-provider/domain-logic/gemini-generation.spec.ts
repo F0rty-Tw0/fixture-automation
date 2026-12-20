@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { geminiFixture } from './gemini-generation.ts';
 import type { AgentCommand, AgentFile } from '../../agent-process/common/agent-process.type.ts';
 import { runAgent } from '../../agent-process/data-access/agent-process.client.ts';
 import type { AiFixtureOptions, AiFixtureProgress } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
@@ -8,6 +7,7 @@ import { agentArgs, fileRequest, modelRequest } from '../../test/utils/agent-mod
 import { agentResponse } from '../../test/utils/agent-response.spec.util.ts';
 import type { AgentRequest } from '../common/agent-provider.type.ts';
 import { GEMINI_EXCLUDED_TOOLS } from '../common/gemini.const.ts';
+import { geminiFixture } from './gemini-generation.ts';
 
 vi.mock('../../agent-process/data-access/agent-process.client.ts');
 

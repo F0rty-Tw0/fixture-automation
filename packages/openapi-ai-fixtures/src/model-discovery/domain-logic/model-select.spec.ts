@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { answering, silence } from '@fixture-automation/shared/testing';
 
-import { selectModel } from './model-select.ts';
 import type { ModelDiscovery, ModelSelection } from '../common/model.type.ts';
+import { selectModel } from './model-select.ts';
 
 const discovery: ModelDiscovery = { models: ['alpha', 'beta'], source: 'codex-cli' };
 

@@ -3,10 +3,10 @@ import { delimiter } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { detectAiTools } from './ai-tool-install.client.ts';
 import type { AiTool, AiToolInstall } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import type { ProcessWorkspace } from '../../test/common/process.type.ts';
 import { processWorkspace } from '../../test/utils/process-workspace.spec.util.ts';
+import { detectAiTools } from './ai-tool-install.client.ts';
 
 const installedTools = (installs: AiToolInstall[]): AiTool[] => {
   const found = installs.filter((install) => install.installed);

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { loadTypesRenderer } from './openapi-typescript.client.ts';
 import type { TypesRenderer } from '../common/openapi-types.type.ts';
 import { packageNotFound } from '../test/utils/module-not-found.spec.util.ts';
+import { loadTypesRenderer } from './openapi-typescript.client.ts';
 
 const MISSING_TYPESCRIPT = {
   name: 'FixtureError',

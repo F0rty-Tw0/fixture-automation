@@ -2,22 +2,22 @@
   display: block;
 }
 
-.sources {
+.fill-source-list {
   min-width: 0;
 }
 
-.sources__summary {
+.fill-source-list__summary {
   font-size: var(--fs-text-sm);
   font-weight: 600;
 }
 
-.sources__counts {
+.fill-source-list__counts {
   margin-inline-start: var(--fs-space-2);
   font-weight: 400;
   color: var(--fs-ink-muted);
 }
 
-.sources__list {
+.fill-source-list__list {
   display: grid;
   gap: var(--fs-space-1);
   max-height: min(40vh, 16rem);
@@ -27,7 +27,7 @@
   list-style: none;
 }
 
-.sources__item {
+.fill-source-list__item {
   display: flex;
   flex-wrap: wrap;
   gap: var(--fs-space-1) var(--fs-space-3);
@@ -35,27 +35,27 @@
   font-size: var(--fs-text-xs);
 }
 
-.sources__path {
+.fill-source-list__path {
   overflow-wrap: anywhere;
 }
 
 // The same colors as the line marks in the documents, so the list and the highlights read as one key.
-.sources__source {
+.fill-source-list__source {
   padding: 0 var(--fs-space-2);
   font-weight: 600;
-  color: var(--fs-fix);
-  background: color-mix(in oklch, var(--fs-fix) 12%, transparent);
+  color: var(--fill-source-list-fix);
+  background: color-mix(in oklch, var(--fill-source-list-fix) 12%, transparent);
   border-radius: var(--fs-radius-sm);
 }
 
-.sources__source[data-source='ai'] {
-  --fs-fix: var(--fs-fix-ai);
+.fill-source-list__source[data-source='ai'] {
+  --fill-source-list-fix: var(--fs-fix-ai);
 }
 
-.sources__source[data-source='sampler'] {
-  --fs-fix: var(--fs-fix-sampler);
+.fill-source-list__source[data-source='sampler'] {
+  --fill-source-list-fix: var(--fs-fix-sampler);
 }
 
-.sources__source[data-source='unfilled'] {
-  --fs-fix: var(--fs-fix-unfilled);
+.fill-source-list__source[data-source='unfilled'] {
+  --fill-source-list-fix: var(--fs-fix-unfilled);
 }

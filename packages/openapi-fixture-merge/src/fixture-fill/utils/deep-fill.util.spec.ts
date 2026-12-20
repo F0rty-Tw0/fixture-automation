@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { deepFill } from './deep-fill.util.ts';
 import type { FillOptions } from '../common/fixture-fill.type.ts';
 import { holedArray } from '../test/utils/holed-array.spec.util.ts';
+import { deepFill } from './deep-fill.util.ts';
 
 const KEEP_PRESENT: FillOptions = { keepPresent: true };
 const TRAILING_HOLE = holedArray(

@@ -1,6 +1,5 @@
 import type { AiFixtureOptions, AiMissingRequest, MissingValidator, MissingVerdict } from '@fixture-automation/openapi-ai-fixtures';
 
-import { chunkedFill } from './ai-chunked-fill.ts';
 import type { AiFillBody, MissingFile } from '../../contract/common/studio-api.type.ts';
 import type { SalvageMissingTask, SpecCompute, ValidateMissingTask } from '../../spec-compute/common/spec-compute.type.ts';
 import { computeInWorker } from '../../spec-compute/domain-logic/spec-compute.ts';
@@ -8,6 +7,7 @@ import type { SpecStore } from '../../specs/common/specs.type.ts';
 import type { AiFillJob, ChunkedFillRun, FillOutcome, FillRun, MissingSalvager } from '../common/ai.type.ts';
 import { missingScenario } from '../utils/ai-prompt.util.ts';
 import { endpointMissing } from '../utils/endpoint-missing.util.ts';
+import { chunkedFill } from './ai-chunked-fill.ts';
 
 /** Validates the model's fill in a spec worker, so a backtracking `pattern` ends in a 422 instead of stalling the event loop. */
 const workerValidator = (compute: SpecCompute, signal: AbortSignal): MissingValidator => {

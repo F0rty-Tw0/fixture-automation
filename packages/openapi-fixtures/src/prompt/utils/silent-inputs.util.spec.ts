@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { silentInputs } from './silent-inputs.util.ts';
 import type { InputSpec } from '../common/input.type.ts';
+import { silentInputs } from './silent-inputs.util.ts';
 
 const SPEC_URL: InputSpec = { label: 'spec-url', description: 'URL of the spec', example: 'file:///spec.json' };
 const USAGE = 'usage: <spec-url>';

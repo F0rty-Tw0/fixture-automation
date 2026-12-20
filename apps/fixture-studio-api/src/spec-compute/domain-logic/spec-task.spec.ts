@@ -1,10 +1,10 @@
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { runSpecTask } from './spec-task.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
 import { missingFixture, studioSpec } from '../../test/utils/studio-spec.spec.util.ts';
 import type { DiffTask, GenerateTask, MergeTask, SalvageMissingTask, ValidateMissingTask } from '../common/spec-compute.type.ts';
+import { runSpecTask } from './spec-task.ts';
 
 const PARTIAL_INVOICE = { id: 'in_1', amount_due: 1 };
 const UNCOMPILABLE_NAME = { type: 'string', pattern: '(' };

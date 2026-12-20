@@ -8,9 +8,9 @@ import {
 import type { MissingPromptInput } from '@fixture-automation/openapi-ai-fixtures';
 import { FixtureError } from '@fixture-automation/openapi-fixtures';
 
+import type { AiPromptResult, MissingFile } from '../../contract/common/studio-api.type.ts';
 import { missingChunk } from './missing-chunk.util.ts';
 import { responseSchema } from './response-schema.util.ts';
-import type { AiPromptResult, MissingFile } from '../../contract/common/studio-api.type.ts';
 
 const SYSTEM =
   'You fill the missing fields of a JSON test fixture. Follow the instructions inside the JSON request and answer with one JSON value only.';

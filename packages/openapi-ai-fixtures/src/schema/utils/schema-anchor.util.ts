@@ -1,6 +1,6 @@
+import type { SchemaAnchorOwner, SchemaAnchorOwners, SchemaDialect } from '../common/schema.type.ts';
 import { schemaChildren } from './schema-children.util.ts';
 import { isSchemaRecord } from './schema-record.util.ts';
-import type { SchemaAnchorOwner, SchemaAnchorOwners, SchemaDialect } from '../common/schema.type.ts';
 
 type SchemaAnchor = {
   readonly isDocumentResource: boolean;

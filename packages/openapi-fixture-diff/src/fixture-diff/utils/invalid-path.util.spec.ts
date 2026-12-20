@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { invalidPaths } from './invalid-path.util.ts';
 import type { SchemaViolation } from '../common/missing.type.ts';
+import { invalidPaths } from './invalid-path.util.ts';
 
 const LINE = { sku: 7, tags: ['a', 5] };
 const CODES = { '200': 'ok' };

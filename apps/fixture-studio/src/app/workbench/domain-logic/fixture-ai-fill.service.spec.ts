@@ -4,11 +4,6 @@ import { TestBed } from '@angular/core/testing';
 import type { AiToolStatus, AiToolsResult, DiffResult } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FillOutcome } from './fill-outcome.service.ts';
-import { FixtureAiFill } from './fixture-ai-fill.service.ts';
-import { FixtureComparison } from './fixture-comparison.service.ts';
-import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
-import { OnDeviceAi } from './on-device-ai.service.ts';
 import type { StudioEngine } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { SpecBrowser } from '../../spec/domain-logic/spec-browser.service.ts';
@@ -25,6 +20,11 @@ import { AiSettingsStore } from '../data-access/ai-settings.store.ts';
 import { CHROME_AI_PROVIDER } from '../data-access/chrome-built-in-ai.provider.ts';
 import { ComparisonStore } from '../data-access/comparison.store.ts';
 import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
+import { FillOutcome } from './fill-outcome.service.ts';
+import { FixtureAiFill } from './fixture-ai-fill.service.ts';
+import { FixtureComparison } from './fixture-comparison.service.ts';
+import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
+import { OnDeviceAi } from './on-device-ai.service.ts';
 
 const MISSING_CLAUDE: AiToolStatus = { tool: 'claude', installed: false };
 const MISSING_CODEX: AiToolStatus = { tool: 'codex', installed: false };

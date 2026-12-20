@@ -9,11 +9,11 @@ import { MatInputHarness } from '@angular/material/input/testing';
 import type { ApiErrorBody } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { SpecStep } from './spec-step.ts';
 import { provideHttpStudioEngine } from '../../../shared/studio-engine/domain-logic/studio-engine.provider.ts';
 import { LOADED_SPEC_STUB } from '../../../test/stubs/studio.stub.ts';
 import { hostOf, requiredElement, textAt } from '../../../test/utils/fixture-dom.spec.util.ts';
 import { answerSpecLoad, configureStudioHttp, failSpecLoad } from '../../../test/utils/studio-http.spec.util.ts';
+import { SpecStep } from './spec-step.ts';
 
 const STUDIO_ENGINE = provideHttpStudioEngine();
 
@@ -29,7 +29,7 @@ const pickFile = (fixture: ComponentFixture<SpecStep>, file: File): void => {
 };
 
 const dropFile = (fixture: ComponentFixture<SpecStep>, file: File): void => {
-  const zone = requiredElement(fixture, '.drop');
+  const zone = requiredElement(fixture, '.file-drop');
   const drop = new Event('drop', { cancelable: true });
   const dataTransfer = { files: [file] };
 
@@ -54,7 +54,7 @@ const shownFileError = async (fixture: ComponentFixture<SpecStep>): Promise<stri
   const readError = (): string => {
     fixture.detectChanges();
 
-    const message = textAt(fixture, '.source__file-error');
+    const message = textAt(fixture, '.spec-step__file-error');
 
     if (message === '') throw new Error('No file error rendered yet.');
 
@@ -130,8 +130,8 @@ describe('FEATURE: SpecStep', (): void => {
 
         await failSpecLoad(http, error);
 
-        expect(textAt(fixture, '.notice__message')).toBe(error.message);
-        expect(textAt(fixture, '.notice__fix')).toBe('Fix Convert it to OpenAPI 3.');
+        expect(textAt(fixture, '.api-error-notice__message')).toBe(error.message);
+        expect(textAt(fixture, '.api-error-notice__fix')).toBe('Fix Convert it to OpenAPI 3.');
       });
     });
   });
@@ -160,7 +160,7 @@ describe('FEATURE: SpecStep', (): void => {
 
       fixture.detectChanges();
 
-      expect(textAt(fixture, '.source__file-error')).toBe('');
+      expect(textAt(fixture, '.spec-step__file-error')).toBe('');
       expect(request.request.body).toStrictEqual(DOCUMENT_BODY);
     });
   });

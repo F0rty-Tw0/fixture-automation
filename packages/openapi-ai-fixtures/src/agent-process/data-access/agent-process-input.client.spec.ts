@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { runAgent } from './agent-process.client.ts';
 import { AI_FIXTURE_OPTIONS_STUB } from '../../test/stubs/ai-fixture-options.stub.ts';
 import { processFixture } from '../../test/utils/process-fixture.spec.util.ts';
 import type { AgentCommand, AgentRespond } from '../common/agent-process.type.ts';
 import { nodeScriptCommand } from '../test/utils/process-child.spec.util.ts';
+import { runAgent } from './agent-process.client.ts';
 
 const CONVERSATION = processFixture('process-child', 'conversation.mjs');
 const ONE_MEBIBYTE = 1024 * 1024;

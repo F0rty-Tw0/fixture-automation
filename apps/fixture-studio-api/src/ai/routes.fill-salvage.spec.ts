@@ -3,12 +3,12 @@ import { isRecord } from '@fixture-automation/shared';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { StudioAi } from './common/ai.type.ts';
-import { MOCK_AI } from './data-access/ai-mock.client.ts';
 import type { AiFillBody, DiffBody, MergeResult, MissingFile } from '../contract/common/studio-api.type.ts';
 import { studioAiMock } from '../test/mocks/studio-ai.mock.ts';
-import { ndjsonLines } from './test/utils/ndjson.spec.util.ts';
 import { diffedMissing, loadStudioSpec, studioServer } from '../test/utils/studio-spec.spec.util.ts';
+import type { StudioAi } from './common/ai.type.ts';
+import { MOCK_AI } from './data-access/ai-mock.client.ts';
+import { ndjsonLines } from './test/utils/ndjson.spec.util.ts';
 
 const ENDPOINT_ID = 'GET /v1/invoices/{id}';
 const CUSTOMER = { id: 'cus_9' };

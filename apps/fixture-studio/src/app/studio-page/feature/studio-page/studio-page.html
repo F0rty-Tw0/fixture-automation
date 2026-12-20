@@ -1,12 +1,14 @@
-<header class="masthead">
-  <span aria-hidden="true" class="masthead__mark"></span>
-  <h1 class="masthead__name">Fixture Studio</h1>
+<header class="studio-page__masthead">
+  <span aria-hidden="true" class="studio-page__masthead-mark"></span>
+  <h1 class="studio-page__masthead-name">Fixture Studio</h1>
   @if (browser.loadedSpec(); as spec) {
-  <span class="masthead__spec">{{ spec.title }} <span class="masthead__version">v{{ spec.version }}</span></span>
+  <span class="studio-page__masthead-spec"
+    >{{ spec.title }} <span class="studio-page__masthead-version">v{{ spec.version }}</span></span
+  >
   }
 </header>
 
-<main class="rail">
+<main class="studio-page__rail">
   <fs-studio-step [state]="steps().spec" [status]="specStatus()" heading="Spec" headingId="step-spec">
     <fs-spec-step />
   </fs-studio-step>
@@ -15,7 +17,7 @@
     @if (browser.loadedSpec()) {
     <fs-endpoints-step />
     } @else {
-    <p class="rail__waiting">Load a spec to list its operations here.</p>
+    <p class="studio-page__rail-waiting">Load a spec to list its operations here.</p>
     }
   </fs-studio-step>
 
@@ -27,10 +29,10 @@
   <fs-endpoint-steps [index]="$index" [view]="view" />
   } @empty {
   <fs-studio-step [state]="steps().compare" heading="Compare" headingId="step-compare" status="Waiting for fixtures">
-    <p class="rail__waiting">Generate an endpoint above, then compare a fixture you already have with its schema.</p>
+    <p class="studio-page__rail-waiting">Generate an endpoint above, then compare a fixture you already have with its schema.</p>
   </fs-studio-step>
   <fs-studio-step [state]="steps().missing" heading="Missing & broken values" headingId="step-missing" status="Waiting for a compare">
-    <p class="rail__waiting">A compare lists the values your fixture misses and the ones that are broken.</p>
+    <p class="studio-page__rail-waiting">A compare lists the values your fixture misses and the ones that are broken.</p>
   </fs-studio-step>
   <fs-studio-step
     [isLast]="true"
@@ -38,7 +40,7 @@
     heading="Fill with AI"
     headingId="step-fill"
     status="Waiting for missing values">
-    <p class="rail__waiting">AI fill writes the missing values, then merges and validates the result.</p>
+    <p class="studio-page__rail-waiting">AI fill writes the missing values, then merges and validates the result.</p>
   </fs-studio-step>
   }
 </main>

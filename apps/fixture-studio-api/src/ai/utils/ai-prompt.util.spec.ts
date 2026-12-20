@@ -2,9 +2,9 @@ import { MISSING_PROMPT_LIMIT_BYTES, MISSING_SCENARIO } from '@fixture-automatio
 import { isRecord } from '@fixture-automation/shared';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { aiPrompt, missingScenario, trimmedPromptBytes } from './ai-prompt.util.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
 import { missingFixture } from '../../test/utils/studio-spec.spec.util.ts';
+import { aiPrompt, missingScenario, trimmedPromptBytes } from './ai-prompt.util.ts';
 
 const FIXTURE = { id: 'in_9' };
 const HUGE_FIXTURE = { id: 'in_9', memo: 'm'.repeat(MISSING_PROMPT_LIMIT_BYTES) };

@@ -22,13 +22,13 @@ describe('FEATURE: fixture shape selection', (): void => {
 
   describe('GIVEN a key not owned by the fixture', (): void => {
     it('WHEN selecting an inherited key THEN selection fails rather than returning a prototype value', (): void => {
-      expect((): unknown => selectFixtureShape({}, 'toString')).toThrow();
+      expect((): unknown => selectFixtureShape({}, 'toString')).toThrow('fixture has no own property "toString"');
     });
   });
 
   describe('GIVEN a null fixture', (): void => {
     it('WHEN selecting body THEN selection fails rather than comparing the root', (): void => {
-      expect((): unknown => selectFixtureShape(null, 'body')).toThrow();
+      expect((): unknown => selectFixtureShape(null, 'body')).toThrow('fixture has no own property "body"');
     });
   });
 });

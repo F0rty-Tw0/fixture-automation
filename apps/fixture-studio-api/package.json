@@ -27,7 +27,8 @@
     "zod": "catalog:backend"
   },
   "devDependencies": {
-    "ajv": "catalog:devDependencies"
+    "ajv": "catalog:devDependencies",
+    "vitest": "catalog:devDependencies"
   },
   "nx": {
     "targets": {

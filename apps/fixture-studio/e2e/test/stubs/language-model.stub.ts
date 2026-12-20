@@ -1,5 +1,5 @@
-import { POPULATED_STUB } from './workbench.stub.ts';
 import type { LanguageModelCreateCall, LanguageModelStubConfig } from '../common/playwright.type.ts';
+import { POPULATED_STUB } from './workbench.stub.ts';
 
 const ANSWER = JSON.stringify(POPULATED_STUB);
 

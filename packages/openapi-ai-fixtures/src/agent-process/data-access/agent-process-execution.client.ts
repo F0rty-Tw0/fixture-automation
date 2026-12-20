@@ -1,7 +1,7 @@
-import { agentOutputCollector } from './agent-process-output.client.ts';
-import { terminateAgentTree } from './agent-process-tree.client.ts';
 import type { AiFixtureProgress } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { AgentTerminationError } from '../common/agent-process-termination.error.ts';
+import { agentOutputCollector } from './agent-process-output.client.ts';
+import { terminateAgentTree } from './agent-process-tree.client.ts';
 
 type AgentOutputListener = () => void;
 type AgentProgressListener = (progress: AiFixtureProgress) => void;

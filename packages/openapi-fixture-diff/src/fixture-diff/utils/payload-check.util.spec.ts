@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { compiledSchema, payloadCheck } from './payload-check.util.ts';
 import type { SpecSchema } from '../../schema/common/schema.type.ts';
 import { nestedOrder, nestedSpec, schemaSpec } from '../../test/utils/nested-spec.spec.util.ts';
+import { compiledSchema, payloadCheck } from './payload-check.util.ts';
 
 const ORDER_REF: SpecSchema = { $ref: '#/components/schemas/order' };
 const ORDER_LIST: SpecSchema = { type: 'array', items: ORDER_REF };

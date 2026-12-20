@@ -1,6 +1,6 @@
-import { isSchemaRecord } from './schema-record.util.ts';
 import { SCHEMA_IDENTIFIER } from '../common/schema-identifier.const.ts';
 import type { SchemaDialect } from '../common/schema.type.ts';
+import { isSchemaRecord } from './schema-record.util.ts';
 
 type SchemaNormalizer = (schema: unknown, dialect: SchemaDialect) => unknown;
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { studioEnv } from './studio-env.schema.ts';
 import type { StudioArgs } from '../common/studio-server.type.ts';
+import { studioEnv } from './studio-env.schema.ts';
 
 const E2E_VARIABLES: [string, string][] = [
   ['STUDIO_API_PORT', '3334'],

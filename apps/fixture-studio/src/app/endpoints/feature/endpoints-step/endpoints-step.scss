@@ -3,14 +3,14 @@
   gap: var(--fs-space-3);
 }
 
-.spec {
+.endpoints-step__spec {
   display: flex;
   flex-wrap: wrap;
   gap: var(--fs-space-1) var(--fs-space-3);
   align-items: baseline;
 }
 
-.spec__title {
+.endpoints-step__spec-title {
   margin: 0;
   font-size: var(--fs-text-xl);
   font-weight: 650;
@@ -18,47 +18,47 @@
   letter-spacing: -0.015em;
 }
 
-.spec__version {
+.endpoints-step__spec-version {
   font-family: var(--fs-font-mono);
   font-size: var(--fs-text-sm);
   color: var(--fs-ink-muted);
 }
 
-.spec__count {
+.endpoints-step__spec-count {
   font-size: var(--fs-text-sm);
   color: var(--fs-ink-muted);
 }
 
-.filters {
+.endpoints-step__filters {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--fs-space-2);
 }
 
-.filters__query,
-.filters__select {
+.endpoints-step__filters-query,
+.endpoints-step__filters-select {
   min-width: 0;
 }
 
-.selection {
+.endpoints-step__selection {
   display: flex;
   flex-wrap: wrap;
   gap: var(--fs-space-2) var(--fs-space-4);
   align-items: center;
 }
 
-.selection__all {
+.endpoints-step__selection-all {
   margin-left: calc(-1 * var(--fs-space-2));
 }
 
-.selection__count {
+.endpoints-step__selection-count {
   margin-left: auto;
   font-size: var(--fs-text-sm);
   font-variant-numeric: tabular-nums;
   color: var(--fs-ink-muted);
 }
 
-.list {
+.endpoints-step__list {
   max-height: min(60vh, 34rem);
   overflow: auto;
   overscroll-behavior: contain;
@@ -67,7 +67,7 @@
   border-radius: var(--fs-radius-md);
 }
 
-.list__empty {
+.endpoints-step__list-empty {
   display: flex;
   flex-direction: column;
   gap: var(--fs-space-2);
@@ -75,12 +75,12 @@
   padding: var(--fs-space-5);
 }
 
-.list__empty-text {
+.endpoints-step__list-empty-text {
   margin: 0;
   color: var(--fs-ink-muted);
 }
 
-.options {
+.endpoints-step__options {
   display: flex;
   flex-wrap: wrap;
   gap: var(--fs-space-3) var(--fs-space-5);
@@ -88,7 +88,7 @@
   padding-top: var(--fs-space-2);
 }
 
-.options__formats {
+.endpoints-step__options-formats {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--fs-space-1);
@@ -98,7 +98,7 @@
   border: 0;
 }
 
-.options__legend {
+.endpoints-step__options-legend {
   float: left;
   padding: 0;
   margin-right: var(--fs-space-2);
@@ -106,18 +106,18 @@
   color: var(--fs-ink-muted);
 }
 
-.options__generate {
+.endpoints-step__options-generate {
   margin-left: auto;
 }
 
-.options__error {
+.endpoints-step__options-error {
   margin: 0;
   font-size: var(--fs-text-sm);
   color: var(--fs-danger);
 }
 
 @media (width < 48rem) {
-  .filters {
+  .endpoints-step__filters {
     grid-template-columns: minmax(0, 1fr);
   }
 }

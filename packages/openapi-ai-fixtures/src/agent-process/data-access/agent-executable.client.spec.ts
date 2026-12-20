@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveAgentExecutable } from './agent-executable.client.ts';
 import { processFixture } from '../../test/utils/process-fixture.spec.util.ts';
+import { resolveAgentExecutable } from './agent-executable.client.ts';
 
 describe('FEATURE: agent executable resolution', (): void => {
   describe('GIVEN a relative override', (): void => {

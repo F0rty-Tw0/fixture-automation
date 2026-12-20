@@ -1,8 +1,8 @@
 // The rail: a hairline down the left edge, one node per step. Pending steps are
 // hollow, the active step glows signal orange, finished steps settle to ink.
 :host {
-  --node-size: 0.75rem;
-  --rail-x: calc(var(--node-size) / 2);
+  --studio-step-node-size: 0.75rem;
+  --studio-step-rail-x: calc(var(--studio-step-node-size) / 2);
 
   position: relative;
   display: grid;
@@ -14,14 +14,14 @@
     position: absolute;
     top: 0.5rem;
     bottom: -0.5rem;
-    left: var(--rail-x);
+    left: var(--studio-step-rail-x);
     width: 1px;
     content: '';
     background: var(--fs-line-strong);
   }
 }
 
-:host(.step--last)::before {
+:host(.studio-step--last)::before {
   display: none;
 }
 
@@ -30,17 +30,17 @@
   padding-bottom: var(--fs-space-5);
 }
 
-.step__head {
+.studio-step__head {
   position: relative;
   align-self: start;
 }
 
-.step__node {
+.studio-step__node {
   position: absolute;
   top: 0.4rem;
   left: calc(-1 * var(--fs-space-6));
-  width: var(--node-size);
-  height: var(--node-size);
+  width: var(--studio-step-node-size);
+  height: var(--studio-step-node-size);
   background: var(--fs-canvas);
   border: 1.5px solid var(--fs-line-strong);
   transform: rotate(45deg);
@@ -50,18 +50,18 @@
     box-shadow var(--fs-duration) var(--fs-ease-out);
 }
 
-:host([data-state='active']) .step__node {
+:host([data-state='active']) .studio-step__node {
   background: var(--fs-accent);
   border-color: var(--fs-accent);
   box-shadow: 0 0 0 5px var(--fs-accent-soft);
 }
 
-:host([data-state='done']) .step__node {
+:host([data-state='done']) .studio-step__node {
   background: var(--fs-ink);
   border-color: var(--fs-ink);
 }
 
-.step__title {
+.studio-step__title {
   margin: 0;
   font-size: var(--fs-text-lg);
   font-weight: 650;
@@ -70,12 +70,12 @@
   letter-spacing: -0.01em;
 }
 
-:host([data-state='pending']) .step__title {
+:host([data-state='pending']) .studio-step__title {
   color: var(--fs-ink-faint);
 }
 
 // The heading is the fold toggle: it reads as a heading, with a chevron that points down while open.
-.step__toggle {
+.studio-step__toggle {
   display: inline-flex;
   gap: var(--fs-space-2);
   align-items: center;
@@ -90,7 +90,7 @@
   border-radius: var(--fs-radius-sm);
 }
 
-.step__chevron {
+.studio-step__chevron {
   flex: none;
   width: 0.45em;
   height: 0.45em;
@@ -101,11 +101,11 @@
   transition: rotate var(--fs-duration) var(--fs-ease-out);
 }
 
-:host([data-expanded='true']) .step__chevron {
+:host([data-expanded='true']) .studio-step__chevron {
   rotate: 45deg;
 }
 
-.step__status {
+.studio-step__status {
   margin: var(--fs-space-1) 0 0;
   font-size: var(--fs-text-sm);
   font-variant-numeric: tabular-nums;
@@ -115,7 +115,7 @@
 
 // `backwards`, not `both`: a transform animation still filling after it ends contains `position: fixed` children, so
 // CodeMirror's tooltips fall back to absolute and the diff's scroller cuts them off.
-.step__body {
+.studio-step__body {
   min-width: 0;
   animation: step-in var(--fs-duration) var(--fs-ease-out) backwards;
 }

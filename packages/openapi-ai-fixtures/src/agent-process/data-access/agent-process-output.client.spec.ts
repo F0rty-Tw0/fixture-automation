@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { agentOutputCollector } from './agent-process-output.client.ts';
-import { runAgent } from './agent-process.client.ts';
 import type { AiFixtureOptions, AiFixtureProgress } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { AI_FIXTURE_OPTIONS_STUB } from '../../test/stubs/ai-fixture-options.stub.ts';
 import { childCommand } from '../test/utils/process-child.spec.util.ts';
+import { agentOutputCollector } from './agent-process-output.client.ts';
+import { runAgent } from './agent-process.client.ts';
 
 const EIGHT_MEBIBYTES = 8 * 1024 * 1024;
 

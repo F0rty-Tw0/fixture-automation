@@ -2,12 +2,12 @@ import { diffFixture, missingProjection } from '@fixture-automation/openapi-fixt
 import type { FixtureDiff, FixtureDiffRequest } from '@fixture-automation/openapi-fixture-diff';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 
-import { fixtureCompletion } from './fixture-completion.util.ts';
-import { payloadShape } from './fixture-envelope.util.ts';
-import { fixtureJson, shapeKey } from './fixture-merge.util.ts';
 import { trimmedPromptBytes } from '../../ai/utils/ai-prompt.util.ts';
 import type { DiffBody, DiffResult, MissingFile } from '../../contract/common/studio-api.type.ts';
 import type { CompletionInput } from '../common/fixture.type.ts';
+import { fixtureCompletion } from './fixture-completion.util.ts';
+import { payloadShape } from './fixture-envelope.util.ts';
+import { fixtureJson, shapeKey } from './fixture-merge.util.ts';
 
 /** A diff with nothing to fill: the payload could not be placed, so the fixture is answered as it is. */
 const unplacedResult = (diff: FixtureDiff, fixture: unknown, warnings: string[]): DiffResult => {

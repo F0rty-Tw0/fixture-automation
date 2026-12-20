@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { askSchemaName, resolveSchemaName, schemaTarget } from './schema-name.util.ts';
 import { silentInputs } from '../../prompt/utils/silent-inputs.util.ts';
 import type { OpenApiSpec } from '../../shared/openapi-document/common/openapi.type.ts';
 import { FIXTURES_INPUTS } from '../common/fixtures-cli.const.ts';
 import type { SchemaTarget } from '../common/schema-target.type.ts';
 import { inputsMock } from '../test/mocks/inputs.mock.ts';
+import { askSchemaName, resolveSchemaName, schemaTarget } from './schema-name.util.ts';
 
 const INVOICE = { type: 'object' } as const;
 const SCHEMAS = { invoice: INVOICE };

@@ -2,7 +2,6 @@ import { readFile } from 'node:fs/promises';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { aiMissingFixture } from './ai-missing-fixtures.ts';
 import { runAgent } from '../../agent-process/data-access/agent-process.client.ts';
 import type { AiMissingRequest, MissingFile, MissingValidator, MissingVerdict } from '../../missing-values/common/missing.type.ts';
 import { missingDocument } from '../../missing-values/utils/missing-document.util.ts';
@@ -12,6 +11,7 @@ import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.t
 import { agentResponse } from '../../test/utils/agent-response.spec.util.ts';
 import { integrationFile } from '../../test/utils/integration-project.spec.util.ts';
 import { AiFillRejectedError } from '../common/ai-fill-rejected.error.ts';
+import { aiMissingFixture } from './ai-missing-fixtures.ts';
 
 vi.mock('../../agent-process/data-access/agent-process.client.ts');
 

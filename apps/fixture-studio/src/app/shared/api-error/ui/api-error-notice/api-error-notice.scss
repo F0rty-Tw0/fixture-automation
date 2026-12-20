@@ -6,19 +6,19 @@
   border-radius: 0 var(--fs-radius-md) var(--fs-radius-md) 0;
 }
 
-.notice__message {
+.api-error-notice__message {
   margin: 0;
   font-weight: 600;
   color: var(--fs-ink);
 }
 
-.notice__fix {
+.api-error-notice__fix {
   margin: var(--fs-space-1) 0 0;
   font-size: var(--fs-text-sm);
   color: var(--fs-ink-muted);
 }
 
-.notice__fix-label {
+.api-error-notice__fix-label {
   margin-right: var(--fs-space-1);
   font-weight: 600;
   color: var(--fs-danger);

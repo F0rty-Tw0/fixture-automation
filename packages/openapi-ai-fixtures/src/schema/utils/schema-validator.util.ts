@@ -4,8 +4,8 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import ajvDraft4 from 'ajv-draft-04';
 import addFormats from 'ajv-formats';
 
-import { unknownFormats } from './schema-format.util.ts';
 import type { SchemaDialect } from '../common/schema.type.ts';
+import { unknownFormats } from './schema-format.util.ts';
 
 const validatorOptions = {
   allErrors: true,

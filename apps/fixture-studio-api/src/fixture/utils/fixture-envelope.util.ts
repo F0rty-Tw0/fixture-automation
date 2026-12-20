@@ -3,9 +3,9 @@ import type { SpecSchema, SpecSchemas } from '@fixture-automation/openapi-fixtur
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { isRecord } from '@fixture-automation/shared';
 
-import { presentShape } from './fixture-merge.util.ts';
 import type { EnvelopeResult } from '../../contract/common/studio-api.type.ts';
 import type { ShapeChoice } from '../common/fixture.type.ts';
+import { presentShape } from './fixture-merge.util.ts';
 
 type ScoredKey = {
   readonly key: string;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { groupPathsByRoot } from './path-group.util.ts';
 import type { PathGroup } from '../common/missing-values.type.ts';
+import { groupPathsByRoot } from './path-group.util.ts';
 
 describe('FEATURE: missing paths grouped by their first segment', (): void => {
   it('GIVEN dotted paths WHEN grouped THEN each first segment collects its paths in first-seen order', (): void => {

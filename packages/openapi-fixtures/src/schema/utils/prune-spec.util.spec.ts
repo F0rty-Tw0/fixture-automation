@@ -1,8 +1,8 @@
 import type { JSONSchema7 } from 'json-schema';
 import { describe, expect, it } from 'vitest';
 
-import { pruneSpec } from './prune-spec.util.ts';
 import type { OpenApiSpec } from '../../shared/openapi-document/common/openapi.type.ts';
+import { pruneSpec } from './prune-spec.util.ts';
 
 const CUSTOMER_REF: JSONSchema7 = { $ref: '#/components/schemas/customer' };
 const TEXT: JSONSchema7 = { type: 'string' };

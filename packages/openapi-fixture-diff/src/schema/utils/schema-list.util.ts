@@ -1,6 +1,6 @@
+import type { SpecSchema, SpecSchemas } from '../common/schema.type.ts';
 import { isSchema } from './schema-record.util.ts';
 import { resolveSchema } from './schema-resolve.util.ts';
-import type { SpecSchema, SpecSchemas } from '../common/schema.type.ts';
 
 const typeNames = (schema: SpecSchema): unknown[] => {
   const { type } = schema;

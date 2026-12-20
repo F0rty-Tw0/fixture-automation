@@ -1,12 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 
-import type { FillRun, StudioAi } from './common/ai.type.ts';
-import { CliRunSlots } from './data-access/cli-run-slots.store.ts';
-import { aiFillHandler } from './feature/ai-fill.handler.ts';
-import { aiModelsHandler } from './feature/ai-models.handler.ts';
-import { aiPromptHandler } from './feature/ai-prompt.handler.ts';
-import { aiToolsHandler } from './feature/ai-tools.handler.ts';
 import { API_ROUTES } from '../contract/common/studio-api.const.ts';
 import {
   aiFillBodySchema,
@@ -18,6 +12,12 @@ import {
 import { BODY_LIMIT_BYTES } from '../shared/http/common/http.const.ts';
 import type { SpecCompute } from '../spec-compute/common/spec-compute.type.ts';
 import type { SpecStore } from '../specs/common/specs.type.ts';
+import type { FillRun, StudioAi } from './common/ai.type.ts';
+import { CliRunSlots } from './data-access/cli-run-slots.store.ts';
+import { aiFillHandler } from './feature/ai-fill.handler.ts';
+import { aiModelsHandler } from './feature/ai-models.handler.ts';
+import { aiPromptHandler } from './feature/ai-prompt.handler.ts';
+import { aiToolsHandler } from './feature/ai-tools.handler.ts';
 
 const promptSchema = { body: aiPromptBodySchema, params: specParamsSchema };
 const promptOptions = { schema: promptSchema, bodyLimit: BODY_LIMIT_BYTES };

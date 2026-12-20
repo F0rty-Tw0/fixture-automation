@@ -3,8 +3,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Subject, of } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 
-import { untilAborted } from './http-studio-call.ts';
 import { rejectionOf } from '../../../test/utils/promise.spec.util.ts';
+import { untilAborted } from './http-studio-call.ts';
 
 describe('FEATURE: abortable observable calls', (): void => {
   it('GIVEN a source that emits WHEN awaited THEN resolves its first value', async (): Promise<void> => {

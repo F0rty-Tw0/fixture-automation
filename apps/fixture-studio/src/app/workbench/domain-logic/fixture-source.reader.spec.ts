@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseFixtureSource } from './fixture-source.reader.ts';
 import type { LiteralParse } from '../common/comparison.type.ts';
+import { parseFixtureSource } from './fixture-source.reader.ts';
 
 const read = (value: unknown): LiteralParse => {
   const parse: LiteralParse = { kind: 'value', value };

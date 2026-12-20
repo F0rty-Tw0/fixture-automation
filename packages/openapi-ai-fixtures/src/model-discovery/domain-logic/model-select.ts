@@ -2,10 +2,10 @@ import { styleText } from 'node:util';
 
 import { terminalQuestion } from '@fixture-automation/openapi-fixtures';
 
-import { discoverModels } from './model-discovery.ts';
 import { DEFAULT_MODEL } from '../../agent-provider/utils/model-flag.util.ts';
 import type { AiTool } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import type { ModelSelection } from '../common/model.type.ts';
+import { discoverModels } from './model-discovery.ts';
 
 const PROMPT_ATTEMPTS = 3;
 const QUESTION = 'model number: ';

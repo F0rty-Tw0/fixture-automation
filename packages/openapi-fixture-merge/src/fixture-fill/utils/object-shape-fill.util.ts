@@ -1,7 +1,7 @@
 import { isRecord, selectFixtureShape } from '@fixture-automation/shared';
 
-import { deepFill } from './deep-fill.util.ts';
 import type { FillOptions, FillResult } from '../common/fixture-fill.type.ts';
+import { deepFill } from './deep-fill.util.ts';
 
 const prefixedFilledPaths = (filled: string[], objectShape: string): string[] => {
   const prefixPath = (path: string): string => {

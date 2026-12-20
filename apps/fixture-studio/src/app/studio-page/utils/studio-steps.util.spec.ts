@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { studioSteps } from './studio-steps.util.ts';
 import type { StudioProgress, StudioSteps } from '../common/studio.type.ts';
+import { studioSteps } from './studio-steps.util.ts';
 
 const NOTHING_DONE: StudioProgress = { hasSpec: false, hasFixtures: false, hasDiff: false, isFilling: false, hasMerge: false };
 

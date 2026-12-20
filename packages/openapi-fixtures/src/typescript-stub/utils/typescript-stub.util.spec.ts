@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { typescriptStub } from './typescript-stub.util.ts';
 import type { CompiledStub } from '../test/common/compiled-stub.type.ts';
 import { compiledStub } from '../test/utils/compiled-stub.spec.util.ts';
+import { typescriptStub } from './typescript-stub.util.ts';
 
 const TIMEOUT = 30000;
 

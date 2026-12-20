@@ -5,7 +5,6 @@ import { TestBed } from '@angular/core/testing';
 import type { Endpoint, GenerateResult, GeneratedFixture, LoadedSpec } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { StudioPage } from './studio-page.ts';
 import { provideHttpStudioEngine } from '../../../shared/studio-engine/domain-logic/studio-engine.provider.ts';
 import { FixtureGeneration } from '../../../spec/domain-logic/fixture-generation.service.ts';
 import { SpecBrowser } from '../../../spec/domain-logic/spec-browser.service.ts';
@@ -13,6 +12,7 @@ import { scrollIntoViewMock } from '../../../test/mocks/browser.mock.ts';
 import { ENDPOINT_STUB, GENERATED_FIXTURE_STUB, LOADED_SPEC_STUB } from '../../../test/stubs/studio.stub.ts';
 import { hostOf } from '../../../test/utils/fixture-dom.spec.util.ts';
 import { answerGenerate, answerSpecLoad, configureStudioHttp } from '../../../test/utils/studio-http.spec.util.ts';
+import { StudioPage } from './studio-page.ts';
 
 const STUDIO_ENGINE = provideHttpStudioEngine();
 
@@ -35,7 +35,7 @@ const stepSnapshots = (fixture: ComponentFixture<StudioPage>): StepSnapshot[] =>
   const steps = all.filter(isShown);
 
   const snapshotOf = (step: HTMLElement): StepSnapshot => {
-    const status = step.querySelector('.step__status')?.textContent ?? '';
+    const status = step.querySelector('.studio-step__status')?.textContent ?? '';
     const snapshot: StepSnapshot = { state: step.dataset['state'], status };
 
     return snapshot;
@@ -70,7 +70,7 @@ describe('FEATURE: StudioPage', (): void => {
       { state: 'pending', status: 'Waiting for a compare' },
       { state: 'pending', status: 'Waiting for missing values' }
     ]);
-    expect(host.querySelector('.rail__waiting')).not.toBeNull();
+    expect(host.querySelector('.studio-page__rail-waiting')).not.toBeNull();
   });
 
   describe('GIVEN a spec being loaded', (): void => {
@@ -94,7 +94,7 @@ describe('FEATURE: StudioPage', (): void => {
       const host = hostOf(fixture);
 
       expect(stepSnapshots(fixture)[1]).toStrictEqual({ state: 'active', status: '0 of 2 selected' });
-      expect(host.querySelector('.masthead__spec')?.textContent).toContain('Billing API');
+      expect(host.querySelector('.studio-page__masthead-spec')?.textContent).toContain('Billing API');
     });
   });
 

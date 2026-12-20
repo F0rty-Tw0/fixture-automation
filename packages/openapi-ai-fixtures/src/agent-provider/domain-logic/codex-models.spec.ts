@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { codexModels } from './codex-models.ts';
 import { runAgent } from '../../agent-process/data-access/agent-process.client.ts';
 import { agentArgs } from '../../test/utils/agent-model.spec.util.ts';
 import { scriptedConversation } from '../test/utils/agent-conversation.spec.util.ts';
+import { codexModels } from './codex-models.ts';
 
 vi.mock('../../agent-process/data-access/agent-process.client.ts');
 

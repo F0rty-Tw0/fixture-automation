@@ -3,8 +3,6 @@ import { TestBed } from '@angular/core/testing';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FillProgress } from './fill-progress.service.ts';
-import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
 import type { StudioEngine } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { FILL_RESULT_STUB, MERGE_RESULT_STUB, MISSING_FILE_STUB } from '../../test/stubs/studio.stub.ts';
@@ -12,6 +10,8 @@ import { settle } from '../../test/utils/studio-http.spec.util.ts';
 import type { AiFillContext, AiRunRequest } from '../common/ai-fill.type.ts';
 import { AiFillStore } from '../data-access/ai-fill.store.ts';
 import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
+import { FillProgress } from './fill-progress.service.ts';
+import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
 
 const FIXTURE = { id: 'in_1' };
 const CONTEXT: AiFillContext = {

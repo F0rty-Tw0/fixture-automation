@@ -5,11 +5,11 @@ import { TestBed } from '@angular/core/testing';
 import type { ApiErrorBody, LoadSpecBody } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { SpecStore } from './spec.store.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { HttpStudioEngine } from '../../shared/studio-engine/data-access/http-studio.engine.ts';
 import { LOADED_SPEC_STUB } from '../../test/stubs/studio.stub.ts';
 import { answerSpecLoad, configureStudioHttp, failSpecLoad } from '../../test/utils/studio-http.spec.util.ts';
+import { SpecStore } from './spec.store.ts';
 
 const HTTP_ENGINE: Provider = { provide: STUDIO_ENGINE, useClass: HttpStudioEngine };
 

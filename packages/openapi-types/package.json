@@ -23,5 +23,8 @@
     "@fixture-automation/openapi-fixtures": "workspace:*",
     "@fixture-automation/shared": "workspace:*",
     "openapi-typescript": "catalog:dependencies"
+  },
+  "devDependencies": {
+    "vitest": "catalog:devDependencies"
   }
 }

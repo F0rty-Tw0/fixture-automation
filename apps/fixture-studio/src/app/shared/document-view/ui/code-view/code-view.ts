@@ -6,11 +6,11 @@ import { MergeView } from '@codemirror/merge';
 import { Compartment, EditorState } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 
-import { changedLinesOf, editorExtensions, languageExtension, revealChange, syncEditor } from './code-view-editor.ts';
-import { showHighlights } from './code-view-highlight.ts';
 import type { ChangeMark, CodeLanguage, LineHighlight } from '../../common/document-view.type.ts';
 import { changeMarks, nearestMark } from '../../utils/change-map.util.ts';
 import { lineDiff } from '../../utils/line-diff.util.ts';
+import { changedLinesOf, editorExtensions, languageExtension, revealChange, syncEditor } from './code-view-editor.ts';
+import { showHighlights } from './code-view-highlight.ts';
 
 /** Diffs line by line; CodeMirror's default character diff smears distant edits in a large fixture together. */
 const DIFF_CONFIG = { override: lineDiff };

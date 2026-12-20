@@ -1,19 +1,19 @@
-<details class="broken" open>
-  <summary class="broken__heading">
+<details class="broken-value-list" open>
+  <summary class="broken-value-list__heading">
     Broken values
-    <span [class.broken__count--none]="rows().length === 0" class="broken__count">{{ rows().length }}</span>
+    <span [class.broken-value-list__count--none]="rows().length === 0" class="broken-value-list__count">{{ rows().length }}</span>
   </summary>
   @if (rows().length > 0) {
-  <ul aria-label="Broken values" class="broken__list">
+  <ul aria-label="Broken values" class="broken-value-list__list">
     @for (row of rows(); track row.path) {
-    <li class="broken__row">
-      <code class="broken__path">{{ row.path }}</code>
-      <code [attr.title]="row.preview" class="broken__value">{{ row.preview }}</code>
-      <span class="broken__reason">{{ row.reason }}</span>
+    <li class="broken-value-list__row">
+      <code class="broken-value-list__path">{{ row.path }}</code>
+      <code [attr.title]="row.preview" class="broken-value-list__value">{{ row.preview }}</code>
+      <span class="broken-value-list__reason">{{ row.reason }}</span>
     </li>
     }
   </ul>
   } @else {
-  <p class="broken__none">No broken values: every present value fits the schema.</p>
+  <p class="broken-value-list__none">No broken values: every present value fits the schema.</p>
   }
 </details>

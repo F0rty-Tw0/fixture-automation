@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { firstBranch, pickBranch, referencedNames, resolveSchema } from './schema-resolve.util.ts';
 import type { SpecSchema, SpecSchemas } from '../common/schema.type.ts';
 import { countedSchemas, diamondSchemas } from '../test/utils/diamond-schemas.spec.util.ts';
+import { firstBranch, pickBranch, referencedNames, resolveSchema } from './schema-resolve.util.ts';
 
 const TEXT: SpecSchema = { type: 'string' };
 const COUNT: SpecSchema = { type: 'integer' };

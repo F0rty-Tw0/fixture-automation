@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { normalizedAnswer } from './answer-shape.util.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
 import { missingFixture } from '../../test/utils/studio-spec.spec.util.ts';
+import { normalizedAnswer } from './answer-shape.util.ts';
 
 const STATUS = { status: 'open' };
 const STATUS_SCHEMA = { type: 'string' };

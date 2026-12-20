@@ -7,14 +7,14 @@ import { promisify } from 'node:util';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { terminateAgentTree } from './agent-process-tree.client.ts';
-import { runAgent } from './agent-process.client.ts';
 import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { AI_FIXTURE_OPTIONS_STUB } from '../../test/stubs/ai-fixture-options.stub.ts';
 import { processFixture } from '../../test/utils/process-fixture.spec.util.ts';
 import { processWorkspace } from '../../test/utils/process-workspace.spec.util.ts';
 import { AgentTerminationError } from '../common/agent-process-termination.error.ts';
 import { childCommand } from '../test/utils/process-child.spec.util.ts';
+import { terminateAgentTree } from './agent-process-tree.client.ts';
+import { runAgent } from './agent-process.client.ts';
 
 const executeFile = promisify(execFile);
 /** How long `process-grandchild.mjs` sleeps before it writes its survival marker, plus a margin. */
@@ -107,7 +107,7 @@ describe('FEATURE: agent process tree termination', (): void => {
           await runAgent(command, AI_FIXTURE_OPTIONS_STUB).catch((error: unknown): unknown => error);
           await delay(GRANDCHILD_LIFETIME_MS);
 
-          await expect(access(survivedMarker)).rejects.toThrow();
+          await expect(access(survivedMarker)).rejects.toThrow('ENOENT');
         } finally {
           await workspace.dispose();
         }
@@ -132,8 +132,8 @@ describe('FEATURE: agent process tree termination', (): void => {
 
           const cwd = await workspace.waitForFile('child-cwd.txt');
 
-          await expect(access(cwd)).rejects.toThrow();
-          await expect(workspace.waitForFile('grandchild.txt')).rejects.toThrow();
+          await expect(access(cwd)).rejects.toThrow('ENOENT');
+          await expect(workspace.waitForFile('grandchild.txt')).rejects.toThrow('Timed out waiting for fixture file');
         } finally {
           await Promise.allSettled([execution]);
           await workspace.dispose();

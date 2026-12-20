@@ -1,13 +1,13 @@
-<details [open]="isOpen()" class="sources">
-  <summary class="sources__summary">
+<details [open]="isOpen()" class="fill-source-list">
+  <summary class="fill-source-list__summary">
     Where each value came from
-    <span class="sources__counts">{{ counts() }}</span>
+    <span class="fill-source-list__counts">{{ counts() }}</span>
   </summary>
-  <ul aria-label="Filled values by source" class="sources__list">
+  <ul aria-label="Filled values by source" class="fill-source-list__list">
     @for (filled of paths(); track filled.path) {
-    <li class="sources__item">
-      <code class="sources__path">{{ filled.path }}</code>
-      <span [attr.data-source]="filled.source" class="sources__source">{{ labels[filled.source] }}</span>
+    <li class="fill-source-list__item">
+      <code class="fill-source-list__path">{{ filled.path }}</code>
+      <span [attr.data-source]="filled.source" class="fill-source-list__source">{{ labels[filled.source] }}</span>
     </li>
     }
   </ul>

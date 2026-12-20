@@ -20,6 +20,11 @@ const forRoutedSpecs = (config: Linter.Config): Linter.Config => {
 
 const routedSpecPlaywright = playwright.map(forRoutedSpecs);
 
+const PAGE_ASSERTIONS = { assertFunctionPatterns: ['^expect'] };
+
+/** `@angular/compiler` is a peer of the Angular packages; `styles.scss` loads the fonts with `@use`. */
+const UNIMPORTED_DEPENDENCIES = ['@angular/compiler', '@fontsource-variable/schibsted-grotesk', '@fontsource/fragment-mono'];
+
 export default defineConfig([
   ...baseConfig,
   ...angular,
@@ -36,7 +41,14 @@ export default defineConfig([
     // e2e assertions live in `expect*` page helpers, each called from a spec's `THEN` or `AND` step.
     files: ['e2e/**/*.e2e.ts', 'e2e/**/*.test.ts'],
     rules: {
-      'playwright/expect-expect': ['warn', { assertFunctionPatterns: ['^expect'] }]
+      'playwright/expect-expect': ['warn', PAGE_ASSERTIONS],
+      'playwright/prefer-ending-with-an-expect': ['error', PAGE_ASSERTIONS]
+    }
+  },
+  {
+    files: ['package.json'],
+    rules: {
+      'modular-boundaries/dependency-checks': ['error', { ignoredDependencies: UNIMPORTED_DEPENDENCIES }]
     }
   },
   {

@@ -1,9 +1,9 @@
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { fixtureMergeResult } from './fixture-merge-result.util.ts';
 import type { MergeBody } from '../../contract/common/studio-api.type.ts';
 import { studioSpec } from '../../test/utils/studio-spec.spec.util.ts';
+import { fixtureMergeResult } from './fixture-merge-result.util.ts';
 
 const PARTIAL_INVOICE = { id: 'in_9', amount_due: 5 };
 const ENDPOINT_ID = 'GET /v1/invoices/{id}';

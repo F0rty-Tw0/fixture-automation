@@ -1,8 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { aiFillPanel } from './ai-fill-panel.page.ts';
 import { gapBelow, hiddenOverflow } from '../utils/scroll.spec.util.ts';
+import { aiFillPanel } from './ai-fill-panel.page.ts';
 
 const progressLog = (page: Page): Locator => aiFillPanel(page).getByRole('log', { name: 'AI progress' });
 

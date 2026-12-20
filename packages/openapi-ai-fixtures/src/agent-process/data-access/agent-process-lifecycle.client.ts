@@ -2,11 +2,11 @@ import { spawn } from 'node:child_process';
 import type { ChildProcessByStdio } from 'node:child_process';
 import type { Readable, Writable } from 'node:stream';
 
+import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
+import type { AgentProcess } from '../common/agent-process.type.ts';
 import { AgentProcessExecution } from './agent-process-execution.client.ts';
 import { pipeAgentProcess } from './agent-process-input.client.ts';
 import { terminateAgentTree } from './agent-process-tree.client.ts';
-import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
-import type { AgentProcess } from '../common/agent-process.type.ts';
 
 type SpawnedAgentProcess = ChildProcessByStdio<Writable, Readable, Readable>;
 type AgentSettlement = {

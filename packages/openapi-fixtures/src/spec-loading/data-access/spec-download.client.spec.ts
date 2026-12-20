@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { downloadedText } from './spec-download.client.ts';
 import type { ServedSpec } from '../test/common/served-spec.type.ts';
 import { servedSpec, stalledSpec } from '../test/utils/served-spec.spec.util.ts';
+import { downloadedText } from './spec-download.client.ts';
 
 const LOCAL_COPY_FIX = 'download the spec and pass it as a file:// URL';
 const MEGABYTE = 1024 * 1024;

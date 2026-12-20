@@ -1,9 +1,9 @@
 import { isRecord } from '@fixture-automation/shared';
 import type { JSONSchema7 } from 'json-schema';
 
-import { unresolvedReferenceFix } from './schema-reference.util.ts';
 import { FixtureError } from '../../shared/fixture-error/common/fixture.error.ts';
 import type { ReferenceTarget } from '../common/schema.type.ts';
+import { unresolvedReferenceFix } from './schema-reference.util.ts';
 
 const SCHEMA_POINTER = '#/components/schemas/';
 

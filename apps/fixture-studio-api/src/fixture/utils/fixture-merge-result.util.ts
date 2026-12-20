@@ -2,10 +2,10 @@ import { orderLike } from '@fixture-automation/openapi-fixture-merge';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { selectFixtureShape } from '@fixture-automation/shared';
 
+import type { MergeBody, MergeResult } from '../../contract/common/studio-api.type.ts';
 import { payloadShape } from './fixture-envelope.util.ts';
 import { fixtureJson, mergeFixtureValue, shapeKey } from './fixture-merge.util.ts';
 import { validationErrors } from './fixture-validation.util.ts';
-import type { MergeBody, MergeResult } from '../../contract/common/studio-api.type.ts';
 
 /** Nothing merged: the fixture lacks the `unplaced` envelope and nothing in it looks like the payload. */
 const unmerged = (fixture: unknown, unplaced: string): MergeResult => {

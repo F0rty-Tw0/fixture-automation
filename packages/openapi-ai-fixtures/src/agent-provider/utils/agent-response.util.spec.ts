@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
-import { parseAgentEnvelope, readAgentJson } from './agent-response.util.ts';
 import type { AiTool } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { AgentJsonError } from '../common/agent-json.error.ts';
+import { parseAgentEnvelope, readAgentJson } from './agent-response.util.ts';
 
 const QUANTITY_LINES = [{}, {}, { quantity: 3 }];
 const PADDED_LINES = { lines: QUANTITY_LINES };
@@ -104,9 +104,7 @@ describe('FEATURE: coding tool JSON responses', (): void => {
         error = cause;
       }
 
-      expect(error).toBeInstanceOf(AgentJsonError);
-
-      if (!(error instanceof AgentJsonError)) throw error;
+      assert(error instanceof AgentJsonError, 'expected an AgentJsonError');
 
       expect(error.response).toBe(response);
       expect(error.cause).toBeInstanceOf(Error);

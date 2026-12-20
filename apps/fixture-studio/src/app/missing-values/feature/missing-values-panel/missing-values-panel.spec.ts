@@ -8,7 +8,6 @@ import { MatRadioGroupHarness } from '@angular/material/radio/testing';
 import type { BrokenValue, DiffResult } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { MissingValuesPanel } from './missing-values-panel.ts';
 import { provideHttpStudioEngine } from '../../../shared/studio-engine/domain-logic/studio-engine.provider.ts';
 import { SpecBrowser } from '../../../spec/domain-logic/spec-browser.service.ts';
 import { DIFF_RESULT_STUB, FIXTURE_VIEW_STUB, LOADED_SPEC_STUB } from '../../../test/stubs/studio.stub.ts';
@@ -16,6 +15,7 @@ import { hostOf, requiredElement, textAt, textsAt } from '../../../test/utils/fi
 import { answerSpecLoad, configureStudioHttp } from '../../../test/utils/studio-http.spec.util.ts';
 import { FixtureComparison } from '../../../workbench/domain-logic/fixture-comparison.service.ts';
 import { provideFixtureWorkbench } from '../../../workbench/domain-logic/fixture-workbench.provider.ts';
+import { MissingValuesPanel } from './missing-values-panel.ts';
 
 const STUDIO_ENGINE = provideHttpStudioEngine();
 
@@ -59,15 +59,15 @@ describe('FEATURE: MissingValuesPanel', (): void => {
     });
 
     it('WHEN rendered THEN lists the absent path as missing and the broken value apart', (): void => {
-      expect(textsAt(fixture, '.missing__path')).toStrictEqual(['status']);
-      expect(textsAt(fixture, '.broken__path')).toStrictEqual(['memo']);
+      expect(textsAt(fixture, '.missing-path-list__path')).toStrictEqual(['status']);
+      expect(textsAt(fixture, '.broken-value-list__path')).toStrictEqual(['memo']);
     });
 
     it('WHEN rendered THEN offers to fix the broken values, chosen by default, and says the sampler already fixes them', async (): Promise<void> => {
       const choice = await loader.getHarness(MatRadioGroupHarness);
 
       expect(await choice.getCheckedValue()).toBe('fix');
-      expect(textAt(fixture, '.missing-step__note')).toContain('Fixing needs no AI');
+      expect(textAt(fixture, '.missing-values-panel__note')).toContain('Fixing needs no AI');
     });
 
     it('WHEN broken values are kept THEN diffs again without refilling them', (): void => {
@@ -83,9 +83,9 @@ describe('FEATURE: MissingValuesPanel', (): void => {
       const continued = vi.fn();
 
       fixture.componentInstance.continued.subscribe(continued);
-      requiredElement(fixture, '.missing-step__actions button').click();
+      requiredElement(fixture, '.missing-values-panel__actions button').click();
 
-      expect(textAt(fixture, '.missing-step__count')).toBe('2 values to fill');
+      expect(textAt(fixture, '.missing-values-panel__count')).toBe('2 values to fill');
       expect(continued).toHaveBeenCalledTimes(1);
     });
   });
@@ -94,13 +94,13 @@ describe('FEATURE: MissingValuesPanel', (): void => {
     await render(DIFF_RESULT_STUB);
 
     expect(hostOf(fixture).querySelector('mat-radio-group')).toBeNull();
-    expect(textAt(fixture, '.missing-step__count')).toBe('1 value to fill');
+    expect(textAt(fixture, '.missing-values-panel__count')).toBe('1 value to fill');
   });
 
   it('GIVEN nothing to fill WHEN rendered THEN says so instead of offering AI fill', async (): Promise<void> => {
     await render(NOTHING_MISSING);
 
-    expect(hostOf(fixture).querySelector('.missing-step__actions button')).toBeNull();
-    expect(textAt(fixture, '.missing-step__done')).toContain('Nothing to fill');
+    expect(hostOf(fixture).querySelector('.missing-values-panel__actions button')).toBeNull();
+    expect(textAt(fixture, '.missing-values-panel__done')).toContain('Nothing to fill');
   });
 });

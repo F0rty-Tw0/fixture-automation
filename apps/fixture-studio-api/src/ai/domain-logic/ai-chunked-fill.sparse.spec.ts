@@ -2,9 +2,9 @@ import { pathTree } from '@fixture-automation/openapi-ai-fixtures';
 import type { AiMissingRequest, MissingFill, MissingVerdict, PathValue } from '@fixture-automation/openapi-ai-fixtures';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { chunkedFill } from './ai-chunked-fill.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
 import type { ChunkedFillRun, FillOutcome, MissingSalvager } from '../common/ai.type.ts';
+import { chunkedFill } from './ai-chunked-fill.ts';
 
 const DESCRIBED_SCHEMA = { type: 'string', description: 'd'.repeat(100 * 1024) };
 const LINE_PROPERTIES = { f0: DESCRIBED_SCHEMA, f1: DESCRIBED_SCHEMA, f2: DESCRIBED_SCHEMA, f3: DESCRIBED_SCHEMA };
@@ -17,7 +17,13 @@ const COMPONENTS = { schemas: EMPTY_SCHEMAS };
 const ODD_PATHS = ['lines[1].f0', 'lines[3].f0', 'lines[1].f1', 'lines[3].f1'];
 const EVEN_PATHS = ['lines[0].f2', 'lines[2].f2', 'lines[3].f2', 'lines[0].f3', 'lines[2].f3', 'lines[3].f3'];
 const PATHS = [...ODD_PATHS, ...EVEN_PATHS];
-const MISSING: MissingFile = { schemaName: 'order', dialect: 'openapi-30', paths: PATHS, schema: ORDER_SCHEMA, components: COMPONENTS };
+const MISSING: MissingFile = {
+  schemaName: 'order',
+  dialect: 'openapi-30',
+  paths: PATHS,
+  schema: ORDER_SCHEMA,
+  components: COMPONENTS
+};
 const BASELINE_LINES = [{ id: 'l0' }, { id: 'l1' }, { id: 'l2' }, { id: 'l3' }];
 const BASELINE = { lines: BASELINE_LINES };
 const VALID: MissingVerdict = { valid: true, details: '', errors: [] };

@@ -1,8 +1,12 @@
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 
 import { SCREENSHOT_DIR } from '../common/playwright.const.ts';
+
+const capturePath = (variant: string, name: string): string => join(SCREENSHOT_DIR, variant, `${name}.png`);
 
 const documentHeight = (): number => document.documentElement.scrollHeight;
 
@@ -15,7 +19,7 @@ const scrollToTop = (): void => window.scrollTo(0, 0);
  * the page scrolled, and the editor grows with the viewport, so the page is sent back to the top before capture.
  */
 export const capture = async (page: Page, variant: string, name: string): Promise<void> => {
-  const path = join(SCREENSHOT_DIR, variant, `${name}.png`);
+  const path = capturePath(variant, name);
   const viewport = page.viewportSize();
 
   if (viewport === null) throw new Error('The screenshot project needs a fixed viewport.');
@@ -27,4 +31,11 @@ export const capture = async (page: Page, variant: string, name: string): Promis
   await page.evaluate(scrollToTop);
   await page.screenshot({ animations: 'disabled', path });
   await page.setViewportSize(viewport);
+};
+
+/** Every named capture of the variant is on disk. */
+export const expectCaptured = (variant: string, names: string[]): void => {
+  const isMissing = (name: string): boolean => !existsSync(capturePath(variant, name));
+
+  expect(names.filter(isMissing)).toStrictEqual([]);
 };

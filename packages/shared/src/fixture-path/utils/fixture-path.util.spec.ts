@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { parsePath } from './fixture-path.util.ts';
 import type { PathToken } from '../common/path.type.ts';
+import { parsePath } from './fixture-path.util.ts';
 
 describe('FEATURE: parse a fixture path', (): void => {
   describe('GIVEN a valid path', (): void => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { isItemList } from './schema-list.util.ts';
 import type { SpecSchema, SpecSchemas } from '../common/schema.type.ts';
+import { isItemList } from './schema-list.util.ts';
 
 const ITEM: SpecSchema = { type: 'object' };
 const ITEM_REF: SpecSchema = { $ref: '#/components/schemas/item' };

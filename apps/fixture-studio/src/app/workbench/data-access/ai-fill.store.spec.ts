@@ -4,9 +4,6 @@ import { TestBed } from '@angular/core/testing';
 import type { AiFillBody, AiFillResultEvent, DiffBody, MergeBody, MergeResult } from '@fixture-automation/fixture-studio-api/contract';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AiFillStore } from './ai-fill.store.ts';
-import { CHROME_AI_PROVIDER } from './chrome-built-in-ai.provider.ts';
-import { ComparisonStore } from './comparison.store.ts';
 import type { EngineStreamCall, StudioEngine } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { MERGE_RESULT_STUB, MISSING_FILE_STUB } from '../../test/stubs/studio.stub.ts';
@@ -14,6 +11,9 @@ import { settle } from '../../test/utils/studio-http.spec.util.ts';
 import type { AiDownloadOptions, AiFillContext, AiRunOptions, AiRunRequest, ChromeAiProvider } from '../common/ai-fill.type.ts';
 import type { DiffRequest } from '../common/comparison.type.ts';
 import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
+import { AiFillStore } from './ai-fill.store.ts';
+import { CHROME_AI_PROVIDER } from './chrome-built-in-ai.provider.ts';
+import { ComparisonStore } from './comparison.store.ts';
 
 const FIXTURE = { id: 'in_1' };
 const POPULATED = { status: 'open' };

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { expandedFill } from './pattern-expand.util.ts';
 import { valueAtPath } from '../../missing-values/utils/path-tree.util.ts';
 import type { MissingPattern } from '../common/missing-pattern.type.ts';
+import { expandedFill } from './pattern-expand.util.ts';
 
 const pattern = (name: string, paths: string[]): MissingPattern => {
   const missingPattern: MissingPattern = { pattern: name, paths };

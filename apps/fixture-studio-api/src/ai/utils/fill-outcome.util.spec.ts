@@ -1,9 +1,9 @@
 import { FixtureError } from '@fixture-automation/openapi-fixtures';
 import { describe, expect, it } from 'vitest';
 
-import { aiOutcome, mergedOutcome, unfilledOutcome } from './fill-outcome.util.ts';
 import type { FillSource } from '../../contract/common/studio-api.type.ts';
 import type { FillOutcome } from '../common/ai.type.ts';
+import { aiOutcome, mergedOutcome, unfilledOutcome } from './fill-outcome.util.ts';
 
 const LINE = { sku: 'A' };
 const STATUS = { status: 'open' };

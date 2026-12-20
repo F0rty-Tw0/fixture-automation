@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { lineHighlights } from './line-highlight.util.ts';
 import type { LineHighlight, PathHighlight } from '../common/document-view.type.ts';
+import { lineHighlights } from './line-highlight.util.ts';
 
 const pretty = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
 

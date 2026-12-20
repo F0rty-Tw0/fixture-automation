@@ -8,8 +8,8 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 
 import { answering, silence } from '@fixture-automation/shared/testing';
 
-import { runWizard } from './wizard.handler.ts';
 import type { WizardDeps } from '../common/wizard.type.ts';
+import { runWizard } from './wizard.handler.ts';
 
 const TIMEOUT = 30000;
 const SPEC_URL = new URL('../test/fixtures/invoice/spec.json', import.meta.url).href;

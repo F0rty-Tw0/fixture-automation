@@ -3,7 +3,7 @@
   display: grid;
 }
 
-.drop {
+.file-drop {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -30,25 +30,25 @@
   }
 }
 
-.drop--active {
+.file-drop--active {
   background: var(--fs-accent-soft);
   border-color: var(--fs-accent);
   border-style: solid;
 }
 
-.drop__file {
+.file-drop__file {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
 
-.drop__title {
+.file-drop__title {
   font-weight: 600;
   color: var(--fs-ink);
 }
 
-.drop__hint {
+.file-drop__hint {
   font-size: var(--fs-text-xs);
   color: var(--fs-ink-muted);
 }

@@ -2,8 +2,8 @@ import { AiFillRejectedError } from '@fixture-automation/openapi-ai-fixtures';
 import type { AiFixtureProgress, AiMissingRequest } from '@fixture-automation/openapi-ai-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { MOCK_AI } from './ai-mock.client.ts';
 import { missingFixture } from '../../test/utils/studio-spec.spec.util.ts';
+import { MOCK_AI } from './ai-mock.client.ts';
 
 const SALVAGE_SCENARIO = 'An overdue invoice [mock:salvage]';
 

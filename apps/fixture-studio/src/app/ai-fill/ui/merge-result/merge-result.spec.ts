@@ -4,12 +4,12 @@ import { TestBed } from '@angular/core/testing';
 import type { MergeResult } from '@fixture-automation/fixture-studio-api/contract';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { MergeResultView } from './merge-result.ts';
 import type { HashedExport } from '../../../shared/document-view/common/document-view.type.ts';
 import { exportNamingMock } from '../../../shared/document-view/test/mocks/export-naming.mock.ts';
 import { MERGE_RESULT_STUB } from '../../../test/stubs/studio.stub.ts';
 import { hostOf, textAt, textsAt } from '../../../test/utils/fixture-dom.spec.util.ts';
 import type { FilledPath } from '../../../workbench/common/ai-fill.type.ts';
+import { MergeResultView } from './merge-result.ts';
 
 const FILLED: FilledPath[] = [{ path: 'status', source: 'ai' }];
 const INVALID: MergeResult = { ...MERGE_RESULT_STUB, valid: false, errors: ['/status: must be one of draft, open'] };
@@ -31,13 +31,13 @@ describe('FEATURE: MergeResultView', (): void => {
 
     it('WHEN rendered THEN is a region that says it is valid and how many values it filled', (): void => {
       expect(hostOf(fixture).getAttribute('aria-label')).toBe('Merge result');
-      expect(textAt(fixture, '.merge__badge')).toBe('Valid against the schema · 1 values filled');
+      expect(textAt(fixture, '.merge-result__badge')).toBe('Valid against the schema · 1 values filled');
     });
 
     it('WHEN rendered THEN lists where each value came from and offers the merged fixture', (): void => {
-      expect(textsAt(fixture, '.sources__source')).toStrictEqual(['Filled by AI']);
-      expect(textAt(fixture, '.merge__section-title')).toBe('Merged fixture');
-      expect(textAt(fixture, '.bar__file')).toBe('invoice.json');
+      expect(textsAt(fixture, '.fill-source-list__source')).toStrictEqual(['Filled by AI']);
+      expect(textAt(fixture, '.merge-result__section-title')).toBe('Merged fixture');
+      expect(textAt(fixture, '.copy-export-bar__file')).toBe('invoice.json');
     });
   });
 
@@ -46,8 +46,8 @@ describe('FEATURE: MergeResultView', (): void => {
 
     await fixture.whenStable();
 
-    expect(textAt(fixture, '.merge__badge')).toBe('1 schema errors');
-    expect(textsAt(fixture, '.merge__error')).toStrictEqual(['/status: must be one of draft, open']);
+    expect(textAt(fixture, '.merge-result__badge')).toBe('1 schema errors');
+    expect(textsAt(fixture, '.merge-result__error')).toStrictEqual(['/status: must be one of draft, open']);
   });
 
   it('GIVEN a hashed export WHEN rendered THEN the file bar offers the hashed name', async (): Promise<void> => {

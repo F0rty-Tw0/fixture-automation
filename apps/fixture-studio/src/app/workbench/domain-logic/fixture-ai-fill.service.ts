@@ -11,8 +11,6 @@ import type {
   MergeResult
 } from '@fixture-automation/fixture-studio-api/contract';
 
-import { FillProgress } from './fill-progress.service.ts';
-import { OnDeviceAi } from './on-device-ai.service.ts';
 import { toApiError } from '../../shared/api-error/utils/api-error.util.ts';
 import { parseJsonOrUndefined } from '../../shared/json/utils/json.util.ts';
 import { CLI_TOOLS } from '../common/ai-fill.const.ts';
@@ -23,6 +21,8 @@ import { CliModelsStore } from '../data-access/cli-models.store.ts';
 import { CliToolsStore } from '../data-access/cli-tools.store.ts';
 import { ComparisonStore } from '../data-access/comparison.store.ts';
 import { installedChoice, installedTools, uncheckedTool } from '../utils/cli-tools.util.ts';
+import { FillProgress } from './fill-progress.service.ts';
+import { OnDeviceAi } from './on-device-ai.service.ts';
 
 const optionalText = (text: string): string | undefined => {
   const trimmed = text.trim();

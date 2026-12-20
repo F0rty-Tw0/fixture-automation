@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { patternDigest } from './pattern-digest.util.ts';
 import type { MissingPattern } from '../common/missing-pattern.type.ts';
+import { patternDigest } from './pattern-digest.util.ts';
 
 const NOTES = [{ text: 'n0' }, { text: 'n1' }, { text: 'n2' }, { text: 'n3' }];
 const META = { x: 1 };

@@ -9,7 +9,6 @@ import type { Endpoint, GenerateResult, GeneratedFixture, LoadedSpec } from '@fi
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { EndpointSteps } from './endpoint-steps.ts';
 import { provideHttpStudioEngine } from '../../../shared/studio-engine/domain-logic/studio-engine.provider.ts';
 import { FixtureGeneration } from '../../../spec/domain-logic/fixture-generation.service.ts';
 import { SpecBrowser } from '../../../spec/domain-logic/spec-browser.service.ts';
@@ -24,6 +23,7 @@ import {
 import { hostOf, requiredElement } from '../../../test/utils/fixture-dom.spec.util.ts';
 import { answerGenerate, answerSpecLoad, configureStudioHttp, settle } from '../../../test/utils/studio-http.spec.util.ts';
 import { FixtureComparison } from '../../../workbench/domain-logic/fixture-comparison.service.ts';
+import { EndpointSteps } from './endpoint-steps.ts';
 
 const STUDIO_ENGINE = provideHttpStudioEngine();
 
@@ -49,7 +49,7 @@ describe('FEATURE: EndpointSteps', (): void => {
     const steps = [...matches];
 
     const rowOf = (step: HTMLElement): StepRow => {
-      const row: StepRow = { state: step.dataset['state'], status: step.querySelector('.step__status')?.textContent ?? '' };
+      const row: StepRow = { state: step.dataset['state'], status: step.querySelector('.studio-step__status')?.textContent ?? '' };
 
       return row;
     };
@@ -137,7 +137,7 @@ describe('FEATURE: EndpointSteps', (): void => {
     });
 
     it('WHEN the user continues THEN AI fill opens and scrolls into view', async (): Promise<void> => {
-      requiredElement(fixture, '.missing-step__actions button').click();
+      requiredElement(fixture, '.missing-values-panel__actions button').click();
       await answer('/api/ai/cli/tools', CLI_TOOLS_RESULT_STUB);
       await answer('/api/ai/cli/models?tool=claude', MODELS);
       await fixture.whenStable();

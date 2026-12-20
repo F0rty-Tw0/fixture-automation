@@ -3,8 +3,8 @@ import { TestBed } from '@angular/core/testing';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { NoticeList } from './notice-list.ts';
 import { hostOf, textAt, textsAt } from '../../../../test/utils/fixture-dom.spec.util.ts';
+import { NoticeList } from './notice-list.ts';
 
 describe('FEATURE: NoticeList', (): void => {
   let fixture: ComponentFixture<NoticeList>;
@@ -24,8 +24,8 @@ describe('FEATURE: NoticeList', (): void => {
   });
 
   it('GIVEN a heading and lines WHEN rendered THEN shows the heading and every line', (): void => {
-    expect(textAt(fixture, '.notices__heading')).toBe('Compare notes');
-    expect(textsAt(fixture, '.notices__lines li')).toStrictEqual([
+    expect(textAt(fixture, '.notice-list__heading')).toBe('Compare notes');
+    expect(textsAt(fixture, '.notice-list__lines li')).toStrictEqual([
       'The broken-value check fell back.',
       'Envelope detection timed out.'
     ]);

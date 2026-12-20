@@ -7,10 +7,10 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 
 import { answering, silence } from '@fixture-automation/shared/testing';
 
-import { runFixturesCli } from './fixtures-cli.handler.ts';
 import { promptedInputs } from '../../prompt/domain-logic/prompted-inputs.ts';
 import type { CliResult } from '../test/common/cli-result.type.ts';
 import { hasStackFrame, spawnFixturesCli } from '../test/utils/cli-result.spec.util.ts';
+import { runFixturesCli } from './fixtures-cli.handler.ts';
 
 const TIMEOUT = 30000;
 const PACKAGE_DIRECTORY = fileURLToPath(new URL('../../..', import.meta.url));

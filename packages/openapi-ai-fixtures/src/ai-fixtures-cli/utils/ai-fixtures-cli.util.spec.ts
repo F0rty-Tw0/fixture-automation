@@ -1,11 +1,11 @@
 import { promptedInputs } from '@fixture-automation/openapi-fixtures';
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 
 import { answering, silence } from '@fixture-automation/shared/testing';
 
-import { parseAiFixtureArgs } from './ai-fixtures-cli.util.ts';
 import { TOOL_FIX } from '../../shared/ai-tool/utils/ai-tool.util.ts';
 import { MISSING_SCENARIO } from '../common/ai-fixtures-cli.const.ts';
+import { parseAiFixtureArgs } from './ai-fixtures-cli.util.ts';
 
 describe('FEATURE: AI fixture CLI arguments', (): void => {
   describe('GIVEN required fixture generation inputs', (): void => {
@@ -54,7 +54,8 @@ describe('FEATURE: AI fixture CLI arguments', (): void => {
       const unselected = [...args, '--tool', 'claude'];
       const parsed = await parseAiFixtureArgs(unselected);
 
-      expect(parsed?.options.model).toBeUndefined();
+      assert(parsed, 'expected parsed arguments');
+      expect(parsed.options.model).toBeUndefined();
     });
 
     it('WHEN the model is empty THEN rejects before generation', async (): Promise<void> => {
@@ -93,7 +94,8 @@ describe('FEATURE: AI fixture CLI arguments', (): void => {
     it('WHEN nothing is given THEN output goes to stdout', async (): Promise<void> => {
       const parsed = await parseAiFixtureArgs(flags);
 
-      expect(parsed?.outFile).toBeUndefined();
+      assert(parsed, 'expected parsed arguments');
+      expect(parsed.outFile).toBeUndefined();
     });
 
     it('WHEN the old spec, schema and out-file form is given THEN the third value is the destination', async (): Promise<void> => {
@@ -156,7 +158,8 @@ describe('FEATURE: AI fixture CLI arguments', (): void => {
       const enriching = [...args, '--scenario', 'Open invoice'];
       const parsed = await parseAiFixtureArgs(enriching);
 
-      expect(parsed?.missingFile).toBeUndefined();
+      assert(parsed, 'expected parsed arguments');
+      expect(parsed.missingFile).toBeUndefined();
     });
   });
 

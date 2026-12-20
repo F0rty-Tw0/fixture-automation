@@ -1,7 +1,7 @@
 import { isRecord } from '@fixture-automation/shared';
 
-import { baselineContext } from './baseline-context.util.ts';
 import type { MissingPattern } from '../common/missing-pattern.type.ts';
+import { baselineContext } from './baseline-context.util.ts';
 
 const DIGEST_ARRAY_LENGTH = 3;
 

@@ -4,7 +4,6 @@ import { Worker } from 'node:worker_threads';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { computeInWorker } from './spec-compute.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
 import { openApiDocument } from '../../specs/utils/openapi-document.util.ts';
 import { backtrackingDocument, backtrackingMissing, fanOutDocument } from '../../test/utils/hostile-spec.spec.util.ts';
@@ -17,6 +16,7 @@ import type {
   ValidateMissingTask
 } from '../common/spec-compute.type.ts';
 import { SpecWorkers } from '../data-access/spec-workers.store.ts';
+import { computeInWorker } from './spec-compute.ts';
 
 const TIMEOUT_MS = 3_000;
 const TOO_EXPENSIVE = 'spec too expensive to sample/validate';

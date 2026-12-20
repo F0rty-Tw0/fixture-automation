@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { changeMarks, nearestMark } from './change-map.util.ts';
 import type { ChangeMark, ChangedLines } from '../common/document-view.type.ts';
+import { changeMarks, nearestMark } from './change-map.util.ts';
 
 describe('FEATURE: change map marks', (): void => {
   it('GIVEN changes in a 100-line document WHEN mapped THEN each mark sits at its share of the height', (): void => {

@@ -1,10 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 
-import { fixtureDiffHandler } from './feature/fixture-diff.handler.ts';
-import { fixtureEnvelopeHandler } from './feature/fixture-envelope.handler.ts';
-import { fixtureMergeHandler } from './feature/fixture-merge.handler.ts';
-import { fixtureNameHandler } from './feature/fixture-name.handler.ts';
 import { API_ROUTES } from '../contract/common/studio-api.const.ts';
 import {
   diffBodySchema,
@@ -16,6 +12,10 @@ import {
 import { BODY_LIMIT_BYTES } from '../shared/http/common/http.const.ts';
 import type { SpecCompute } from '../spec-compute/common/spec-compute.type.ts';
 import type { SpecStore } from '../specs/common/specs.type.ts';
+import { fixtureDiffHandler } from './feature/fixture-diff.handler.ts';
+import { fixtureEnvelopeHandler } from './feature/fixture-envelope.handler.ts';
+import { fixtureMergeHandler } from './feature/fixture-merge.handler.ts';
+import { fixtureNameHandler } from './feature/fixture-name.handler.ts';
 
 const diffSchema = { body: diffBodySchema, params: specParamsSchema };
 const diffOptions = { schema: diffSchema, bodyLimit: BODY_LIMIT_BYTES };

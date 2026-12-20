@@ -1,8 +1,8 @@
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { describe, expect, it } from 'vitest';
 
-import { pointerReferenceName, schemaReferences } from './schema-reference.util.ts';
 import { OPENAPI_SPEC_STUB } from '../test/stubs/openapi-spec.stub.ts';
+import { pointerReferenceName, schemaReferences } from './schema-reference.util.ts';
 
 const MONEY_REFERENCE = { $ref: '#/components/schemas/Money' };
 const STATUS_REFERENCE = { $ref: '#/components/schemas/Status' };

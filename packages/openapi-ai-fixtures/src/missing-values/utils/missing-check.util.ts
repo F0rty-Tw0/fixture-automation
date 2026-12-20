@@ -1,9 +1,9 @@
 import type { ErrorObject } from 'ajv';
 
-import { missingDocument } from './missing-document.util.ts';
 import { compileFixtureSchema } from '../../schema/utils/schema-validator.util.ts';
 import { validationDetails } from '../../schema/utils/validation-message.util.ts';
 import type { MissingFile, MissingVerdict, MissingViolation } from '../common/missing.type.ts';
+import { missingDocument } from './missing-document.util.ts';
 
 const violation = (error: ErrorObject): MissingViolation => {
   const params: Record<string, unknown> = { ...error.params };

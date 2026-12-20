@@ -5,9 +5,9 @@ import type { AiFillProgressEvent, AiFillResultEvent } from '@fixture-automation
 import { Subject } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { readFillStream } from './http-studio-stream.ts';
 import { rejectionOf } from '../../../test/utils/promise.spec.util.ts';
 import type { EngineStreamCall } from '../common/engine.type.ts';
+import { readFillStream } from './http-studio-stream.ts';
 
 const PROGRESS_LINE = '{"type":"progress","stream":"stdout","text":"thinking"}\n';
 const RESULT_LINE = '{"type":"result","populated":{"status":"open"}}\n';

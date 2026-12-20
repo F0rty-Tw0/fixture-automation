@@ -3,7 +3,7 @@
   gap: var(--fs-space-2);
 }
 
-.document__placeholder {
+.document-view__placeholder {
   display: grid;
   place-items: center;
   min-height: 8rem;
@@ -16,7 +16,7 @@
 
 // Headings over the side-by-side diff; the merge view splits its width evenly beside the change map, so two
 // equal columns short of the map's width line up.
-.document__sides {
+.document-view__sides {
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding-inline-end: var(--fs-change-map-width);
@@ -28,7 +28,7 @@
 }
 
 // Explains the line marks: one swatch per outcome shown, then the gutter glyphs for what was wrong before.
-.document__legend {
+.document-view__legend {
   display: flex;
   flex-wrap: wrap;
   gap: var(--fs-space-1) var(--fs-space-4);
@@ -39,37 +39,37 @@
   list-style: none;
 }
 
-.document__legend-item {
+.document-view__legend-item {
   display: inline-flex;
   gap: var(--fs-space-1);
   align-items: center;
 }
 
-.document__swatch {
+.document-view__swatch {
   width: 0.75rem;
   height: 0.75rem;
-  background: color-mix(in oklch, var(--fs-fix) 14%, transparent);
-  border-left: 3px solid var(--fs-fix);
+  background: color-mix(in oklch, var(--document-view-fix) 14%, transparent);
+  border-left: 3px solid var(--document-view-fix);
   border-radius: var(--fs-radius-sm);
 }
 
-.document__swatch[data-outcome='broken'] {
-  --fs-fix: var(--fs-fix-broken);
+.document-view__swatch[data-outcome='broken'] {
+  --document-view-fix: var(--fs-fix-broken);
 }
 
-.document__swatch[data-outcome='ai'] {
-  --fs-fix: var(--fs-fix-ai);
+.document-view__swatch[data-outcome='ai'] {
+  --document-view-fix: var(--fs-fix-ai);
 }
 
-.document__swatch[data-outcome='sampler'] {
-  --fs-fix: var(--fs-fix-sampler);
+.document-view__swatch[data-outcome='sampler'] {
+  --document-view-fix: var(--fs-fix-sampler);
 }
 
-.document__swatch[data-outcome='unfilled'] {
-  --fs-fix: var(--fs-fix-unfilled);
+.document-view__swatch[data-outcome='unfilled'] {
+  --document-view-fix: var(--fs-fix-unfilled);
 }
 
-.document__glyph {
+.document-view__glyph {
   font-family: var(--fs-font-mono);
   font-weight: 700;
   color: var(--fs-ink);

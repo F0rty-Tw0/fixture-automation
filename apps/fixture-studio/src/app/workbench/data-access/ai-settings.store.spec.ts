@@ -2,8 +2,8 @@ import { TestBed } from '@angular/core/testing';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AiSettingsStore } from './ai-settings.store.ts';
 import { AI_OPT_IN_STORAGE_KEY } from '../common/ai-fill.const.ts';
+import { AiSettingsStore } from './ai-settings.store.ts';
 
 describe('FEATURE: AI settings store', (): void => {
   beforeEach((): void => {

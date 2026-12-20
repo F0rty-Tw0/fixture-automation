@@ -1,9 +1,9 @@
 import type { BrokenValue, DiffResult, FillSource } from '@fixture-automation/fixture-studio-api/contract';
 import { describe, expect, it } from 'vitest';
 
-import { brokenHighlights, errorHighlights, payloadEnvelope, targetHighlights } from './fix-highlight.util.ts';
 import type { FixOrigin, PathHighlight } from '../../shared/document-view/common/document-view.type.ts';
 import { DIFF_RESULT_STUB } from '../../test/stubs/studio.stub.ts';
+import { brokenHighlights, errorHighlights, payloadEnvelope, targetHighlights } from './fix-highlight.util.ts';
 
 const BROKEN_AMOUNT: BrokenValue = { path: 'amount', value: 0, reason: 'openapi-sampler placeholder' };
 /** A sampler placeholder reads in plain words: a lone `0` marked broken must say why. */

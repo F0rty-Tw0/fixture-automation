@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { copilotModels } from './copilot-models.ts';
 import { processFixture } from '../../test/utils/process-fixture.spec.util.ts';
+import { copilotModels } from './copilot-models.ts';
 
 const AUTH_ERROR = processFixture('copilot-model-discovery', 'copilot-auth-error.mjs');
 const LEGACY_MODELS = processFixture('copilot-model-discovery', 'copilot-legacy-models.mjs');

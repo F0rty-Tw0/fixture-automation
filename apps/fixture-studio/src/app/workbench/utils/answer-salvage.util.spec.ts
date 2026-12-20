@@ -1,10 +1,10 @@
 import type { AiFillResultEvent, FillSource, MissingFile } from '@fixture-automation/fixture-studio-api/contract';
 import { describe, expect, it } from 'vitest';
 
-import { salvagedAnswer } from './answer-salvage.util.ts';
 import { pathSegments, valueAt } from '../../shared/json/utils/json-path.util.ts';
 import { MISSING_FILE_STUB } from '../../test/stubs/studio.stub.ts';
 import type { SalvageSource } from '../common/ai-fill.type.ts';
+import { salvagedAnswer } from './answer-salvage.util.ts';
 
 const MISSING: MissingFile = { ...MISSING_FILE_STUB, paths: ['memo', 'customer.id', 'lines[0].sku'] };
 const COMPLETE_CUSTOMER = { id: 'cus_sampled' };

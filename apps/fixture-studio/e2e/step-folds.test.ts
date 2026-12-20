@@ -6,14 +6,35 @@ import { continueToAiFill } from './test/pages/missing-values-step.page.ts';
 import { STEP_HEADINGS, expectStepFold, expectToggleAt, toggleLeft, toggleStep } from './test/pages/rail.page.ts';
 import { fillBrokenInvoice, openInvoiceCompare, workbenchRoutes } from './test/pages/workbench.page.ts';
 
-type FoldCase = {
+type TitledCase = {
+  readonly title: string;
+};
+
+type StepScenario = {
+  readonly heading: string;
+};
+
+type StepCase = StepScenario & TitledCase;
+
+type FoldScenario = {
   readonly step: string;
   readonly summary: string;
   readonly isOpen: boolean;
 };
 
+type FoldCase = FoldScenario & TitledCase;
+
+const toStepCase = (heading: string): StepCase => {
+  const title = `GIVEN a generated invoice, the ${heading} toggle folds the body it controls and opens it again`;
+  const stepCase: StepCase = { title, heading };
+
+  return stepCase;
+};
+
+const STEP_CASES = STEP_HEADINGS.map(toStepCase);
+
 /** Every folding section inside a step, and whether it starts open, once the invoice is compared, filled and merged. */
-const FOLD_CASES: FoldCase[] = [
+const FOLD_SCENARIOS: FoldScenario[] = [
   { step: 'Compare', summary: 'Your fixture beside the schema-complete one', isOpen: true },
   { step: 'Missing & broken values', summary: 'Missing paths', isOpen: true },
   { step: 'Missing & broken values', summary: 'customer', isOpen: true },
@@ -24,11 +45,18 @@ const FOLD_CASES: FoldCase[] = [
   { step: 'Fill with AI', summary: 'Filled values', isOpen: false }
 ];
 
+const toFoldCase = (scenario: FoldScenario): FoldCase => {
+  const title = `GIVEN a filled and merged invoice, the "${scenario.summary}" section of ${scenario.step} folds and opens`;
+  const foldCase: FoldCase = { ...scenario, title };
+
+  return foldCase;
+};
+
+const FOLD_CASES = FOLD_SCENARIOS.map(toFoldCase);
+
 test.describe('FEATURE: folding steps and sections', () => {
-  for (const heading of STEP_HEADINGS) {
-    test(`GIVEN a generated invoice, the ${heading} toggle folds the body it controls and opens it again`, async ({
-      page
-    }): Promise<void> => {
+  for (const { title, heading } of STEP_CASES) {
+    test(title, async ({ page }): Promise<void> => {
       await test.step('WHEN the invoice is generated', async (): Promise<void> => openInvoiceCompare(page));
 
       await test.step('THEN the step is open', async (): Promise<void> => expectStepFold(page, heading, true));
@@ -91,9 +119,7 @@ test.describe('FEATURE: folding steps and sections', () => {
   });
 
   for (const fold of FOLD_CASES) {
-    test(`GIVEN a filled and merged invoice, the "${fold.summary}" section of ${fold.step} folds and opens`, async ({
-      page
-    }): Promise<void> => {
+    test(fold.title, async ({ page }): Promise<void> => {
       await test.step('WHEN the invoice with a broken value is compared, filled and merged', async (): Promise<void> =>
         fillBrokenInvoice(page));
 

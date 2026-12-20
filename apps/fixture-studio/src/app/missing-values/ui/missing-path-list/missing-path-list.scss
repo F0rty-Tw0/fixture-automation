@@ -3,12 +3,12 @@
   min-width: 0;
 }
 
-.missing {
+.missing-path-list {
   min-width: 0;
 }
 
 // The summary is the list's heading and its fold toggle.
-.missing__heading {
+.missing-path-list__heading {
   display: flex;
   gap: var(--fs-space-2);
   align-items: center;
@@ -18,7 +18,7 @@
   cursor: pointer;
 }
 
-.missing__count {
+.missing-path-list__count {
   min-width: 1.5rem;
   padding: 0 var(--fs-space-2);
   font-variant-numeric: tabular-nums;
@@ -28,13 +28,13 @@
   border-radius: var(--fs-radius-sm);
 }
 
-.missing__count--none {
+.missing-path-list__count--none {
   color: var(--fs-ink-muted);
   background: var(--fs-surface-sunken);
 }
 
 // Thousands of paths scroll inside this box instead of stretching the page.
-.missing__groups {
+.missing-path-list__groups {
   max-height: min(50vh, 28rem);
   overflow: auto;
   overscroll-behavior: contain;
@@ -43,11 +43,11 @@
   border-radius: var(--fs-radius-md);
 }
 
-.missing__group + .missing__group {
+.missing-path-list__group + .missing-path-list__group {
   border-top: 1px solid var(--fs-line);
 }
 
-.missing__summary {
+.missing-path-list__summary {
   position: sticky;
   top: 0;
   display: flex;
@@ -59,18 +59,18 @@
   background: var(--fs-surface);
 }
 
-.missing__root {
+.missing-path-list__root {
   font-family: var(--fs-font-mono);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.missing__group-count {
+.missing-path-list__group-count {
   font-variant-numeric: tabular-nums;
   color: var(--fs-ink-faint);
 }
 
-.missing__paths {
+.missing-path-list__paths {
   display: flex;
   flex-wrap: wrap;
   gap: var(--fs-space-1) var(--fs-space-2);
@@ -79,7 +79,7 @@
   list-style: none;
 }
 
-.missing__path {
+.missing-path-list__path {
   min-width: 0;
   padding: 0 var(--fs-space-2);
   font-family: var(--fs-font-mono);
@@ -91,7 +91,7 @@
   border-radius: var(--fs-radius-sm);
 }
 
-.missing__none {
+.missing-path-list__none {
   margin: 0;
   font-size: var(--fs-text-sm);
   color: var(--fs-ink-muted);

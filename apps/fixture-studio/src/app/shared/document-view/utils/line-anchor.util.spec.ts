@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { lineGaps } from './line-anchor.util.ts';
 import type { LineGap } from '../common/document-view.type.ts';
+import { lineGaps } from './line-anchor.util.ts';
 
 /** Each character stands for one line, as `lineDiff` encodes them; a gap is what is left to compare between anchors. */
 describe('FEATURE: line gaps', (): void => {

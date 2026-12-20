@@ -2,9 +2,9 @@ import type { SpecSchema } from '@fixture-automation/openapi-fixture-diff';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { validationErrors } from './fixture-validation.util.ts';
 import { studioSpec } from '../../test/utils/studio-spec.spec.util.ts';
 import { schemasSpec } from '../test/utils/list-spec.spec.util.ts';
+import { validationErrors } from './fixture-validation.util.ts';
 
 const ID: SpecSchema = { type: 'integer' };
 const ID_PROPERTIES = { id: ID };

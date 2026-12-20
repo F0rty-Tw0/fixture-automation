@@ -6,8 +6,8 @@ import { loadSpec } from '@fixture-automation/openapi-fixtures';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { diffExisting } from './existing-diff.ts';
 import type { DiffRequest } from '../common/wizard.type.ts';
+import { diffExisting } from './existing-diff.ts';
 
 const SPEC_URL = new URL('../test/fixtures/invoice/spec.json', import.meta.url).href;
 const COMPLETE = { id: 'in_1', amount_due: 4200, status: 'open', memo: 'paid by card' };

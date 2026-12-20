@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { antigravityFixture } from './antigravity-generation.ts';
 import { runAgent } from '../../agent-process/data-access/agent-process.client.ts';
 import { agentArgs, agentCommand, fileRequest, modelRequest, stagedContent } from '../../test/utils/agent-model.spec.util.ts';
 import { agentResponse } from '../../test/utils/agent-response.spec.util.ts';
+import { antigravityFixture } from './antigravity-generation.ts';
 
 vi.mock('../../agent-process/data-access/agent-process.client.ts');
 

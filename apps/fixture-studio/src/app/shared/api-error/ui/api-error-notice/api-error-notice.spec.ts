@@ -4,8 +4,8 @@ import { TestBed } from '@angular/core/testing';
 import type { ApiErrorBody } from '@fixture-automation/fixture-studio-api/contract';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { ApiErrorNotice } from './api-error-notice.ts';
 import { hostOf } from '../../../../test/utils/fixture-dom.spec.util.ts';
+import { ApiErrorNotice } from './api-error-notice.ts';
 
 describe('FEATURE: ApiErrorNotice', (): void => {
   let fixture: ComponentFixture<ApiErrorNotice>;
@@ -29,8 +29,8 @@ describe('FEATURE: ApiErrorNotice', (): void => {
     });
 
     it('WHEN rendered THEN shows the message and the fix', (): void => {
-      expect(host.querySelector('.notice__message')?.textContent).toBe('Spec URL answered 404.');
-      expect(host.querySelector('.notice__fix')?.textContent).toBe('Fix Check the URL.');
+      expect(host.querySelector('.api-error-notice__message')?.textContent).toBe('Spec URL answered 404.');
+      expect(host.querySelector('.api-error-notice__fix')?.textContent).toBe('Fix Check the URL.');
     });
   });
 
@@ -40,6 +40,6 @@ describe('FEATURE: ApiErrorNotice', (): void => {
     fixture.componentRef.setInput('error', error);
     await fixture.whenStable();
 
-    expect(host.querySelector('.notice__fix')).toBeNull();
+    expect(host.querySelector('.api-error-notice__fix')).toBeNull();
   });
 });

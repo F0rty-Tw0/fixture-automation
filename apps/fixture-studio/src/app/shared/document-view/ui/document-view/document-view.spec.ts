@@ -3,9 +3,9 @@ import { TestBed } from '@angular/core/testing';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DocumentView } from './document-view.ts';
 import { hostOf, textAt, textsAt } from '../../../../test/utils/fixture-dom.spec.util.ts';
 import type { FixtureDocument, LineHighlight } from '../../common/document-view.type.ts';
+import { DocumentView } from './document-view.ts';
 
 const DOCUMENT: FixtureDocument = {
   format: 'json',
@@ -50,7 +50,7 @@ describe('FEATURE: DocumentView', (): void => {
   it('GIVEN a document WHEN rendered THEN shows its file bar and loads the editor', async (): Promise<void> => {
     const line = await rendered(fixture, '.cm-line');
 
-    expect(textAt(fixture, '.bar__file')).toBe('invoice.json');
+    expect(textAt(fixture, '.copy-export-bar__file')).toBe('invoice.json');
     expect(line.textContent).toBe('{');
   });
 
@@ -60,13 +60,13 @@ describe('FEATURE: DocumentView', (): void => {
     await rendered(fixture, '.cm-changedLine');
 
     expect(textsAt(fixture, '.cm-merge-b .cm-changedLine')).toContain('"status": "open"');
-    expect(textsAt(fixture, '.document__sides span')).toStrictEqual(['Existing fixture', 'Merged fixture']);
+    expect(textsAt(fixture, '.document-view__sides span')).toStrictEqual(['Existing fixture', 'Merged fixture']);
   });
 
   it('GIVEN no highlights WHEN rendered THEN shows no legend', (): void => {
     fixture.detectChanges();
 
-    expect(hostOf(fixture).querySelector('.document__legend')).toBeNull();
+    expect(hostOf(fixture).querySelector('.document-view__legend')).toBeNull();
   });
 
   describe('GIVEN highlights on both sides of a diff', (): void => {
@@ -79,7 +79,7 @@ describe('FEATURE: DocumentView', (): void => {
     it('WHEN rendered THEN the legend names each outcome and glyph on screen, in order', (): void => {
       fixture.detectChanges();
 
-      expect(textsAt(fixture, '.document__legend-item')).toStrictEqual([
+      expect(textsAt(fixture, '.document-view__legend-item')).toStrictEqual([
         'Broken in your fixture',
         'A Filled by AI',
         '+ Was missing',
@@ -97,7 +97,7 @@ describe('FEATURE: DocumentView', (): void => {
       fixture.componentRef.setInput('original', undefined);
       fixture.detectChanges();
 
-      expect(textsAt(fixture, '.document__legend-item')).toStrictEqual(['A Filled by AI', '+ Was missing']);
+      expect(textsAt(fixture, '.document-view__legend-item')).toStrictEqual(['A Filled by AI', '+ Was missing']);
     });
   });
 });

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { missingDocument } from './missing-document.util.ts';
 import { SCHEMA_IDENTIFIER } from '../../schema/common/schema-identifier.const.ts';
 import type { SchemaDialect } from '../../schema/common/schema.type.ts';
 import type { MissingFile } from '../common/missing.type.ts';
+import { missingDocument } from './missing-document.util.ts';
 
 const STATUS_SCHEMA = { type: 'string' };
 const PROJECTION_PROPERTIES = { status: STATUS_SCHEMA };

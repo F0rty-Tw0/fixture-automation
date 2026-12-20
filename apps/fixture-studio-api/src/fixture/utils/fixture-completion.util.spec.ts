@@ -2,11 +2,11 @@ import type { SpecSchema } from '@fixture-automation/openapi-fixture-diff';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { fixtureCompletion } from './fixture-completion.util.ts';
-import { fixtureJson } from './fixture-merge.util.ts';
 import { studioSpec } from '../../test/utils/studio-spec.spec.util.ts';
 import type { CompletionInput } from '../common/fixture.type.ts';
 import { listSpec, schemasSpec } from '../test/utils/list-spec.spec.util.ts';
+import { fixtureCompletion } from './fixture-completion.util.ts';
+import { fixtureJson } from './fixture-merge.util.ts';
 
 const PARTIAL_INVOICE = { id: 'in_9', amount_due: 5 };
 const DRAFT_INVOICE = { ...PARTIAL_INVOICE, status: 'draft' };

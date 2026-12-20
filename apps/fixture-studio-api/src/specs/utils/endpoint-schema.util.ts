@@ -1,8 +1,8 @@
 import { FixtureError } from '@fixture-automation/openapi-fixtures';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 
-import { listEndpoints } from './endpoint-list.util.ts';
 import type { Endpoint } from '../../contract/common/studio-api.type.ts';
+import { listEndpoints } from './endpoint-list.util.ts';
 
 const PICK_FIX = 'pick an endpoint from the list the spec was loaded with';
 

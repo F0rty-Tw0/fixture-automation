@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { fragmentAnchorOwner, schemaAnchors } from './schema-anchor.util.ts';
 import type { SchemaAnchorOwner, SchemaAnchorOwners } from '../common/schema.type.ts';
+import { fragmentAnchorOwner, schemaAnchors } from './schema-anchor.util.ts';
 
 const ANCHORED = { $anchor: 'money', type: 'number' };
 const DYNAMIC = { $dynamicAnchor: 'node', type: 'object' };

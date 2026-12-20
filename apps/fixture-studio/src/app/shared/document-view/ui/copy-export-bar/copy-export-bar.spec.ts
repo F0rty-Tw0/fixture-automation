@@ -9,11 +9,11 @@ import { MatSnackBarHarness } from '@angular/material/snack-bar/testing';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { CopyExportBar } from './copy-export-bar.ts';
 import { clipboardMock } from '../../../../test/mocks/browser.mock.ts';
 import { textAt } from '../../../../test/utils/fixture-dom.spec.util.ts';
 import type { ExportNaming, HashedExport } from '../../common/document-view.type.ts';
 import { exportNamingMock } from '../../test/mocks/export-naming.mock.ts';
+import { CopyExportBar } from './copy-export-bar.ts';
 
 const CONTENT = '{ "id": "in_1" }';
 const URL_FIELD = MatInputHarness.with({ selector: '[name="url"]' });
@@ -68,8 +68,8 @@ describe('FEATURE: CopyExportBar', (): void => {
   });
 
   it('GIVEN a document WHEN rendered THEN shows its file name and size', (): void => {
-    expect(textAt(fixture, '.bar__file')).toBe('Invoice.json');
-    expect(textAt(fixture, '.bar__size')).toBe('16 B');
+    expect(textAt(fixture, '.copy-export-bar__file')).toBe('Invoice.json');
+    expect(textAt(fixture, '.copy-export-bar__size')).toBe('16 B');
   });
 
   describe('GIVEN clipboard access', (): void => {
@@ -149,11 +149,11 @@ describe('FEATURE: CopyExportBar', (): void => {
 
       expect(await toggle.isChecked()).toBe(false);
       expect(fields).toHaveLength(0);
-      expect(textAt(fixture, '.bar__file')).toBe('Invoice.json');
+      expect(textAt(fixture, '.copy-export-bar__file')).toBe('Invoice.json');
     });
 
     it('WHEN rendered THEN offers Hash filename beside Copy and Export', async (): Promise<void> => {
-      const toggle = await loader.getHarness(MatSlideToggleHarness.with({ ancestor: '.bar__actions' }));
+      const toggle = await loader.getHarness(MatSlideToggleHarness.with({ ancestor: '.copy-export-bar__actions' }));
 
       expect(await toggle.getLabelText()).toBe('Hash filename');
     });
@@ -177,11 +177,11 @@ describe('FEATURE: CopyExportBar', (): void => {
 
         expect(await exportButton.isDisabled()).toBe(false);
         expect(naming.fileName).toHaveBeenLastCalledWith(query, expect.any(AbortSignal));
-        expect(textAt(fixture, '.bar__file')).toBe('hash.json');
+        expect(textAt(fixture, '.copy-export-bar__file')).toBe('hash.json');
       });
 
       it('THEN hints which CLI flow the template matches and how to match a merge run', (): void => {
-        expect(textAt(fixture, '.bar__reason')).toBe(
+        expect(textAt(fixture, '.copy-export-bar__reason')).toBe(
           "Kept as the template: matches the wizard's route target. Replace {id} to match a merge run with a real URL."
         );
       });
@@ -196,11 +196,11 @@ describe('FEATURE: CopyExportBar', (): void => {
         const query = { method: 'GET', url: '/v1/invoices/in_1', subdirectory: 'billing' };
 
         expect(naming.fileName).toHaveBeenLastCalledWith(query, expect.any(AbortSignal));
-        expect(textAt(fixture, '.bar__file')).toBe('hash.json');
+        expect(textAt(fixture, '.copy-export-bar__file')).toBe('hash.json');
       });
 
       it('THEN shows no template hint', (): void => {
-        expect(textAt(fixture, '.bar__reason')).toBe('');
+        expect(textAt(fixture, '.copy-export-bar__reason')).toBe('');
       });
 
       it('THEN Export downloads under the hashed name', async (): Promise<void> => {
@@ -229,7 +229,7 @@ describe('FEATURE: CopyExportBar', (): void => {
     it('WHEN the URL holds a lone brace THEN still hints that it is template', async (): Promise<void> => {
       await enterUrl('/v1/invoices/{id');
 
-      expect(textAt(fixture, '.bar__reason')).toBe(
+      expect(textAt(fixture, '.copy-export-bar__reason')).toBe(
         "Kept as the template: matches the wizard's route target. Replace the braces to match a merge run with a real URL."
       );
     });
@@ -249,7 +249,7 @@ describe('FEATURE: CopyExportBar', (): void => {
       const exportButton = await loader.getHarness(EXPORT_BUTTON);
 
       expect(await exportButton.isDisabled()).toBe(true);
-      expect(textAt(fixture, '.bar__reason')).toBe('Enter the endpoint URL to export under the hashed name.');
+      expect(textAt(fixture, '.copy-export-bar__reason')).toBe('Enter the endpoint URL to export under the hashed name.');
     });
 
     it('WHEN the API refuses to name it THEN blocks Export and says why', async (): Promise<void> => {
@@ -259,7 +259,7 @@ describe('FEATURE: CopyExportBar', (): void => {
       const exportButton = await loader.getHarness(EXPORT_BUTTON);
 
       expect(await exportButton.isDisabled()).toBe(true);
-      expect(textAt(fixture, '.bar__reason')).toBe('No hashed name: The Fixture Studio API did not answer.');
+      expect(textAt(fixture, '.copy-export-bar__reason')).toBe('No hashed name: The Fixture Studio API did not answer.');
     });
   });
 });

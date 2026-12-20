@@ -2,12 +2,12 @@ import { access, readFile } from 'node:fs/promises';
 
 import { describe, expect, it } from 'vitest';
 
-import { AgentProcessExecution } from './agent-process-execution.client.ts';
-import { runAgent } from './agent-process.client.ts';
 import type { AiFixtureOptions, AiFixtureProgress } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { AI_FIXTURE_OPTIONS_STUB } from '../../test/stubs/ai-fixture-options.stub.ts';
 import { processWorkspace } from '../../test/utils/process-workspace.spec.util.ts';
 import { childCommand } from '../test/utils/process-child.spec.util.ts';
+import { AgentProcessExecution } from './agent-process-execution.client.ts';
+import { runAgent } from './agent-process.client.ts';
 
 type ProgressListener = (progress: AiFixtureProgress) => void;
 
@@ -195,7 +195,7 @@ describe('FEATURE: agent process execution state', (): void => {
 
         const cwd = await readFile(marker, 'utf8');
 
-        await expect(access(cwd)).rejects.toThrow();
+        await expect(access(cwd)).rejects.toThrow('ENOENT');
       } finally {
         await workspace.dispose();
       }
@@ -216,7 +216,7 @@ describe('FEATURE: agent process execution state', (): void => {
         const cwd = await workspace.waitForFile('child-cwd.txt');
 
         await expect(running).rejects.toThrow(/progress listener failure/);
-        await expect(access(cwd)).rejects.toThrow();
+        await expect(access(cwd)).rejects.toThrow('ENOENT');
       } finally {
         await workspace.dispose();
       }

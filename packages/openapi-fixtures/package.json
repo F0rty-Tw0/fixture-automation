@@ -25,6 +25,8 @@
     "openapi-sampler": "catalog:dependencies"
   },
   "devDependencies": {
-    "ajv": "catalog:devDependencies"
+    "ajv": "catalog:devDependencies",
+    "typescript": "catalog:devDependencies",
+    "vitest": "catalog:devDependencies"
   }
 }

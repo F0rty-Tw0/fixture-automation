@@ -2,8 +2,8 @@ import { parseArgs } from 'node:util';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { runCli } from './cli-runner.handler.ts';
 import { FixtureError } from '../../shared/fixture-error/common/fixture.error.ts';
+import { runCli } from './cli-runner.handler.ts';
 
 const captured = (): string[] => {
   const lines: string[] = [];
@@ -18,9 +18,7 @@ const captured = (): string[] => {
   return lines;
 };
 
-const failing = (error: unknown): (() => Promise<void>) => {
-  return async (): Promise<void> => Promise.reject(error);
-};
+const failing = (error: unknown): (() => Promise<void>) => vi.fn<() => Promise<void>>().mockRejectedValue(error);
 
 describe('FEATURE: command line failure reporting', (): void => {
   beforeEach((): void => {

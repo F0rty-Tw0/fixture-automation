@@ -1,9 +1,9 @@
-import { patternPrompt } from './fixture-prompt.util.ts';
 import type { AgentFile } from '../../agent-process/common/agent-process.type.ts';
 import type { AgentRequest } from '../../agent-provider/common/agent-provider.type.ts';
 import { readsFiles } from '../../agent-provider/utils/file-mode.util.ts';
 import type { PatternPromptInput } from '../../missing-patterns/common/missing-pattern.type.ts';
 import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
+import { patternPrompt } from './fixture-prompt.util.ts';
 
 const BASELINE_FILE = 'baseline.json';
 

@@ -5,14 +5,14 @@ import { TestBed } from '@angular/core/testing';
 import type { LoadedSpec } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { SelectionStore } from './selection.store.ts';
-import { SpecStore } from './spec.store.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { HttpStudioEngine } from '../../shared/studio-engine/data-access/http-studio.engine.ts';
 import { LOADED_SPEC_STUB } from '../../test/stubs/studio.stub.ts';
 import { answerSpecLoad, configureStudioHttp } from '../../test/utils/studio-http.spec.util.ts';
 import { DEFAULT_ENDPOINT_FILTER } from '../common/spec.const.ts';
 import type { EndpointFilter } from '../common/spec.type.ts';
+import { SelectionStore } from './selection.store.ts';
+import { SpecStore } from './spec.store.ts';
 
 const HTTP_ENGINE: Provider = { provide: STUDIO_ENGINE, useClass: HttpStudioEngine };
 

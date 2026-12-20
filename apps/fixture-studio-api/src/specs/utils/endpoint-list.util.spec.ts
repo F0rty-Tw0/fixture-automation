@@ -1,9 +1,9 @@
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { listEndpoints } from './endpoint-list.util.ts';
 import type { Endpoint } from '../../contract/common/studio-api.type.ts';
 import { studioSpec } from '../../test/utils/studio-spec.spec.util.ts';
+import { listEndpoints } from './endpoint-list.util.ts';
 
 const endpointById = (endpoints: Endpoint[], id: string): Endpoint | undefined => {
   return endpoints.find((endpoint: Endpoint): boolean => endpoint.id === id);

@@ -141,7 +141,7 @@ describe('FEATURE: fixture merge command', (): void => {
       await expect(failure).rejects.toMatchObject({ code: 1 });
       await expect(failure).rejects.toThrow('openapi-fixture-merge: schema name required');
       await expect(failure).rejects.toThrow('fix: pass <schema-name>, or use a spec written by openapi-types');
-      await expect(access(project.outFile)).rejects.toThrow();
+      await expect(access(project.outFile)).rejects.toThrow('ENOENT');
     }, 30000);
   });
 
@@ -175,7 +175,7 @@ describe('FEATURE: fixture merge command', (): void => {
       await expect(failure).rejects.toMatchObject({ code: 1 });
       await expect(failure).rejects.toThrow('openapi-fixture-merge: merged fixture violates schema "invoice"');
       await expect(failure).rejects.toThrow('see: openapi-fixture-merge --help');
-      await expect(access(project.outFile)).rejects.toThrow();
+      await expect(access(project.outFile)).rejects.toThrow('ENOENT');
     }, 30000);
   });
 
@@ -202,7 +202,7 @@ describe('FEATURE: fixture merge command', (): void => {
       const failure = project.run(args);
 
       await expect(failure).rejects.toMatchObject({ code: 1 });
-      await expect(access(project.outFile)).rejects.toThrow();
+      await expect(access(project.outFile)).rejects.toThrow('ENOENT');
     }, 30000);
   });
 

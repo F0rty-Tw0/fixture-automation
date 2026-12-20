@@ -1,9 +1,9 @@
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { assert, beforeAll, describe, expect, it } from 'vitest';
 
-import { generateFixtures } from './fixture-generation.ts';
 import type { GenerateBody, GeneratedFixture } from '../../contract/common/studio-api.type.ts';
 import { studioSpec } from '../../test/utils/studio-spec.spec.util.ts';
+import { generateFixtures } from './fixture-generation.ts';
 
 const ADDRESS = { city: 'Oslo' };
 const CUSTOMER = { id: 'cus_1', address: ADDRESS };
@@ -48,21 +48,23 @@ describe('FEATURE: fixture generation', (): void => {
     it('WHEN stub is requested THEN returns a typed stub importing the sibling .d.ts', async (): Promise<void> => {
       const result = await generateFixtures(spec, request(['GET /v1/invoices/{id}'], ['stub']));
 
-      const stub = result.fixtures[0]?.stub;
+      const [fixture] = result.fixtures;
 
-      expect(stub).toContain('import type { components } from "./invoice.d.ts";');
-      expect(stub).toContain('export const INVOICE_STUB: components["schemas"]["invoice"] = {');
-      expect(result.fixtures[0]?.json).toBeUndefined();
+      assert(fixture, 'expected one generated fixture');
+      expect(fixture.stub).toContain('import type { components } from "./invoice.d.ts";');
+      expect(fixture.stub).toContain('export const INVOICE_STUB: components["schemas"]["invoice"] = {');
+      expect(fixture.json).toBeUndefined();
     });
 
     it('WHEN types are requested THEN returns the declarations of the pruned spec', async (): Promise<void> => {
       const result = await generateFixtures(spec, request(['GET /v1/invoices/{id}'], ['types']));
 
-      const types = result.fixtures[0]?.types;
+      const [fixture] = result.fixtures;
 
-      expect(types).toContain('invoice: {');
-      expect(types).toContain('amount_due: number;');
-      expect(result.fixtures[0]?.stub).toBeUndefined();
+      assert(fixture, 'expected one generated fixture');
+      expect(fixture.types).toContain('invoice: {');
+      expect(fixture.types).toContain('amount_due: number;');
+      expect(fixture.stub).toBeUndefined();
     });
   });
 

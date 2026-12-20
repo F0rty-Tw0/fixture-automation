@@ -4,8 +4,6 @@ import { TestBed } from '@angular/core/testing';
 import type { AiFillResultEvent, DiffBody, DiffResult, FillSource } from '@fixture-automation/fixture-studio-api/contract';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FillOutcome } from './fill-outcome.service.ts';
-import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
 import type { StudioEngine } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { DIFF_RESULT_STUB, FILL_RESULT_STUB, MERGE_RESULT_STUB, MISSING_FILE_STUB } from '../../test/stubs/studio.stub.ts';
@@ -15,6 +13,8 @@ import type { DiffRequest, ExistingFixture } from '../common/comparison.type.ts'
 import { AiFillStore } from '../data-access/ai-fill.store.ts';
 import { ComparisonStore } from '../data-access/comparison.store.ts';
 import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
+import { FillOutcome } from './fill-outcome.service.ts';
+import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
 
 const FIXTURE = { id: 'in_1' };
 const EXISTING: ExistingFixture = { name: 'invoice.json', value: FIXTURE, pretty: '{\n  "id": "in_1"\n}\n' };
@@ -139,7 +139,7 @@ describe('FEATURE: fill outcome', (): void => {
       await runFill();
     });
 
-    it('WHEN read THEN the sources are the re-run answer\'s, not the earlier merge\'s', (): void => {
+    it("WHEN read THEN the sources are the re-run answer's, not the earlier merge's", (): void => {
       expect(outcome.filledPaths()).toStrictEqual([{ path: 'status', source: 'ai' }]);
     });
 

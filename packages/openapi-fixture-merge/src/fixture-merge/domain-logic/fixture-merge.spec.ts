@@ -2,10 +2,10 @@ import { access, readFile } from 'node:fs/promises';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { mergeFixture } from './fixture-merge.ts';
 import type { MergeInput, MergeResult, MergeSpec } from '../common/fixture-merge.type.ts';
 import type { MergeProject } from '../test/common/merge-project.type.ts';
 import { mergeProject } from '../test/utils/merge-project.spec.util.ts';
+import { mergeFixture } from './fixture-merge.ts';
 
 const invoiceSpec = (project: MergeProject): MergeSpec => {
   const spec: MergeSpec = { url: project.specUrl, schemaName: 'invoice' };
@@ -98,8 +98,8 @@ describe('FEATURE: fixture merge', (): void => {
       const input: MergeInput = { ...base, corruptFile, objectShape: 'body' };
 
       await expect(mergeFixture(input)).rejects.toThrow('/status: must be equal to one of the allowed values');
-      await expect(access(project.outFile)).rejects.toThrow();
-      await expect(access(project.provenanceFile)).rejects.toThrow();
+      await expect(access(project.outFile)).rejects.toThrow('ENOENT');
+      await expect(access(project.provenanceFile)).rejects.toThrow('ENOENT');
     });
   });
 

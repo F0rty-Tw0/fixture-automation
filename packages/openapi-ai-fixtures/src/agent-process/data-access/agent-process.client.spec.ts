@@ -2,13 +2,13 @@ import { access, readFile } from 'node:fs/promises';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { runAgent } from './agent-process.client.ts';
 import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { AI_FIXTURE_OPTIONS_STUB } from '../../test/stubs/ai-fixture-options.stub.ts';
 import { processFixture } from '../../test/utils/process-fixture.spec.util.ts';
 import { processWorkspace } from '../../test/utils/process-workspace.spec.util.ts';
 import type { AgentCommand } from '../common/agent-process.type.ts';
 import { childCommand } from '../test/utils/process-child.spec.util.ts';
+import { runAgent } from './agent-process.client.ts';
 
 const ONE_MEBIBYTE = 1024 * 1024;
 
@@ -48,7 +48,7 @@ describe('FEATURE: agent process execution', (): void => {
 
         const cwd = await readFile(marker, 'utf8');
 
-        await expect(access(cwd)).rejects.toThrow();
+        await expect(access(cwd)).rejects.toThrow('ENOENT');
       } finally {
         vi.unstubAllEnvs();
         await workspace.dispose();

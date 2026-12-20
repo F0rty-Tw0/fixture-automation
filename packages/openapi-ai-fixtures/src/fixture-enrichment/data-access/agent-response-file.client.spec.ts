@@ -1,12 +1,12 @@
 import { readFile, readdir, symlink, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, resolve } from 'node:path';
 
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { saveFailedResponse } from './agent-response-file.client.ts';
 import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import type { ProcessWorkspace } from '../../test/common/process.type.ts';
 import { processWorkspace } from '../../test/utils/process-workspace.spec.util.ts';
+import { saveFailedResponse } from './agent-response-file.client.ts';
 
 const OPTIONS: AiFixtureOptions = { tool: 'claude' };
 const silenceStderr = (): boolean => true;
@@ -53,9 +53,7 @@ describe('FEATURE: failed agent response persistence', (): void => {
 
       expect(await readFile(existing, 'utf8')).toBe('preserve this');
       expect(alternatives).toHaveLength(1);
-      expect(alternative).toBeDefined();
-
-      if (alternative === undefined) throw new Error('expected a UUID-suffixed diagnostic sidecar');
+      assert(alternative !== undefined, 'expected a UUID-suffixed diagnostic sidecar');
 
       const saved = join(dirname(existing), alternative);
 
@@ -79,9 +77,7 @@ describe('FEATURE: failed agent response persistence', (): void => {
       const alternative = entries.find((entry: string): boolean => entry.startsWith(prefix));
 
       expect(await readFile(target, 'utf8')).toBe('protected');
-      expect(alternative).toBeDefined();
-
-      if (alternative === undefined) throw new Error('expected a UUID-suffixed diagnostic sidecar');
+      assert(alternative !== undefined, 'expected a UUID-suffixed diagnostic sidecar');
 
       const saved = join(dirname(existing), alternative);
 

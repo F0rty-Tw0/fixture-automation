@@ -1,7 +1,7 @@
 import { once } from 'node:events';
 import { Worker } from 'node:worker_threads';
 
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, assert, describe, expect, it } from 'vitest';
 
 import { SpecWorkers, workerSpawn } from './spec-workers.store.ts';
 
@@ -64,7 +64,7 @@ describe('FEATURE: spec workers', (): void => {
       workers.warm();
       const [spare] = spawned;
 
-      if (spare === undefined) throw new Error('warm() spawned no spare');
+      assert(spare !== undefined, 'warm() spawned no spare');
 
       const exited = once(spare, 'exit');
 

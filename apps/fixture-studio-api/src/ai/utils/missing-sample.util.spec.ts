@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { missingSample } from './missing-sample.util.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
 import { missingFixture } from '../../test/utils/studio-spec.spec.util.ts';
+import { missingSample } from './missing-sample.util.ts';
 
 const STRING_SCHEMA = { type: 'string' };
 
@@ -37,7 +37,7 @@ describe('FEATURE: missing sample', (): void => {
     it('WHEN sampled THEN fails', (): void => {
       const shaped: MissingFile = { ...missing, schema: STRING_SCHEMA };
 
-      expect((): unknown => missingSample(shaped)).toThrow();
+      expect((): unknown => missingSample(shaped)).toThrow('did not sample to an object or a list');
     });
   });
 });

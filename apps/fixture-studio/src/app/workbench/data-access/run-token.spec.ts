@@ -30,12 +30,15 @@ describe('FEATURE: run token', (): void => {
   it.each([
     ['a new run starts', (): void => runs.renew()],
     ['the source changes', (): void => source.set('compare-2')]
-  ])('GIVEN a run WHEN %s before its result lands THEN drops the result but still returns it', async (_label, between): Promise<void> => {
-    const keep = vi.fn<(value: string) => void>();
+  ])(
+    'GIVEN a run WHEN %s before its result lands THEN drops the result but still returns it',
+    async (_label, between): Promise<void> => {
+      const keep = vi.fn<(value: string) => void>();
 
-    const returned = await landAfter(between, keep);
+      const returned = await landAfter(between, keep);
 
-    expect(keep).not.toHaveBeenCalled();
-    expect(returned).toBe('result');
-  });
+      expect(keep).not.toHaveBeenCalled();
+      expect(returned).toBe('result');
+    }
+  );
 });

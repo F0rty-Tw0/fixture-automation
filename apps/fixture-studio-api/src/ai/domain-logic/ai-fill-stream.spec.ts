@@ -1,11 +1,11 @@
 import type { AiFixtureProgress } from '@fixture-automation/openapi-ai-fixtures';
 import { FixtureError } from '@fixture-automation/openapi-fixtures';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { aiFillStream } from './ai-fill-stream.ts';
 import type { FillSource } from '../../contract/common/studio-api.type.ts';
 import type { AiFillJob, FillOutcome } from '../common/ai.type.ts';
 import { ndjsonLines, streamText } from '../test/utils/ndjson.spec.util.ts';
+import { aiFillStream } from './ai-fill-stream.ts';
 
 type ProgressSink = (progress: AiFixtureProgress) => void;
 
@@ -27,11 +27,7 @@ const progressJob = (texts: string[], outcome = FILLED): AiFillJob => {
   return job;
 };
 
-const failingJob = (error: unknown): AiFillJob => {
-  const job: AiFillJob = async (): Promise<FillOutcome> => Promise.reject(error);
-
-  return job;
-};
+const failingJob = (error: unknown): AiFillJob => vi.fn<AiFillJob>().mockRejectedValue(error);
 
 describe('FEATURE: AI fill stream', (): void => {
   describe('GIVEN a job that reports progress and succeeds', (): void => {

@@ -53,8 +53,9 @@ describe('FEATURE: spec cache', (): void => {
 
     it('WHEN an unknown id is required THEN fails with a 404 and a reload fix', (): void => {
       const cache = new SpecCache();
+      const unknownId = 'missing';
 
-      expect((): unknown => cache.require('missing')).toThrow(
+      expect((): unknown => cache.require(unknownId)).toThrow(
         expect.objectContaining({
           statusCode: 404,
           message: 'spec not found',

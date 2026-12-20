@@ -3,12 +3,12 @@ import { TestBed } from '@angular/core/testing';
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { CliToolsStore } from './cli-tools.store.ts';
 import type { StudioEngine } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { CLI_TOOLS_RESULT_STUB } from '../../test/stubs/studio.stub.ts';
 import { rejectionOf } from '../../test/utils/promise.spec.util.ts';
 import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
+import { CliToolsStore } from './cli-tools.store.ts';
 
 describe('FEATURE: CLI install check', (): void => {
   let engine: StudioEngine;
@@ -32,9 +32,8 @@ describe('FEATURE: CLI install check', (): void => {
   });
 
   it('GIVEN a failed check WHEN asked again THEN checks again', async (): Promise<void> => {
-    vi.mocked(engine.cliTools)
-      .mockRejectedValueOnce(new Error('The Fixture Studio API did not answer.'))
-      .mockResolvedValue(CLI_TOOLS_RESULT_STUB);
+    vi.mocked(engine.cliTools).mockRejectedValueOnce(new Error('The Fixture Studio API did not answer.'));
+    vi.mocked(engine.cliTools).mockResolvedValue(CLI_TOOLS_RESULT_STUB);
 
     await rejectionOf(store.tools());
 

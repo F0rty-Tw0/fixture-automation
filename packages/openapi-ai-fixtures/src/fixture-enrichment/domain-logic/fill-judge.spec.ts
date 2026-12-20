@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { fillJudge, wrongShapeOf } from './fill-judge.ts';
 import type { AgentJson } from '../../agent-provider/common/agent-provider.type.ts';
 import { missingPatterns } from '../../missing-patterns/utils/path-pattern.util.ts';
 import type { MissingFile, MissingValidator, MissingVerdict } from '../../missing-values/common/missing.type.ts';
 import { missingCheck } from '../../missing-values/utils/missing-check.util.ts';
+import { fillJudge, wrongShapeOf } from './fill-judge.ts';
 
 const QUANTITY_SCHEMA = { type: 'integer', minimum: 1 };
 const LINE_PROPERTIES = { qty: QUANTITY_SCHEMA };
@@ -15,7 +15,13 @@ const ORDER_PROJECTION = { type: 'object', required: ['lines'], properties: ORDE
 const EMPTY_SCHEMAS: Record<string, unknown> = {};
 const COMPONENTS = { schemas: EMPTY_SCHEMAS };
 const PATHS = ['lines[1].qty'];
-const MISSING: MissingFile = { schemaName: 'order', dialect: 'openapi-30', paths: PATHS, schema: ORDER_PROJECTION, components: COMPONENTS };
+const MISSING: MissingFile = {
+  schemaName: 'order',
+  dialect: 'openapi-30',
+  paths: PATHS,
+  schema: ORDER_PROJECTION,
+  components: COMPONENTS
+};
 const LIST_MISSING: MissingFile = { ...MISSING, paths: ['[0].status'] };
 const PATTERNS = missingPatterns(PATHS);
 const FILL_JSON = '{"lines":[null,{"qty":2}]}';
@@ -125,7 +131,10 @@ describe('FEATURE: judge a pattern answer against the missing projection', (): v
 
     it('WHEN the chosen value leaves the note out but an alternative has both THEN accepts the alternative trimmed', async (): Promise<void> => {
       const chosen = { 'lines[*].qty': [2] };
-      const lines = [{ qty: 2, note: 'extra' }, { note: 'n', qty: 9 }];
+      const lines = [
+        { qty: 2, note: 'extra' },
+        { note: 'n', qty: 9 }
+      ];
       const alternative = { id: 'extra', lines };
       const judge = fillJudge(MIXED_MISSING, inProcess(MIXED_MISSING), MIXED_PATTERNS);
 

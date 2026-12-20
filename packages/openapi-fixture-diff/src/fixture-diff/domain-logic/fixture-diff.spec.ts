@@ -2,12 +2,12 @@ import { strict as assert } from 'node:assert';
 
 import { describe, expect, it } from 'vitest';
 
-import { diffFixture } from './fixture-diff.ts';
 import type { SpecSchema } from '../../schema/common/schema.type.ts';
 import { isSchema } from '../../schema/utils/schema-record.util.ts';
 import { dropPaths } from '../../shared/fixture-path/utils/drop-path.util.ts';
 import { cyclicOrder, nestedOrder, nestedSpec } from '../../test/utils/nested-spec.spec.util.ts';
 import type { BrokenEntry } from '../common/missing.type.ts';
+import { diffFixture } from './fixture-diff.ts';
 
 const DROPPED = ['id', 'customer.email', 'lines[1].sku'];
 const CYCLE_PATHS = ['parent.id', 'parent.created', 'parent.note', 'parent.customer', 'parent.lines'];
@@ -81,7 +81,9 @@ describe('FEATURE: missing-field diff against an OpenAPI schema', (): void => {
       const spec = await nestedSpec();
       const fixture = await nestedOrder();
 
-      expect((): unknown => diffFixture({ spec, schemaName: 'order', fixture, requiredOnly: true, objectShape: 'body' })).toThrow();
+      const diffing = (): unknown => diffFixture({ spec, schemaName: 'order', fixture, requiredOnly: true, objectShape: 'body' });
+
+      expect(diffing).toThrow('fixture has no own property "body" for object-shape');
     });
 
     it('WHEN body is an array THEN paths and the missing schema preserve array indices', async (): Promise<void> => {

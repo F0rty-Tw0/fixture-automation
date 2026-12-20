@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
-import { fixturePrompt, missingPrompt, missingPromptBytes } from './fixture-prompt.util.ts';
 import type { MissingFile, MissingPromptInput } from '../../missing-values/common/missing.type.ts';
 import { missingDocument } from '../../missing-values/utils/missing-document.util.ts';
 import { isSchemaRecord } from '../../schema/utils/schema-record.util.ts';
+import { fixturePrompt, missingPrompt, missingPromptBytes } from './fixture-prompt.util.ts';
 
 const FIXTURE_JSON = '{"id":"in_base","amount_due":0}';
 const STATUS_SCHEMA = { type: 'string' };
@@ -161,7 +161,7 @@ describe('FEATURE: full fixture prompt payload', (): void => {
       const text = fixturePrompt(SCHEMA_JSON, FIXTURE_JSON, SCENARIO);
       const parsed: unknown = JSON.parse(text);
 
-      if (!isSchemaRecord(parsed)) throw new Error('the prompt payload is not a JSON object');
+      assert(isSchemaRecord(parsed), 'the prompt payload is not a JSON object');
 
       const instructions: unknown = parsed['instructions'];
 

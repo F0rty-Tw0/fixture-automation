@@ -1,12 +1,12 @@
 import { join } from 'node:path';
 
 import { promptedInputs } from '@fixture-automation/openapi-fixtures';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, assert, describe, expect, it, vi } from 'vitest';
 
 import { answering, silence } from '@fixture-automation/shared/testing';
 
-import { parseCorruptArgs, parseDiffArgs } from './fixture-diff-cli-args.ts';
 import { CORRUPT_USAGE, DIFF_USAGE } from '../common/fixture-diff-cli.const.ts';
+import { parseCorruptArgs, parseDiffArgs } from './fixture-diff-cli-args.ts';
 
 const DROP_FIX = 'example: --drop id,customer.email,lines[1].sku';
 const DIFF_ARGS = ['file:///spec.json', '--fixture', 'corrupt.json', '--out-dir', 'out'];
@@ -146,7 +146,8 @@ describe('FEATURE: fixture diff command line argument parsing', (): void => {
     it('WHEN parsing diff args THEN the object shape is absent', async (): Promise<void> => {
       const parsed = await parseDiffArgs([...DIFF_ARGS, '--object-shape', '  ']);
 
-      expect(parsed?.objectShape).toBeUndefined();
+      assert(parsed, 'expected parsed arguments');
+      expect(parsed.objectShape).toBeUndefined();
     });
   });
 

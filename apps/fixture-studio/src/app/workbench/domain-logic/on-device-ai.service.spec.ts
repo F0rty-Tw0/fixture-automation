@@ -4,8 +4,6 @@ import { TestBed } from '@angular/core/testing';
 import type { DiffBody, DiffResult } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
-import { OnDeviceAi } from './on-device-ai.service.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { OVERSIZED_DIFF_RESULT_STUB } from '../../test/stubs/studio.stub.ts';
 import { settle } from '../../test/utils/studio-http.spec.util.ts';
@@ -15,6 +13,8 @@ import { AiSettingsStore } from '../data-access/ai-settings.store.ts';
 import { CHROME_AI_PROVIDER } from '../data-access/chrome-built-in-ai.provider.ts';
 import { ComparisonStore } from '../data-access/comparison.store.ts';
 import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
+import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
+import { OnDeviceAi } from './on-device-ai.service.ts';
 
 const BODY: DiffBody = { endpointId: 'GET /v1/invoices', fixture: {}, requiredOnly: false };
 const DIFF_REQUEST: DiffRequest = { specId: 'spec-1', body: BODY };

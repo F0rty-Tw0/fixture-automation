@@ -1,5 +1,5 @@
-import { loadTypesRenderer } from './openapi-typescript.client.ts';
 import { isOpenApiDocument } from '../utils/openapi-document.util.ts';
+import { loadTypesRenderer } from './openapi-typescript.client.ts';
 
 /**
  * Return TypeScript type declarations for an OpenAPI 3.x spec.

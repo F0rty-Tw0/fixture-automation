@@ -1,9 +1,9 @@
 import { isRecord } from '@fixture-automation/shared';
 
-import { refuseSwagger } from './swagger-document.util.ts';
 import { FixtureError } from '../../shared/fixture-error/common/fixture.error.ts';
 import { errorMessage } from '../../shared/fixture-error/utils/error-message.util.ts';
 import type { OpenApiSpec } from '../../shared/openapi-document/common/openapi.type.ts';
+import { refuseSwagger } from './swagger-document.util.ts';
 
 const YAML_START = /^\s*openapi\s*:/;
 const YAML_EXTENSIONS = ['.yaml', '.yml'];

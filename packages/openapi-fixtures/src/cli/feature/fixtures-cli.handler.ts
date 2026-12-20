@@ -1,6 +1,5 @@
 import { parseArgs } from 'node:util';
 
-import { printHelp } from './cli-help.handler.ts';
 import type { Inputs } from '../../prompt/common/input.type.ts';
 import { silentInputs } from '../../prompt/utils/silent-inputs.util.ts';
 import { FixtureError } from '../../shared/fixture-error/common/fixture.error.ts';
@@ -9,6 +8,7 @@ import { FIXTURES_HELP, FIXTURES_INPUTS, FIXTURES_USAGE } from '../common/fixtur
 import { fixtureOutput, writeFixtureOutput } from '../domain-logic/fixture-output.ts';
 import { typesImportFor } from '../domain-logic/types-import.ts';
 import { askSchemaName, schemaTarget } from '../utils/schema-name.util.ts';
+import { printHelp } from './cli-help.handler.ts';
 
 const stringOption = { type: 'string' } as const;
 const booleanOption = { type: 'boolean' } as const;

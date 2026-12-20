@@ -11,8 +11,6 @@ import type {
 } from '@fixture-automation/fixture-studio-api/contract';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FixHighlights } from './fix-highlights.service.ts';
-import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
 import type { LineHighlight } from '../../shared/document-view/common/document-view.type.ts';
 import type { StudioEngine } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
@@ -23,6 +21,8 @@ import type { DiffRequest, ExistingFixture } from '../common/comparison.type.ts'
 import { AiFillStore } from '../data-access/ai-fill.store.ts';
 import { ComparisonStore } from '../data-access/comparison.store.ts';
 import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
+import { FixHighlights } from './fix-highlights.service.ts';
+import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
 
 const BROKEN_ID: BrokenValue = { path: 'id', value: 'in_1', reason: 'must match pattern' };
 const BROKEN_DIFF: DiffResult = { ...DIFF_RESULT_STUB, broken: [BROKEN_ID] };

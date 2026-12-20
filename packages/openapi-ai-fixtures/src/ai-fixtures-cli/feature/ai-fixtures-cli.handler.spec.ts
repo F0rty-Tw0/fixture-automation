@@ -8,11 +8,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { answering, silence } from '@fixture-automation/shared/testing';
 
-import { runAiFixturesCli } from './ai-fixtures-cli.handler.ts';
 import { SUBPROCESS_TEST_TIMEOUT_MS } from '../../test/common/integration.const.ts';
 import type { IntegrationProject } from '../../test/common/integration.type.ts';
 import { integrationArgs } from '../../test/utils/integration-cli.spec.util.ts';
 import { integrationProject } from '../../test/utils/integration-project.spec.util.ts';
+import { runAiFixturesCli } from './ai-fixtures-cli.handler.ts';
 
 const SCENARIO = 'An open invoice for 4200 cents.';
 const ENRICHED = { id: 'in_ai', amount_due: 4200, status: 'open', memo: 'September subscription' };

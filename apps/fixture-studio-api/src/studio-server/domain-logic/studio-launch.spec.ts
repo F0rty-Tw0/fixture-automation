@@ -5,11 +5,11 @@ import type { FastifyInstance } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { launchStudio } from './studio-launch.ts';
 import { MOCK_AI } from '../../ai/data-access/ai-mock.client.ts';
 import { listeningPort, portHolder } from '../../test/utils/held-port.spec.util.ts';
 import { studioServer } from '../../test/utils/studio-spec.spec.util.ts';
 import type { StudioLaunch } from '../common/studio-server.type.ts';
+import { launchStudio } from './studio-launch.ts';
 
 describe('FEATURE: studio launch', (): void => {
   let fastify: FastifyInstance;

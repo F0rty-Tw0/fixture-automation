@@ -1,9 +1,9 @@
 import { FixtureError, schemaSuggestion } from '@fixture-automation/openapi-fixtures';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 
+import type { SchemaDialect } from '../common/schema.type.ts';
 import { fragmentAnchorOwner, schemaAnchors } from './schema-anchor.util.ts';
 import { pointerReferenceName, schemaReferences } from './schema-reference.util.ts';
-import type { SchemaDialect } from '../common/schema.type.ts';
 
 type SchemaRecord = Record<string, unknown>;
 

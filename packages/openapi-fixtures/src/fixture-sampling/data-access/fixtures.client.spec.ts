@@ -3,8 +3,7 @@ import type { ValidateFunction } from 'ajv';
 import type { JSONSchema7 } from 'json-schema';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { fixtures, loadSpec, schemaSample } from '@fixture-automation/openapi-fixtures';
-
+import { fixtures, loadSpec, schemaSample } from '../../index.ts';
 import type { OpenApiSpec } from '../../shared/openapi-document/common/openapi.type.ts';
 import { fixtureUrl } from '../../test/utils/fixture-url.spec.util.ts';
 import type { TestComponents } from '../test/common/invoice.type.ts';

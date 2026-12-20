@@ -1,10 +1,10 @@
 import { Service, inject, linkedSignal } from '@angular/core';
 import type { WritableSignal } from '@angular/core';
 
-import { SpecStore } from './spec.store.ts';
 import { DEFAULT_ENDPOINT_FILTER } from '../common/spec.const.ts';
 import type { EndpointFilter } from '../common/spec.type.ts';
 import { toggledSelection, withSelection } from '../utils/selection.util.ts';
+import { SpecStore } from './spec.store.ts';
 
 /** Filter and selection over the loaded endpoints; both reset whenever another spec loads. */
 @Service()

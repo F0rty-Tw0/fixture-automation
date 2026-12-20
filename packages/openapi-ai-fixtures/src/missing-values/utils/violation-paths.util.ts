@@ -1,5 +1,5 @@
-import { pathPointer } from './path-pointer.util.ts';
 import type { MissingViolation } from '../common/missing.type.ts';
+import { pathPointer } from './path-pointer.util.ts';
 
 type MissingPointer = {
   readonly path: string;

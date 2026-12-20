@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { downloadModel, downloadMonitor } from './chrome-ai-download.client.ts';
 import { languageModelMock, languageModelSessionMock } from '../../test/mocks/browser.mock.ts';
 import type { AiDownloadOptions } from '../common/ai-fill.type.ts';
+import { downloadModel, downloadMonitor } from './chrome-ai-download.client.ts';
 
 const HALF = { loaded: 0.5 };
 

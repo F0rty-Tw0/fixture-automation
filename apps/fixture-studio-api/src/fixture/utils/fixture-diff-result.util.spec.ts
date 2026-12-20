@@ -1,13 +1,13 @@
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { fixtureDiffResult } from './fixture-diff-result.util.ts';
-import { fixtureJson } from './fixture-merge.util.ts';
 import { aiPrompt, trimmedPromptBytes } from '../../ai/utils/ai-prompt.util.ts';
 import type { DiffBody } from '../../contract/common/studio-api.type.ts';
 import { studioSpec } from '../../test/utils/studio-spec.spec.util.ts';
 import { listSpec } from '../test/utils/list-spec.spec.util.ts';
 import { isInsertionOnly } from '../test/utils/text-diff.spec.util.ts';
+import { fixtureDiffResult } from './fixture-diff-result.util.ts';
+import { fixtureJson } from './fixture-merge.util.ts';
 
 const PARTIAL_INVOICE = { id: 'in_9', amount_due: 5 };
 const CUSTOMER = { id: 'cus_9' };

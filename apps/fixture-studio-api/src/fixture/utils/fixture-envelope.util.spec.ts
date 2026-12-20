@@ -2,9 +2,9 @@ import type { SpecSchema } from '@fixture-automation/openapi-fixture-diff';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { fixtureEnvelope } from './fixture-envelope.util.ts';
 import type { EnvelopeResult } from '../../contract/common/studio-api.type.ts';
 import { studioSpec } from '../../test/utils/studio-spec.spec.util.ts';
+import { fixtureEnvelope } from './fixture-envelope.util.ts';
 
 const CUSTOMER = { id: 'cus_9' };
 const INVOICE = { id: 'in_9', amount_due: 5, status: 'open' };

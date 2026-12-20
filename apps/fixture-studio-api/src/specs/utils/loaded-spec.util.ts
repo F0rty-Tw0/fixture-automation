@@ -1,7 +1,7 @@
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 
-import { listEndpoints } from './endpoint-list.util.ts';
 import type { LoadedSpec } from '../../contract/common/studio-api.type.ts';
+import { listEndpoints } from './endpoint-list.util.ts';
 
 const infoText = (spec: OpenApiSpec, key: string): string => {
   const value = spec.info?.[key];

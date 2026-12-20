@@ -1,6 +1,6 @@
-import { pathTree, valueAtPath } from './path-tree.util.ts';
 import { isSchemaRecord } from '../../schema/utils/schema-record.util.ts';
 import type { MissingFill, PathValue } from '../common/missing.type.ts';
+import { pathTree, valueAtPath } from './path-tree.util.ts';
 
 /** Whether the missing paths start at an index (`[1].id`), so the fixture is a list and so is its fill. */
 export const isListFill = (paths: string[]): boolean => paths.some((path: string): boolean => path.startsWith('['));

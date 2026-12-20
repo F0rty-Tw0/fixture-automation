@@ -2,10 +2,10 @@ import { isRecord } from '@fixture-automation/shared';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { responseSchema } from './response-schema.util.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
 import { missingFixture } from '../../test/utils/studio-spec.spec.util.ts';
 import { schemaKeywords, schemaReferences } from '../test/utils/schema-references.spec.util.ts';
+import { responseSchema } from './response-schema.util.ts';
 
 const JSON_SCHEMA_2020 = 'https://json-schema.org/draft/2020-12/schema';
 const OPENAPI_KEYWORDS = ['discriminator', 'example', 'examples', 'externalDocs', 'nullable', 'readOnly', 'writeOnly', 'xml'];

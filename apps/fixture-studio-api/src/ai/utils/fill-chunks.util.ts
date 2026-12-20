@@ -1,11 +1,16 @@
-import { MISSING_PROMPT_LIMIT_BYTES, missingDocument, missingPatterns, patternPromptBytes } from '@fixture-automation/openapi-ai-fixtures';
+import {
+  MISSING_PROMPT_LIMIT_BYTES,
+  missingDocument,
+  missingPatterns,
+  patternPromptBytes
+} from '@fixture-automation/openapi-ai-fixtures';
 import type { MissingPattern, PatternPromptInput } from '@fixture-automation/openapi-ai-fixtures';
 import { FixtureError } from '@fixture-automation/openapi-fixtures';
 
-import { missingScenario, serializedFixture } from './ai-prompt.util.ts';
-import { missingChunk } from './missing-chunk.util.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
 import type { FillChunk } from '../common/ai.type.ts';
+import { missingScenario, serializedFixture } from './ai-prompt.util.ts';
+import { missingChunk } from './missing-chunk.util.ts';
 
 type ChunkScope = {
   /** The fixture after a JSON round trip, as the library digests it. */

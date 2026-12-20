@@ -1,11 +1,11 @@
 import type { GeneratedFixture } from '@fixture-automation/fixture-studio-api/contract';
 import { describe, expect, it } from 'vitest';
 
-import { fixtureFormats, fixtureViews } from './fixture-document.util.ts';
 import type { FixtureDocument } from '../../shared/document-view/common/document-view.type.ts';
 import { GENERATED_FIXTURE_STUB } from '../../test/stubs/studio.stub.ts';
 import { DEFAULT_GENERATE_OPTIONS } from '../common/generation.const.ts';
 import type { GenerateOptions } from '../common/generation.type.ts';
+import { fixtureFormats, fixtureViews } from './fixture-document.util.ts';
 
 describe('FEATURE: requested formats', (): void => {
   it('GIVEN the default options WHEN listed THEN returns JSON and stub', (): void => {

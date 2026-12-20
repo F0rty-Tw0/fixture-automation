@@ -4,11 +4,11 @@ import { FixtureError } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { chunkedFill } from './ai-chunked-fill.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
 import { missingFixture } from '../../test/utils/studio-spec.spec.util.ts';
 import type { ChunkedFillRun, FillOutcome, MissingSalvager } from '../common/ai.type.ts';
 import { missingSalvage } from '../utils/missing-salvage.util.ts';
+import { chunkedFill } from './ai-chunked-fill.ts';
 
 const INVOICE = { id: 'in_9', amount_due: 5 };
 const LARGE_INVOICE = { ...INVOICE, memo: 'm'.repeat(300 * 1024) };

@@ -4,10 +4,10 @@ import { fixtures, loadSpec } from '@fixture-automation/openapi-fixtures';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { beforeEach, describe, expect, expectTypeOf, it } from 'vitest';
 
-import { aiFixtures } from './ai-fixtures.ts';
 import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import type { TestComponents, TestInvoice } from '../../test/common/integration.type.ts';
 import { integrationFile } from '../../test/utils/integration-project.spec.util.ts';
+import { aiFixtures } from './ai-fixtures.ts';
 
 describe('FEATURE: schema-validated AI fixture enrichment', (): void => {
   describe('GIVEN an existing typed invoice and an offline coding-tool process', (): void => {

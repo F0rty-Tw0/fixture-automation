@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { readsFiles, withReadFilesEnv } from './file-mode.util.ts';
 import type { AiFixtureOptions, AiTool } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
+import { readsFiles, withReadFilesEnv } from './file-mode.util.ts';
 
 describe('FEATURE: agent file mode', (): void => {
   describe('GIVEN no readsFiles override', (): void => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { fillObjectShape } from './object-shape-fill.util.ts';
 import type { FillOptions } from '../common/fixture-fill.type.ts';
+import { fillObjectShape } from './object-shape-fill.util.ts';
 
 const NO_BODY = 'fixture has no own property "body" for object-shape';
 

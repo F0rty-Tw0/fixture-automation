@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { violatedPaths, violatingErrors } from './violation-paths.util.ts';
 import type { MissingViolation } from '../common/missing.type.ts';
+import { violatedPaths, violatingErrors } from './violation-paths.util.ts';
 
 const PATHS = ['id', 'customer.email', 'lines[0].sku', 'lines[1].tax', 'lines[2].quantity'];
 const LINE_PATHS = ['lines[0].sku', 'lines[1].tax', 'lines[2].quantity'];

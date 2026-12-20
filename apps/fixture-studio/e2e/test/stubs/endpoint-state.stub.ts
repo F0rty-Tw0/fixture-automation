@@ -1,8 +1,8 @@
 import type { DiffResult, MissingFile } from '@fixture-automation/fixture-studio-api/contract';
 
+import type { DiffByEndpoint } from '../common/playwright.type.ts';
 import { CUSTOMER_ENDPOINT_STUB, INVOICE_ENDPOINT_STUB } from './studio-api.stub.ts';
 import { BROKEN_DIFF_RESULT_STUB } from './workbench.stub.ts';
-import type { DiffByEndpoint } from '../common/playwright.type.ts';
 
 type PartialCustomer = {
   readonly id: string;

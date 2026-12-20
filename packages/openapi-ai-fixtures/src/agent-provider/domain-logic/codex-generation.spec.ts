@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { codexFixture } from './codex-generation.ts';
 import { runAgent } from '../../agent-process/data-access/agent-process.client.ts';
 import { agentArgs, agentCommand, fileRequest, modelRequest } from '../../test/utils/agent-model.spec.util.ts';
 import type { AgentRequest } from '../common/agent-provider.type.ts';
+import { codexFixture } from './codex-generation.ts';
 
 vi.mock('../../agent-process/data-access/agent-process.client.ts');
 

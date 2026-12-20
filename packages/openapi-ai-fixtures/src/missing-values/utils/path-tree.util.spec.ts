@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { pathTree, valueAtPath } from './path-tree.util.ts';
 import type { PathValue } from '../common/missing.type.ts';
+import { pathTree, valueAtPath } from './path-tree.util.ts';
 
 const LINES = [{ sku: 'a' }, { sku: 'b', tax: null }];
 const ANSWER = { id: 'in_1', lines: LINES, memo: 'm' };

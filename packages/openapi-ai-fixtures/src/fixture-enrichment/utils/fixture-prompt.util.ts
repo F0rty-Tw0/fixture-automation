@@ -1,8 +1,8 @@
-import { minifiedSchemaProse, minifiedStrings } from './prompt-minify.util.ts';
 import type { MissingPattern, PatternPromptInput } from '../../missing-patterns/common/missing-pattern.type.ts';
 import { patternDigest } from '../../missing-patterns/utils/pattern-digest.util.ts';
 import { MISSING_PROMPT_LIMIT_BYTES } from '../../missing-values/common/missing.const.ts';
 import type { MissingPromptInput } from '../../missing-values/common/missing.type.ts';
+import { minifiedSchemaProse, minifiedStrings } from './prompt-minify.util.ts';
 
 const AUTHORITY = 'The schema is authoritative. The result must conform to it even when the scenario or baseline conflicts.';
 const RESTRICTIONS = 'Do not access tools, code, project files, or external resources.';

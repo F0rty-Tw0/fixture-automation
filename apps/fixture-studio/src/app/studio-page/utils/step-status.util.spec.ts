@@ -1,8 +1,8 @@
 import type { DiffResult, MergeResult } from '@fixture-automation/fixture-studio-api/contract';
 import { describe, expect, it } from 'vitest';
 
-import { fillStatus, missingStatus } from './step-status.util.ts';
 import { DIFF_RESULT_STUB, MERGE_RESULT_STUB } from '../../test/stubs/studio.stub.ts';
+import { fillStatus, missingStatus } from './step-status.util.ts';
 
 const BROKEN_MEMO = { path: 'memo', value: 'string', reason: 'openapi-sampler placeholder' };
 const WITH_BROKEN: DiffResult = {

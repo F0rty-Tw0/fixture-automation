@@ -1,10 +1,10 @@
 import type { Endpoint } from '@fixture-automation/fixture-studio-api/contract';
 import { describe, expect, it } from 'vitest';
 
-import { endpointMethods, endpointTags, filterEndpoints, groupByTag, isSupported } from './endpoint-filter.util.ts';
 import { ENDPOINT_STUB } from '../../test/stubs/studio.stub.ts';
 import { DEFAULT_ENDPOINT_FILTER } from '../common/spec.const.ts';
 import type { EndpointFilter } from '../common/spec.type.ts';
+import { endpointMethods, endpointTags, filterEndpoints, groupByTag, isSupported } from './endpoint-filter.util.ts';
 
 const invoices: Endpoint = { ...ENDPOINT_STUB };
 const createInvoice: Endpoint = { ...ENDPOINT_STUB, id: 'POST /v1/invoices', method: 'POST', summary: 'Create an invoice' };

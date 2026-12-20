@@ -4,11 +4,11 @@ import { TestBed } from '@angular/core/testing';
 
 import { describe, expect, it } from 'vitest';
 
+import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
+import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
 import { FixtureAiFill } from './fixture-ai-fill.service.ts';
 import { FixtureComparison } from './fixture-comparison.service.ts';
 import { provideFixtureWorkbench } from './fixture-workbench.provider.ts';
-import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
-import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
 
 @Component({ selector: 'fs-workbench-host', template: '', providers: [provideFixtureWorkbench()] })
 class WorkbenchHost {

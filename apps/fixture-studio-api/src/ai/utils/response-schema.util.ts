@@ -1,8 +1,8 @@
 import { normalizeSchema } from '@fixture-automation/openapi-ai-fixtures';
 import { isRecord } from '@fixture-automation/shared';
 
-import { closedProjection } from './closed-projection.util.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
+import { closedProjection } from './closed-projection.util.ts';
 
 const JSON_SCHEMA_2020 = 'https://json-schema.org/draft/2020-12/schema';
 const COMPONENT_POINTER = '#/components/schemas/';

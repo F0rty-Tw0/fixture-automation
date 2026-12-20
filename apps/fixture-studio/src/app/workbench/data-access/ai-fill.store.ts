@@ -3,9 +3,6 @@ import type { ResourceRef, Signal, WritableSignal } from '@angular/core';
 
 import type { AiFillProgressEvent, AiFillResultEvent, MergeResult } from '@fixture-automation/fixture-studio-api/contract';
 
-import { CHROME_AI_PROVIDER } from './chrome-built-in-ai.provider.ts';
-import { ComparisonStore } from './comparison.store.ts';
-import { RunToken } from './run-token.ts';
 import type { EngineCall, EngineStreamCall } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { AI_LOG_BLOCK_LIMIT, AI_LOG_LIMIT, DEFAULT_AI_FILL_FORM } from '../common/ai-fill.const.ts';
@@ -13,6 +10,9 @@ import type { AiDownloadOptions, AiFillForm, AiRunOptions, AiRunRequest, MergeRe
 import type { DiffRequest } from '../common/comparison.type.ts';
 import { appendProgress } from '../utils/ai-log.util.ts';
 import { cliFillBody } from '../utils/ai-provider.util.ts';
+import { CHROME_AI_PROVIDER } from './chrome-built-in-ai.provider.ts';
+import { ComparisonStore } from './comparison.store.ts';
+import { RunToken } from './run-token.ts';
 
 const CANCELLED: AiFillProgressEvent = { type: 'progress', stream: 'status', text: 'Cancelled.' };
 

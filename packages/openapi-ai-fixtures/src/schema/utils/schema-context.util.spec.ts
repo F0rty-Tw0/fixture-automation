@@ -2,8 +2,8 @@ import { loadSpec } from '@fixture-automation/openapi-fixtures';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { prepareSchema } from './schema-context.util.ts';
 import { schemaFixtureUrl, schemaNames } from '../test/utils/schema-context.spec.util.ts';
+import { prepareSchema } from './schema-context.util.ts';
 
 describe('FEATURE: fixture schema preparation', (): void => {
   let draft07: OpenApiSpec;

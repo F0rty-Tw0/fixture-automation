@@ -3,8 +3,8 @@ import type { Extension, Transaction } from '@codemirror/state';
 import { ViewPlugin, showTooltip } from '@codemirror/view';
 import type { EditorView, PluginValue, Tooltip, TooltipView } from '@codemirror/view';
 
-import { fixAtLine } from './code-view-highlight.ts';
 import type { LineHighlight } from '../../common/document-view.type.ts';
+import { fixAtLine } from './code-view-highlight.ts';
 
 type HoveredFix = {
   readonly pos: number;

@@ -4,13 +4,13 @@ import { TestBed } from '@angular/core/testing';
 import type { DiffBody, DiffResult, EnvelopeBody, EnvelopeResult } from '@fixture-automation/fixture-studio-api/contract';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ComparisonStore } from './comparison.store.ts';
 import type { StudioEngine } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { DIFF_RESULT_STUB } from '../../test/stubs/studio.stub.ts';
 import { settle } from '../../test/utils/studio-http.spec.util.ts';
 import type { DiffRequest, ExistingFixture } from '../common/comparison.type.ts';
 import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
+import { ComparisonStore } from './comparison.store.ts';
 
 const FIXTURE = { id: 'in_1' };
 const EXISTING: ExistingFixture = { name: 'invoice.json', value: FIXTURE, pretty: '{\n  "id": "in_1"\n}' };

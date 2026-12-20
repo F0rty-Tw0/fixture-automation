@@ -2,12 +2,12 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { resolveAgentExecutable } from './agent-executable.client.ts';
-import { runAgentProcess } from './agent-process-lifecycle.client.ts';
-import { agentEnvironment, stageAgentFiles } from './agent-process-workspace.client.ts';
 import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { AgentTerminationError } from '../common/agent-process-termination.error.ts';
 import type { AgentCommand } from '../common/agent-process.type.ts';
+import { resolveAgentExecutable } from './agent-executable.client.ts';
+import { runAgentProcess } from './agent-process-lifecycle.client.ts';
+import { agentEnvironment, stageAgentFiles } from './agent-process-workspace.client.ts';
 
 const MAXIMUM_INPUT_BYTES = 1024 * 1024;
 const DEFAULT_TIMEOUT_MS = 900_000;

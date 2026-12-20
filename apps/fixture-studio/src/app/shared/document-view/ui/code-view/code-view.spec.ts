@@ -3,10 +3,10 @@ import { TestBed } from '@angular/core/testing';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { CodeView } from './code-view.ts';
 import { rangeRectsMock } from '../../../../test/mocks/browser.mock.ts';
 import { hostOf, requiredElement, textAt } from '../../../../test/utils/fixture-dom.spec.util.ts';
 import type { LineHighlight } from '../../common/document-view.type.ts';
+import { CodeView } from './code-view.ts';
 
 const JSON_DOC = '{\n  "id": "in_1",\n  "total": 1200\n}';
 const FILLED_TOTAL: LineHighlight = { from: 3, to: 3, origin: 'missing', outcome: 'ai', label: 'total · Was missing · Filled by AI' };

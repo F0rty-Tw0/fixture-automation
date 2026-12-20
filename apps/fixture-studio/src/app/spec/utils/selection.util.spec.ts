@@ -1,8 +1,8 @@
 import type { Endpoint } from '@fixture-automation/fixture-studio-api/contract';
 import { describe, expect, it } from 'vitest';
 
-import { selectedEndpointIds, toggledSelection, withSelection } from './selection.util.ts';
 import { ENDPOINT_STUB } from '../../test/stubs/studio.stub.ts';
+import { selectedEndpointIds, toggledSelection, withSelection } from './selection.util.ts';
 
 describe('FEATURE: selection toggling', (): void => {
   it('GIVEN an unselected id WHEN toggled THEN adds it', (): void => {

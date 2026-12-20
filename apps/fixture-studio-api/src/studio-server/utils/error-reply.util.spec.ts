@@ -1,9 +1,9 @@
 import { FixtureError } from '@fixture-automation/openapi-fixtures';
 import { describe, expect, it } from 'vitest';
 
-import { errorReply } from './error-reply.util.ts';
 import type { ApiErrorBody } from '../../contract/common/studio-api.type.ts';
 import type { ErrorReply } from '../common/studio-server.type.ts';
+import { errorReply } from './error-reply.util.ts';
 
 const INTERNAL_BODY: ApiErrorBody = { message: 'internal error', fix: undefined };
 const INTERNAL_REPLY: ErrorReply = { statusCode: 500, body: INTERNAL_BODY };

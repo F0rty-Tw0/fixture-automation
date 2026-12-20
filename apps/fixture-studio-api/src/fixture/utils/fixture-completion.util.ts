@@ -3,8 +3,8 @@ import type { FillOptions } from '@fixture-automation/openapi-fixture-merge';
 import { schemaSample } from '@fixture-automation/openapi-fixtures';
 import { isRecord, selectFixtureShape } from '@fixture-automation/shared';
 
-import { fixtureJson, mergeFixtureValue } from './fixture-merge.util.ts';
 import type { Completion, CompletionInput } from '../common/fixture.type.ts';
+import { fixtureJson, mergeFixtureValue } from './fixture-merge.util.ts';
 
 /** The JSON kind of `value` in plain language, as a warning names it. */
 const kindName = (value: unknown): string => {

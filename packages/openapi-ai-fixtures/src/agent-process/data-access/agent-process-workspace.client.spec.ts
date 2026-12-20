@@ -3,12 +3,12 @@ import { join } from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { agentEnvironment, stageAgentFiles } from './agent-process-workspace.client.ts';
-import { runAgent } from './agent-process.client.ts';
 import { AI_FIXTURE_OPTIONS_STUB } from '../../test/stubs/ai-fixture-options.stub.ts';
 import { processWorkspace } from '../../test/utils/process-workspace.spec.util.ts';
 import type { AgentCommand } from '../common/agent-process.type.ts';
 import { childCommand } from '../test/utils/process-child.spec.util.ts';
+import { agentEnvironment, stageAgentFiles } from './agent-process-workspace.client.ts';
+import { runAgent } from './agent-process.client.ts';
 
 const NO_FILES: AgentCommand = { executable: 'agent', args: [], input: '' };
 const UNSAFE_PATHS = [

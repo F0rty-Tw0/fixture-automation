@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { patternRequest } from './pattern-request.util.ts';
 import type { PatternPromptInput } from '../../missing-patterns/common/missing-pattern.type.ts';
 import { missingPatterns } from '../../missing-patterns/utils/path-pattern.util.ts';
 import { isSchemaRecord } from '../../schema/utils/schema-record.util.ts';
 import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
+import { patternRequest } from './pattern-request.util.ts';
 
 const STRING_SCHEMA = { type: 'string' };
 const CUSTOMER_PROPERTIES = { email: STRING_SCHEMA };

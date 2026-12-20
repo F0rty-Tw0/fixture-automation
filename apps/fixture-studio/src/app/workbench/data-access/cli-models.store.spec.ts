@@ -4,11 +4,11 @@ import { TestBed } from '@angular/core/testing';
 import type { AiModelsResult } from '@fixture-automation/fixture-studio-api/contract';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { CliModelsStore } from './cli-models.store.ts';
 import type { StudioEngine } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { rejectionOf } from '../../test/utils/promise.spec.util.ts';
 import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
+import { CliModelsStore } from './cli-models.store.ts';
 
 const MODELS: AiModelsResult = { models: ['sonnet'], source: 'claude' };
 

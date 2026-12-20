@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { generateFixture } from './fixture-agent.ts';
 import { runAgent } from '../../agent-process/data-access/agent-process.client.ts';
 import { AgentJsonError } from '../../agent-provider/common/agent-json.error.ts';
 import type { AgentRequest } from '../../agent-provider/common/agent-provider.type.ts';
@@ -9,6 +8,7 @@ import { fileRequest, modelRequest } from '../../test/utils/agent-model.spec.uti
 import { agentResponse } from '../../test/utils/agent-response.spec.util.ts';
 import type { FixtureCheck } from '../common/agent-fixture.type.ts';
 import { saveFailedResponse } from '../data-access/agent-response-file.client.ts';
+import { generateFixture } from './fixture-agent.ts';
 
 vi.mock('../../agent-process/data-access/agent-process.client.ts');
 vi.mock('../data-access/agent-response-file.client.ts');

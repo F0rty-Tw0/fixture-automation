@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { fixtureFileName } from './fixture-name.util.ts';
 import type { FixtureNameQuery } from '../../contract/common/studio-api.type.ts';
 import { mergedFileName } from '../test/utils/merged-file-name.spec.util.ts';
+import { fixtureFileName } from './fixture-name.util.ts';
 
 describe('FEATURE: fixture file name', (): void => {
   beforeEach((): void => {

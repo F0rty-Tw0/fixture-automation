@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { assertSafeGeminiSystemSettings, geminiSettingsContent } from './gemini-settings.util.ts';
 import { GEMINI_EXCLUDED_TOOLS } from '../common/gemini.const.ts';
+import { assertSafeGeminiSystemSettings, geminiSettingsContent } from './gemini-settings.util.ts';
 
 const READ_TOOLS = ['read_file', 'grep_search', 'glob', 'list_directory'];
 

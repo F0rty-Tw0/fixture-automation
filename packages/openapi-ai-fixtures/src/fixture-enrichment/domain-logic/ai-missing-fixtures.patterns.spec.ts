@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { aiMissingFixture } from './ai-missing-fixtures.ts';
 import { runAgent } from '../../agent-process/data-access/agent-process.client.ts';
 import type { AiMissingRequest, MissingFile, MissingValidator, MissingVerdict } from '../../missing-values/common/missing.type.ts';
 import { isSchemaRecord } from '../../schema/utils/schema-record.util.ts';
@@ -8,6 +7,7 @@ import type { AiFixtureOptions, AiFixtureProgress } from '../../shared/ai-tool/c
 import { agentCommand } from '../../test/utils/agent-model.spec.util.ts';
 import { agentResponse } from '../../test/utils/agent-response.spec.util.ts';
 import { AiFillRejectedError } from '../common/ai-fill-rejected.error.ts';
+import { aiMissingFixture } from './ai-missing-fixtures.ts';
 
 vi.mock('../../agent-process/data-access/agent-process.client.ts');
 

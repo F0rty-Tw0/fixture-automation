@@ -3,9 +3,9 @@ import { styleText } from 'node:util';
 import { printHelp, silentInputs } from '@fixture-automation/openapi-fixtures';
 import type { Inputs } from '@fixture-automation/openapi-fixtures';
 
-import { parseMergeArgs } from './fixture-merge-cli-args.ts';
 import { MERGE_HELP } from '../common/fixture-merge-cli.const.ts';
 import { mergeFixture } from '../domain-logic/fixture-merge.ts';
+import { parseMergeArgs } from './fixture-merge-cli-args.ts';
 
 export const runFixtureMergeCli = async (args: string[], inputs: Inputs = silentInputs): Promise<void> => {
   const input = await parseMergeArgs(args, inputs);

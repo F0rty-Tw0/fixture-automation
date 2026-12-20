@@ -1,10 +1,10 @@
 import type { AiFillBody } from '@fixture-automation/fixture-studio-api/contract';
 import { describe, expect, it } from 'vitest';
 
-import { chooseAiProvider, cliFillBody, isOfferedOnDevice, onDeviceState } from './ai-provider.util.ts';
 import { MISSING_FILE_STUB } from '../../test/stubs/studio.stub.ts';
 import { ON_DEVICE_PROMPT_BYTE_LIMIT } from '../common/ai-fill.const.ts';
 import type { AiAvailability, AiFillContext, AiProviderId, DiffPromptSize, OnDeviceState } from '../common/ai-fill.type.ts';
+import { chooseAiProvider, cliFillBody, isOfferedOnDevice, onDeviceState } from './ai-provider.util.ts';
 
 const FIXTURE = { id: 'in_1' };
 const CONTEXT: AiFillContext = {

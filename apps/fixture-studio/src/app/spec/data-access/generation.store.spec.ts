@@ -5,13 +5,13 @@ import { TestBed } from '@angular/core/testing';
 import type { GenerateBody, GenerateResult, LoadedSpec } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { GenerationStore } from './generation.store.ts';
-import { SpecStore } from './spec.store.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { HttpStudioEngine } from '../../shared/studio-engine/data-access/http-studio.engine.ts';
 import { GENERATED_FIXTURE_STUB, LOADED_SPEC_STUB } from '../../test/stubs/studio.stub.ts';
 import { answerGenerate, answerSpecLoad, configureStudioHttp } from '../../test/utils/studio-http.spec.util.ts';
 import type { GenerateRequest } from '../common/generation.type.ts';
+import { GenerationStore } from './generation.store.ts';
+import { SpecStore } from './spec.store.ts';
 
 const HTTP_ENGINE: Provider = { provide: STUDIO_ENGINE, useClass: HttpStudioEngine };
 

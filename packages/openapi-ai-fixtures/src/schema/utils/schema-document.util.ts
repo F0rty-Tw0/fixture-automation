@@ -1,11 +1,11 @@
 import type { AnySchema } from 'ajv';
 
-import { schemaChildren } from './schema-children.util.ts';
-import { normalizeSchema } from './schema-normalization.util.ts';
-import { isSchemaRecord } from './schema-record.util.ts';
 import { SCHEMA_IDENTIFIER } from '../common/schema-identifier.const.ts';
 import { SCHEMA_KEYWORDS } from '../common/schema-keywords.const.ts';
 import type { SchemaDialect } from '../common/schema.type.ts';
+import { schemaChildren } from './schema-children.util.ts';
+import { normalizeSchema } from './schema-normalization.util.ts';
+import { isSchemaRecord } from './schema-record.util.ts';
 
 const pointerName = (name: string): string => {
   const escaped = name.replaceAll('~', '~0').replaceAll('/', '~1');

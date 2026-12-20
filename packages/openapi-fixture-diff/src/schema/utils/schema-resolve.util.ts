@@ -1,8 +1,8 @@
 import { FixtureError, referenceName, referenceTarget } from '@fixture-automation/openapi-fixtures';
 import { isRecord } from '@fixture-automation/shared';
 
-import { isSchema } from './schema-record.util.ts';
 import type { SpecSchema, SpecSchemas } from '../common/schema.type.ts';
+import { isSchema } from './schema-record.util.ts';
 
 /** One `resolveSchema` call's resolved `$ref` targets, and the references still being resolved up the stack. */
 type ResolveState = {

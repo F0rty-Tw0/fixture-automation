@@ -1,9 +1,9 @@
 import { FixtureError } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { missingChunk } from './missing-chunk.util.ts';
 import type { MissingFile } from '../../contract/common/studio-api.type.ts';
 import { missingFixture } from '../../test/utils/studio-spec.spec.util.ts';
+import { missingChunk } from './missing-chunk.util.ts';
 
 const LISTED_PATHS = 'id, customer.email, lines[0].sku, lines[1].tax, lines[2].quantity';
 const TEXT_SCHEMA = { type: 'string' };

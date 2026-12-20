@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { missingPatterns, pathPattern } from './path-pattern.util.ts';
 import type { MissingPattern } from '../common/missing-pattern.type.ts';
+import { missingPatterns, pathPattern } from './path-pattern.util.ts';
 
 const OBJECT_PATHS = ['lines[0].qty', 'status', 'lines[0].sku', 'lines[1].qty', 'lines[1].sku', 'customer.email'];
 const LIST_PATHS = ['[0].id', '[1].id', '[0].tags[2]', '[1].tags[0]'];

@@ -4,10 +4,10 @@ import { TestBed } from '@angular/core/testing';
 import type { FixtureNameQuery } from '@fixture-automation/fixture-studio-api/contract';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FixtureExportNaming } from './fixture-export-naming.service.ts';
 import type { StudioEngine } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import { studioEngineMock } from '../test/mocks/studio-engine.mock.ts';
+import { FixtureExportNaming } from './fixture-export-naming.service.ts';
 
 const QUERY: FixtureNameQuery = { method: 'GET', url: 'v1/invoices/in_1', subdirectory: '' };
 

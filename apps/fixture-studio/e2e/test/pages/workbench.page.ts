@@ -1,11 +1,5 @@
 import type { Page } from '@playwright/test';
 
-import { fillMissingValues } from './ai-fill-panel.page.ts';
-import { pickExistingFixture } from './compare-panel.page.ts';
-import { generate, toggleEndpoint } from './endpoints-step.page.ts';
-import { continueToAiFill } from './missing-values-step.page.ts';
-import { loadSpecFromFile } from './spec-step.page.ts';
-import { openStudioWithSpec } from './studio.page.ts';
 import { PARTIAL_INVOICE_JSON_PATH } from '../common/fixture-file.const.ts';
 import {
   AI_FILL_ROUTE,
@@ -25,6 +19,12 @@ import { BROKEN_DIFF_RESULT_STUB } from '../stubs/workbench.stub.ts';
 import { optInToChromeAi } from '../utils/ai-settings.spec.util.ts';
 import { stubLanguageModel } from '../utils/language-model.spec.util.ts';
 import { apiRoute, routeApi } from '../utils/route.spec.util.ts';
+import { fillMissingValues } from './ai-fill-panel.page.ts';
+import { pickExistingFixture } from './compare-panel.page.ts';
+import { generate, toggleEndpoint } from './endpoints-step.page.ts';
+import { continueToAiFill } from './missing-values-step.page.ts';
+import { loadSpecFromFile } from './spec-step.page.ts';
+import { openStudioWithSpec } from './studio.page.ts';
 
 /**
  * Arrange shared by compare scenarios: the invoice fixture generated, so its Compare step is the active one. The envelope

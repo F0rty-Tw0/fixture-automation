@@ -2,9 +2,9 @@ import { EditorState } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { fixAtLine, highlightExtension, showHighlights } from './code-view-highlight.ts';
 import { rangeRectsMock } from '../../../../test/mocks/browser.mock.ts';
 import type { LineHighlight } from '../../common/document-view.type.ts';
+import { fixAtLine, highlightExtension, showHighlights } from './code-view-highlight.ts';
 
 const DOC = '{\n  "customer": {\n    "id": "cus_1"\n  },\n  "memo": "x"\n}';
 const CUSTOMER: LineHighlight = {

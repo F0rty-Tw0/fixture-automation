@@ -1,7 +1,7 @@
 import { Change, diff } from '@codemirror/merge';
 
-import { lineGaps } from './line-anchor.util.ts';
 import type { LineGap } from '../common/document-view.type.ts';
+import { lineGaps } from './line-anchor.util.ts';
 
 /** Line ids become UTF-16 code units; the surrogate block is skipped because `diff` keeps surrogate pairs whole. */
 const SURROGATE_START = 0xd800;

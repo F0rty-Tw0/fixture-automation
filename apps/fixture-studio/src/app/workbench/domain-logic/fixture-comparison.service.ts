@@ -3,7 +3,6 @@ import type { Signal, WritableSignal } from '@angular/core';
 
 import type { ApiErrorBody, DiffBody, DiffResult, EnvelopeBody } from '@fixture-automation/fixture-studio-api/contract';
 
-import { parseFixtureSource } from './fixture-source.reader.ts';
 import { toApiError } from '../../shared/api-error/utils/api-error.util.ts';
 import { FixtureGeneration } from '../../spec/domain-logic/fixture-generation.service.ts';
 import { SpecBrowser } from '../../spec/domain-logic/spec-browser.service.ts';
@@ -12,6 +11,7 @@ import type { CompareForm, DiffRequest, ExistingFixture } from '../common/compar
 import { ComparisonStore } from '../data-access/comparison.store.ts';
 import { isSameDiffRequest } from '../utils/diff-request.util.ts';
 import { prettyJson } from '../utils/fixture-source.util.ts';
+import { parseFixtureSource } from './fixture-source.reader.ts';
 
 /** Compares an existing fixture (read locally) with what the schema expects for one endpoint. */
 @Service({ autoProvided: false })

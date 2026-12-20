@@ -3,8 +3,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import type { ApiErrorBody } from '@fixture-automation/fixture-studio-api/contract';
 import { describe, expect, it } from 'vitest';
 
-import { httpErrorBody, toApiError } from './api-error.util.ts';
 import type { StudioEngineFailure } from '../../studio-engine/common/engine.type.ts';
+import { httpErrorBody, toApiError } from './api-error.util.ts';
 
 const httpError = (status: number, error: unknown): HttpErrorResponse => {
   return new HttpErrorResponse({ status, statusText: 'Bad Gateway', error, url: '/api/specs' });

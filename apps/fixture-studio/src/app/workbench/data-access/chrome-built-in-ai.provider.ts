@@ -2,13 +2,13 @@ import { InjectionToken, inject } from '@angular/core';
 
 import type { AiFillResultEvent, AiPromptBody, AiPromptResult } from '@fixture-automation/fixture-studio-api/contract';
 
-import { downloadModel } from './chrome-ai-download.client.ts';
-import { CLI_FALLBACK, answerInClone, baseSession, failure, fitsContext, status } from './chrome-ai-session.client.ts';
 import type { EngineCall, StudioEngine, StudioEngineFailure } from '../../shared/studio-engine/common/engine.type.ts';
 import { STUDIO_ENGINE } from '../../shared/studio-engine/common/studio-engine.token.ts';
 import type { AiAvailability, AiDownloadOptions, AiFillContext, AiRunOptions, ChromeAiProvider } from '../common/ai-fill.type.ts';
 import { mergeAnswers } from '../utils/answer-merge.util.ts';
 import { salvagedAnswer } from '../utils/answer-salvage.util.ts';
+import { downloadModel } from './chrome-ai-download.client.ts';
+import { CLI_FALLBACK, answerInClone, baseSession, failure, fitsContext, status } from './chrome-ai-session.client.ts';
 
 /** What asking for a prompt needs; the session is created from the first prompt's system text. */
 type PromptSource = {

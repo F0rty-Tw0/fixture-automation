@@ -1,5 +1,5 @@
-import { isRecord } from './record.util.ts';
 import type { JsonContainer } from '../common/json.type.ts';
+import { isRecord } from './record.util.ts';
 
 const DOTTED_SEGMENT = /[^.[\]]+/gu;
 const INDEX = /^\d+$/u;

@@ -1,8 +1,8 @@
 import ts from 'typescript';
 
+import type { LiteralParse } from '../common/comparison.type.ts';
 import { readLiteral, rejectedLiteral } from './fixture-source.util.ts';
 import { fixtureExpression } from './ts-literal.export.util.ts';
-import type { LiteralParse } from '../common/comparison.type.ts';
 
 /** Reads a nested value; passed down so arrays and objects can recurse without forward references. */
 type LiteralReader = (expression: ts.Expression, source: ts.SourceFile) => LiteralParse;

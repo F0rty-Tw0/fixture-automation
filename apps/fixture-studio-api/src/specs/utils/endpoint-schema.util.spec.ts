@@ -1,8 +1,8 @@
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { endpointSchemaName } from './endpoint-schema.util.ts';
 import { studioSpec } from '../../test/utils/studio-spec.spec.util.ts';
+import { endpointSchemaName } from './endpoint-schema.util.ts';
 
 const PICK_FIX = 'pick an endpoint from the list the spec was loaded with';
 

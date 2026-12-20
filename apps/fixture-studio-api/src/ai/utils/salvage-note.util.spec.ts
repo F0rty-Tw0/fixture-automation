@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { salvageNote } from './salvage-note.util.ts';
 import type { FillSource } from '../../contract/common/studio-api.type.ts';
+import { salvageNote } from './salvage-note.util.ts';
 
 const MIXED: Record<string, FillSource> = { a: 'ai', b: 'sampler', c: 'sampler', d: 'unfilled' };
 const ONE_SAMPLED: Record<string, FillSource> = { a: 'sampler' };

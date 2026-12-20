@@ -3,11 +3,11 @@ import { pathToFileURL } from 'node:url';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { prepareOutput, writeFixtureOutput } from './fixture-output.client.ts';
 import type { ProcessWorkspace } from '../../test/common/process.type.ts';
 import { AI_FIXTURE_OPTIONS_STUB } from '../../test/stubs/ai-fixture-options.stub.ts';
 import { processWorkspace } from '../../test/utils/process-workspace.spec.util.ts';
 import type { AiFixtureCliOptions, FixtureOutput } from '../common/ai-fixtures-cli.type.ts';
+import { prepareOutput, writeFixtureOutput } from './fixture-output.client.ts';
 
 const REMOTE_SPEC = 'https://example.test/openapi.json';
 

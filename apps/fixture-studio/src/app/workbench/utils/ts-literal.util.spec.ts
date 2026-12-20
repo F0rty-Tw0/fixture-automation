@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { readTsLiteral } from './ts-literal.util.ts';
 import type { LiteralParse } from '../common/comparison.type.ts';
+import { readTsLiteral } from './ts-literal.util.ts';
 
 const valueOf = (source: string): unknown => {
   const parse = readTsLiteral(source, 'fixture.ts');

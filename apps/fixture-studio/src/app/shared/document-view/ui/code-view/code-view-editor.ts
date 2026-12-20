@@ -8,9 +8,9 @@ import { EditorView } from '@codemirror/view';
 import { classHighlighter } from '@lezer/highlight';
 import { basicSetup } from 'codemirror';
 
+import type { ChangedLines, CodeLanguage } from '../../common/document-view.type.ts';
 import { highlightExtension } from './code-view-highlight.ts';
 import { fixTooltipExtension } from './code-view-tooltip.ts';
-import type { ChangedLines, CodeLanguage } from '../../common/document-view.type.ts';
 
 export const languageExtension = (language: CodeLanguage): Extension => {
   if (language === 'json') return json();

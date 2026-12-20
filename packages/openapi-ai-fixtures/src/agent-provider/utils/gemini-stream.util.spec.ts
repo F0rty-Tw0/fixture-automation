@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseGeminiStream } from './gemini-stream.util.ts';
 import { agentResponse } from '../../test/utils/agent-response.spec.util.ts';
+import { parseGeminiStream } from './gemini-stream.util.ts';
 
 const init = JSON.stringify({
   model: 'gemini-test',

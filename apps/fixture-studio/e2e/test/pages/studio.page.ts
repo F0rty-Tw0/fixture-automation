@@ -1,12 +1,12 @@
 import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
-import { loadSpecFromUrl, openStudio } from './spec-step.page.ts';
 import { SPECS_ROUTE } from '../common/playwright.const.ts';
 import type { StudioOptions } from '../common/playwright.type.ts';
 import { specsMock } from '../mocks/studio-api.mock.ts';
 import { unnamedControls } from '../utils/aria.spec.util.ts';
 import { apiRoute } from '../utils/route.spec.util.ts';
+import { loadSpecFromUrl, openStudio } from './spec-step.page.ts';
 
 export const SPEC_URL = 'https://api.example.com/openapi.json';
 

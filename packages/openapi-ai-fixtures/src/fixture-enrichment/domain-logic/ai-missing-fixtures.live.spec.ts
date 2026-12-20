@@ -7,13 +7,13 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { MockSettledResult } from 'vitest';
 
-import { aiMissingFixture } from './ai-missing-fixtures.ts';
 import type { AgentCommand, AgentProcess } from '../../agent-process/common/agent-process.type.ts';
 import { runAgent } from '../../agent-process/data-access/agent-process.client.ts';
 import type { AiMissingRequest, MissingFile } from '../../missing-values/common/missing.type.ts';
 import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { parseAiTool } from '../../shared/ai-tool/utils/ai-tool.util.ts';
 import { scratchFilePaths } from '../../test/utils/scratch-listing.spec.util.ts';
+import { aiMissingFixture } from './ai-missing-fixtures.ts';
 
 type AgentProcessModule = {
   readonly runAgent: (command: AgentCommand, options: AiFixtureOptions) => Promise<string>;

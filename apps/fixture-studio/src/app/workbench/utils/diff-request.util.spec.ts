@@ -1,8 +1,8 @@
 import type { DiffBody } from '@fixture-automation/fixture-studio-api/contract';
 import { describe, expect, it } from 'vitest';
 
-import { isSameDiffRequest } from './diff-request.util.ts';
 import type { DiffRequest } from '../common/comparison.type.ts';
+import { isSameDiffRequest } from './diff-request.util.ts';
 
 const FIXTURE = { id: 'in_1' };
 

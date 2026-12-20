@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { geminiModels } from './gemini-models.ts';
 import { processFixture } from '../../test/utils/process-fixture.spec.util.ts';
+import { geminiModels } from './gemini-models.ts';
 
 const GEMINI = processFixture('model-discovery', 'gemini.mjs');
 const GEMINI_SYSTEM_AUTO_MEMORY = processFixture('model-discovery', 'gemini-system-auto-memory.json');

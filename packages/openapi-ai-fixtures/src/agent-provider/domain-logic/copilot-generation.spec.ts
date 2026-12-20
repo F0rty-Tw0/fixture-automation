@@ -2,13 +2,13 @@ import { writeFileSync } from 'node:fs';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { copilotFixture } from './copilot-generation.ts';
 import type { AgentCommand } from '../../agent-process/common/agent-process.type.ts';
 import { runAgent } from '../../agent-process/data-access/agent-process.client.ts';
 import type { AiFixtureOptions, AiFixtureProgress } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { agentArgs, agentCommand, fileRequest, modelRequest, stagedContent } from '../../test/utils/agent-model.spec.util.ts';
 import { processFixture } from '../../test/utils/process-fixture.spec.util.ts';
 import { processWorkspace } from '../../test/utils/process-workspace.spec.util.ts';
+import { copilotFixture } from './copilot-generation.ts';
 
 type AgentProcessModule = {
   readonly runAgent: (command: AgentCommand, options: AiFixtureOptions) => Promise<string>;

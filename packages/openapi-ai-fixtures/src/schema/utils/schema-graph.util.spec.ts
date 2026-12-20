@@ -2,8 +2,8 @@ import { FixtureError } from '@fixture-automation/openapi-fixtures';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { describe, expect, it } from 'vitest';
 
-import { schemaGraph } from './schema-graph.util.ts';
 import { OPENAPI_SPEC_STUB } from '../test/stubs/openapi-spec.stub.ts';
+import { schemaGraph } from './schema-graph.util.ts';
 
 const MONEY = { $anchor: 'money', type: 'number' } as const;
 const MONEY_REFERENCE = { $ref: '#/components/schemas/Money' };

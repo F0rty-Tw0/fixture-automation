@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_MODEL, selectedModel } from './model-flag.util.ts';
 import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
+import { DEFAULT_MODEL, selectedModel } from './model-flag.util.ts';
 
 const OPTIONS: AiFixtureOptions = { tool: 'claude' };
 

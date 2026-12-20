@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { requestRejection } from './request-guard.util.ts';
 import type { RequestAccess, RequestIdentity } from '../common/studio-server.type.ts';
+import { requestRejection } from './request-guard.util.ts';
 
 const ACCESS: RequestAccess = {
   allowedOrigins: ['http://localhost:4200'],

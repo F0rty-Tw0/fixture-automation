@@ -1,8 +1,8 @@
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { describe, expect, it } from 'vitest';
 
-import { loadedSpec } from './loaded-spec.util.ts';
 import { studioSpec } from '../../test/utils/studio-spec.spec.util.ts';
+import { loadedSpec } from './loaded-spec.util.ts';
 
 const NON_STRING_INFO = { title: 1, version: null };
 

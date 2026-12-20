@@ -1,7 +1,7 @@
-import { finiteJson, recoveredJson } from './json-recovery.util.ts';
 import type { AiTool } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { AgentJsonError } from '../common/agent-json.error.ts';
 import type { AgentJson } from '../common/agent-provider.type.ts';
+import { finiteJson, recoveredJson } from './json-recovery.util.ts';
 
 const JSON_CODE_FENCE = /^[\t \r\n]*```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```[\t \r\n]*$/iu;
 

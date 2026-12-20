@@ -1,8 +1,8 @@
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 
+import type { SchemaDialect } from '../common/schema.type.ts';
 import { schemaChildren } from './schema-children.util.ts';
 import { isSchemaRecord } from './schema-record.util.ts';
-import type { SchemaDialect } from '../common/schema.type.ts';
 
 const pointerToken = (token: string): string => {
   const hasInvalidEscape = /~(?:[^01]|$)/.test(token);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { jsonDocument } from './json-document.util.ts';
 import type { FixtureDocument } from '../common/document-view.type.ts';
+import { jsonDocument } from './json-document.util.ts';
 
 describe('FEATURE: result documents', (): void => {
   it('GIVEN a label, file name and content WHEN built THEN is a JSON document', (): void => {

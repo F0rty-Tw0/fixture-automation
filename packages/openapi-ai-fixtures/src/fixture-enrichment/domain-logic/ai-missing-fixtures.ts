@@ -1,5 +1,3 @@
-import { fillJudge, wrongShapeOf } from './fill-judge.ts';
-import { generateFixture } from './fixture-agent.ts';
 import { AgentJsonError } from '../../agent-provider/common/agent-json.error.ts';
 import { CODEX_DIGEST_ONLY } from '../../agent-provider/common/agent-provider.const.ts';
 import type { AgentRequest } from '../../agent-provider/common/agent-provider.type.ts';
@@ -24,6 +22,8 @@ import type { AgentFixture, FixtureCheck } from '../common/agent-fixture.type.ts
 import { AiFillRejectedError } from '../common/ai-fill-rejected.error.ts';
 import { saveFailedResponse } from '../data-access/agent-response-file.client.ts';
 import { patternRequest } from '../utils/pattern-request.util.ts';
+import { fillJudge, wrongShapeOf } from './fill-judge.ts';
+import { generateFixture } from './fixture-agent.ts';
 
 /** Compiles before the CLI runs, so a projection AJV cannot compile fails without spending a generation. */
 const inProcessValidator = (missing: MissingFile): MissingValidator => {

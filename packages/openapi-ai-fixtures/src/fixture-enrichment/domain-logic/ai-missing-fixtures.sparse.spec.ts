@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { aiMissingFixture } from './ai-missing-fixtures.ts';
 import { runAgent } from '../../agent-process/data-access/agent-process.client.ts';
 import type { AiMissingRequest, MissingFile } from '../../missing-values/common/missing.type.ts';
 import type { AiFixtureOptions } from '../../shared/ai-tool/common/ai-fixtures.type.ts';
 import { agentResponse } from '../../test/utils/agent-response.spec.util.ts';
 import { AiFillRejectedError } from '../common/ai-fill-rejected.error.ts';
+import { aiMissingFixture } from './ai-missing-fixtures.ts';
 
 vi.mock('../../agent-process/data-access/agent-process.client.ts');
 

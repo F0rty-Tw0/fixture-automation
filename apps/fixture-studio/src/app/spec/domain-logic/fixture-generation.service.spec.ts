@@ -10,13 +10,13 @@ import type {
 } from '@fixture-automation/fixture-studio-api/contract';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { FixtureGeneration } from './fixture-generation.service.ts';
-import { SpecBrowser } from './spec-browser.service.ts';
 import { provideHttpStudioEngine } from '../../shared/studio-engine/domain-logic/studio-engine.provider.ts';
 import { ENDPOINT_STUB, GENERATED_FIXTURE_STUB, LOADED_SPEC_STUB } from '../../test/stubs/studio.stub.ts';
 import { answerGenerate, answerSpecLoad, configureStudioHttp, settle } from '../../test/utils/studio-http.spec.util.ts';
 import { DEFAULT_GENERATE_OPTIONS } from '../common/generation.const.ts';
 import type { GenerateOptions } from '../common/generation.type.ts';
+import { FixtureGeneration } from './fixture-generation.service.ts';
+import { SpecBrowser } from './spec-browser.service.ts';
 
 const STUDIO_ENGINE = provideHttpStudioEngine();
 

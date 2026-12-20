@@ -6,8 +6,8 @@ import { loadSpec } from '@fixture-automation/openapi-fixtures';
 import type { OpenApiSpec } from '@fixture-automation/openapi-fixtures';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { generateFiles } from './generated-files.ts';
 import type { GenerateRequest, WizardFormat } from '../common/wizard.type.ts';
+import { generateFiles } from './generated-files.ts';
 
 const TIMEOUT = 30000;
 const SPEC_URL = new URL('../test/fixtures/invoice/spec.json', import.meta.url).href;

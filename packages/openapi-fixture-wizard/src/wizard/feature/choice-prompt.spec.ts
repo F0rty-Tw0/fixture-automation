@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { answering, silence } from '@fixture-automation/shared/testing';
 
-import { choose } from './choice-prompt.ts';
 import { WIZARD_INPUTS } from '../common/wizard.const.ts';
+import { choose } from './choice-prompt.ts';
 
 const OPTIONS = ['json', 'ts', 'both'];
 

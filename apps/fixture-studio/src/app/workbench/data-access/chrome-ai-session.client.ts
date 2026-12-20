@@ -1,9 +1,9 @@
 import type { AiFillProgressEvent, AiPromptResult } from '@fixture-automation/fixture-studio-api/contract';
 
-import { downloadMonitor } from './chrome-ai-download.client.ts';
 import { parseEmbeddedJson } from '../../shared/json/utils/json.util.ts';
 import type { StudioEngineFailure } from '../../shared/studio-engine/common/engine.type.ts';
 import type { AiRunOptions } from '../common/ai-fill.type.ts';
+import { downloadMonitor } from './chrome-ai-download.client.ts';
 
 export const CLI_FALLBACK = 'Turn off "Use on-device Chrome AI" to fill it with the local CLI instead.';
 

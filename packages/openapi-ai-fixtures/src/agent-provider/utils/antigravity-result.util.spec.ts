@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseAntigravityResult } from './antigravity-result.util.ts';
 import { antigravityStream } from '../test/utils/antigravity-stream.spec.util.ts';
+import { parseAntigravityResult } from './antigravity-result.util.ts';
 
 describe('FEATURE: Antigravity result stream parsing', (): void => {
   describe('GIVEN a successful terminal result with response text', (): void => {

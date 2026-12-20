@@ -1,10 +1,10 @@
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { MOCK_AI } from './data-access/ai-mock.client.ts';
-import { aiPrompt } from './utils/ai-prompt.util.ts';
 import type { AiPromptResult, ApiErrorBody, DiffResult, MissingFile } from '../contract/common/studio-api.type.ts';
 import { loadStudioSpec, studioServer } from '../test/utils/studio-spec.spec.util.ts';
+import { MOCK_AI } from './data-access/ai-mock.client.ts';
+import { aiPrompt } from './utils/ai-prompt.util.ts';
 
 const ENDPOINT_ID = 'GET /v1/invoices/{id}';
 const CUSTOMER = { id: 'cus_9' };

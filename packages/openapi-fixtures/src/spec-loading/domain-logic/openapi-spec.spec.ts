@@ -1,7 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 
-import { loadSpec } from '@fixture-automation/openapi-fixtures';
-
+import { loadSpec } from '../../index.ts';
 import { fixtureUrl } from '../../test/utils/fixture-url.spec.util.ts';
 import type { ServedSpec } from '../test/common/served-spec.type.ts';
 import { servedSpec } from '../test/utils/served-spec.spec.util.ts';

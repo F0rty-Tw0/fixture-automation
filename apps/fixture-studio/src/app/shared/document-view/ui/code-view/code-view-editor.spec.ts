@@ -2,9 +2,9 @@ import { MergeView } from '@codemirror/merge';
 import { Compartment } from '@codemirror/state';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { changedLinesOf, editorExtensions, revealChange } from './code-view-editor.ts';
 import { rangeRectsMock } from '../../../../test/mocks/browser.mock.ts';
 import { lineDiff } from '../../utils/line-diff.util.ts';
+import { changedLinesOf, editorExtensions, revealChange } from './code-view-editor.ts';
 
 const ORIGINAL = '{\n  "id": "in_1"\n}';
 const COMPLETE = '{\n  "id": "in_1",\n  "memo": "Net 30",\n  "status": "open"\n}';
